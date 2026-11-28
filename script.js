@@ -1,7 +1,7 @@
 // Canonical public header: new pages inherit it by loading global.css and this script.
 const currentPage = window.location.pathname.split("/").pop()?.toLowerCase() || "index.html";
 const activeHeaderSection = (() => {
-  if (currentPage === "peptides.html" || document.body.classList.contains("peptide-profile-page")) {
+  if (["peptides.html", "prime-point-difference.html"].includes(currentPage) || document.body.classList.contains("peptide-profile-page")) {
     return "peptides";
   }
 
@@ -221,10 +221,10 @@ const globalHeaderMarkup = `
                   <span class="metabolic-product-art">
                     <svg class="metabolic-product-packshot" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
                       <use href="#nav-catalog-peptide-vial" />
-                      <text x="517" y="947" textLength="400" lengthAdjust="spacingAndGlyphs">BPC-157 / TB-4</text>
+                      <text x="517" y="947" textLength="400" lengthAdjust="spacingAndGlyphs">BPC-157 / TB-500</text>
                     </svg>
                   </span>
-                  <span class="metabolic-product-name">BPC-157 / TB-4</span>
+                  <span class="metabolic-product-name">BPC-157 / TB-500</span>
                 </a>
                 <a class="metabolic-product-card" href="mots-c.html">
                   <span class="metabolic-product-art">
@@ -329,7 +329,7 @@ const globalHeaderMarkup = `
           </div>
           <div class="mobile-nav-submenu" id="mobile-peptides-links" hidden>
             <a class="mobile-nav-sublink" href="bpc-157.html">BPC-157</a>
-            <a class="mobile-nav-sublink" href="bpc-157-tb4.html">BPC-157 / TB-4</a>
+            <a class="mobile-nav-sublink" href="bpc-157-tb4.html">BPC-157 / TB-500</a>
             <a class="mobile-nav-sublink" href="mots-c.html">MOTS-c</a>
             <a class="mobile-nav-sublink" href="semax.html">Semax Nasal</a>
             <a class="mobile-nav-sublink" href="ghk-cu.html">GHK-Cu</a>
@@ -367,51 +367,53 @@ welcomeOfferPause?.addEventListener("click", () => {
 });
 
 // Keep these destinations available on every page, including account pages.
-let footerIntro = document.querySelector(".pp-footer-intro");
+if (!document.querySelector("footer[data-site-footer-preserve]")) {
+  let footerIntro = document.querySelector(".pp-footer-intro");
 
-if (!footerIntro) {
-  document.body.insertAdjacentHTML("beforeend", `
-    <footer class="pp-footer pp-footer-compact" id="site-footer">
-      <nav class="pp-footer-intro" aria-label="Footer navigation">
-        <a href="treatments.html">Explore all treatments <span aria-hidden="true">&rarr;</span></a>
-      </nav>
-    </footer>
-  `);
-  footerIntro = document.querySelector(".pp-footer-intro");
+  if (!footerIntro) {
+    document.body.insertAdjacentHTML("beforeend", `
+      <footer class="pp-footer pp-footer-compact" id="site-footer">
+        <nav class="pp-footer-intro" aria-label="Footer navigation">
+          <a href="treatments.html">Explore all treatments <span aria-hidden="true">&rarr;</span></a>
+        </nav>
+      </footer>
+    `);
+    footerIntro = document.querySelector(".pp-footer-intro");
+  }
+
+  [
+    { href: "contact.html", label: "Contact Us" },
+    { href: "https://www.arora-health.com/about", label: "About our Care Team" },
+  ].forEach(({ href, label }) => {
+    let link = footerIntro.querySelector(`a[href="${href}"]`);
+    if (!link) {
+      link = document.createElement("a");
+      link.href = href;
+      link.textContent = label;
+      footerIntro.append(link);
+    }
+    if (currentPage === href) link.setAttribute("aria-current", "page");
+  });
+
+  // Every footer points to the same legal pages, including compact account footers.
+  const siteFooter = footerIntro.closest("footer");
+  const footerLegalLinks = siteFooter.querySelector(".pp-footer-legal nav") || footerIntro;
+  [
+    { href: "privacy-policy.html", label: "Privacy Policy" },
+    { href: "terms-of-service.html", label: "Terms of Service" },
+    { href: "cancellation-policy.html", label: "Cancellation Policy" },
+    { href: "shipping-policy.html", label: "Shipping Policy" },
+  ].forEach(({ href, label }) => {
+    let link = siteFooter.querySelector(`a[href="${href}"]`);
+    if (!link) {
+      link = document.createElement("a");
+      link.href = href;
+      link.textContent = label;
+      footerLegalLinks.append(link);
+    }
+    if (currentPage === href) link.setAttribute("aria-current", "page");
+  });
 }
-
-[
-  { href: "contact.html", label: "Contact Us" },
-  { href: "https://www.arora-health.com/about", label: "About our Care Team" },
-].forEach(({ href, label }) => {
-  let link = footerIntro.querySelector(`a[href="${href}"]`);
-  if (!link) {
-    link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    footerIntro.append(link);
-  }
-  if (currentPage === href) link.setAttribute("aria-current", "page");
-});
-
-// Every footer points to the same legal pages, including compact account footers.
-const siteFooter = footerIntro.closest("footer");
-const footerLegalLinks = siteFooter.querySelector(".pp-footer-legal nav") || footerIntro;
-[
-  { href: "privacy-policy.html", label: "Privacy Policy" },
-  { href: "terms-of-service.html", label: "Terms of Service" },
-  { href: "cancellation-policy.html", label: "Cancellation Policy" },
-  { href: "shipping-policy.html", label: "Shipping Policy" },
-].forEach(({ href, label }) => {
-  let link = siteFooter.querySelector(`a[href="${href}"]`);
-  if (!link) {
-    link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    footerLegalLinks.append(link);
-  }
-  if (currentPage === href) link.setAttribute("aria-current", "page");
-});
 
 const mobileNavToggle = document.querySelector(".mobile-nav-toggle");
 const mobileNavMenu = document.querySelector("#mobile-nav-menu");

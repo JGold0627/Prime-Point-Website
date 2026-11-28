@@ -8,6 +8,9 @@
       name="description"
       content="Prime Point Health blood work page."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;800&amp;display=swap" />
     <link rel="stylesheet" href="css/global.css?v=47" />
     <style>
       .blood-work-page {
@@ -1937,11 +1940,10 @@
     }
   </style>
   <link rel="stylesheet" href="blood-work-buttons.css">
-  <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261125-glass-tube">
-  <link rel="preload" as="image" href="assets/bloodwork/bloodwork-glass-blood-draw-tube.png">
+  <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261128-video-outline">
   <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261125-sun">
-  <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261125-sun">
-  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261125-sun">
+  <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261128-champagne-curves">
+  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261128-tab-edges">
   <link rel="stylesheet" href="css/section-headings.css?v=2" />
 </head>
   <body class="blood-work-page">
@@ -1952,77 +1954,19 @@
            New sections are discovered automatically; use content-level reveal hooks
            inside large layouts and keep section backgrounds outside the animation. -->
       <section class="bw-intro bw-reference" id="top" aria-labelledby="bloodwork-hero-title">
+        <img class="bw-reference-media" src="assets/bloodwork/bloodwork-homepage-poster.jpg" width="1080" height="2048" alt="" aria-hidden="true" fetchpriority="high" decoding="async" draggable="false">
+        <video class="bw-reference-media bw-reference-video" id="bloodwork-hero-video" data-src="assets/bloodwork/Homepage%20Video.mp4" poster="assets/bloodwork/bloodwork-homepage-poster.jpg" width="2160" height="4096" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <div class="bw-reference-main">
-          <figure class="bw-reference-art bw-vial-art" data-bw-vial aria-label="A clear glass blood collection tube with a gold cap fills as biomarker categories appear">
-            <div class="bw-vial-scene" id="bloodwork-vial-scene">
-              <svg class="bw-vial-drawing" viewBox="0 0 720 640" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="bw-vial-blood" x1="0" x2="1">
-                    <stop stop-color="#4e0c1e"/><stop offset=".23" stop-color="#982039"/><stop offset=".5" stop-color="#80182e"/><stop offset="1" stop-color="#410b1b"/>
-                  </linearGradient>
-                  <radialGradient id="bw-vial-floor">
-                    <stop stop-color="#1d3544" stop-opacity=".14"/><stop offset="1" stop-color="#1d3544" stop-opacity="0"/>
-                  </radialGradient>
-                  <clipPath id="bw-vial-interior"><path d="M334 110H390V536a28 28 0 0 1-56 0Z" fill="#fff"/></clipPath>
-                </defs>
-                <ellipse cx="362" cy="589" rx="100" ry="20" fill="url(#bw-vial-floor)"/>
-                  <g clip-path="url(#bw-vial-interior)">
-                    <g class="bw-vial-liquid" data-bw-vial-liquid>
-                      <rect x="334" y="154" width="56" height="411" fill="url(#bw-vial-blood)"/>
-                      <ellipse cx="362" cy="154" rx="28" ry="4" fill="#ab3a50"/>
-                      <path d="M336 154q26 5 52 0" stroke="#dc8d9d" stroke-opacity=".4" stroke-width="1"/>
-                    </g>
-                  </g>
-                <image data-bw-vial-artwork href="assets/bloodwork/bloodwork-glass-blood-draw-tube.png" x="170" y="12" width="384" height="576"/>
-                <g class="bw-vial-connector bw-vial-reveal--nutrients">
-                  <path pathLength="1" d="M334 520H310L282 518H250"/><circle cx="334" cy="520" r="4"/>
-                </g>
-                <g class="bw-vial-connector bw-vial-reveal--inflammation">
-                  <path pathLength="1" d="M390 440H418L440 428H470"/><circle cx="390" cy="440" r="4"/>
-                </g>
-                <g class="bw-vial-connector bw-vial-reveal--metabolic">
-                  <path pathLength="1" d="M334 350H310L282 332H250"/><circle cx="334" cy="350" r="4"/>
-                </g>
-                <g class="bw-vial-connector bw-vial-reveal--heart">
-                  <path pathLength="1" d="M390 255H418L440 243H470"/><circle cx="390" cy="255" r="4"/>
-                </g>
-                <g class="bw-vial-connector bw-vial-reveal--hormonal">
-                  <path pathLength="1" d="M334 170H310L282 147H250"/><circle cx="334" cy="170" r="4"/>
-                </g>
-              </svg>
-              <ul class="bw-vial-callouts" aria-label="Biomarker categories">
-                <li class="bw-vial-callout bw-vial-callout--hormonal bw-vial-reveal--hormonal">
-                  <h2>Hormonal Health</h2>
-                  <ul class="bw-vial-marker-list"><li>Testosterone</li><li>Estradiol</li><li>SHBG</li><li>Thyroid (TSH, T3, T4)</li></ul>
-                </li>
-                <li class="bw-vial-callout bw-vial-callout--heart bw-vial-reveal--heart">
-                  <h2>Heart Health</h2>
-                  <ul class="bw-vial-marker-list"><li>ApoB</li><li>hsCRP</li><li>Lipoprotein(a)</li><li>Homocysteine</li></ul>
-                </li>
-                <li class="bw-vial-callout bw-vial-callout--metabolic bw-vial-reveal--metabolic">
-                  <h2>Metabolic Health</h2>
-                  <ul class="bw-vial-marker-list"><li>Glucose (A1C)</li><li>Insulin</li><li>Lipid Panel</li><li>Liver Enzymes</li></ul>
-                </li>
-                <li class="bw-vial-callout bw-vial-callout--inflammation bw-vial-reveal--inflammation">
-                  <h2>Inflammation</h2>
-                  <ul class="bw-vial-marker-list"><li>hsCRP</li><li>Fibrinogen</li><li>Ferritin</li><li>Uric Acid</li></ul>
-                </li>
-                <li class="bw-vial-callout bw-vial-callout--nutrients bw-vial-reveal--nutrients">
-                  <h2>Nutrient Status</h2>
-                  <ul class="bw-vial-marker-list"><li>Vitamin D</li><li>B12</li><li>Magnesium</li><li>Iron Studies</li></ul>
-                </li>
-              </ul>
-            </div>
-            <button class="bw-vial-control" type="button" data-bw-vial-control aria-controls="bloodwork-vial-scene" hidden>Pause animation</button>
-          </figure>
-          <div class="bw-reference-copy">
-            <h1 class="bw-reference-title" data-pp-reveal id="bloodwork-hero-title"><span>More Clarity</span><span>for What&rsquo;s Ahead</span></h1>
-            <p class="bw-reference-description" data-pp-reveal style="--pp-reveal-delay: 70ms">Your health is more than just a number. Whether you're establishing a baseline, staying on top of your annual checkup, or monitoring your health throughout treatment, our bloodwork panels provide a clearer picture of how your body is functioning, helping you make informed decisions and take a more proactive approach to your long-term health.</p>
-            <ul class="bw-reference-benefits" data-pp-reveal style="--pp-reveal-delay: 140ms" aria-label="Bloodwork benefits">
-              <li><span>100+<br>Biomarkers</span></li>
-              <li><span>Multiple<br>Panel Options</span></li>
-              <li><span>Accessible at<br>Home or In Person</span></li>
-            </ul>
+          <div class="bw-reference-copy" data-pp-reveal="fade">
+            <h1 class="bw-reference-title" id="bloodwork-hero-title">Bloodwork</h1>
+            <p class="bw-reference-tagline">Your health, in focus</p>
+          </div>
+          <div class="bw-reference-support" data-pp-reveal="fade">
+            <p class="bw-reference-description">Your health is more than just a number&mdash;get a clearer picture of what&rsquo;s happening within.</p>
+          </div>
+          <div class="bw-reference-actions" data-pp-reveal="fade">
+            <a class="bw-reference-primary" href="#bloodwork-pricing">Explore Different Tiers</a>
+            <p class="bw-reference-note">Biomarkers vary by Tier</p>
           </div>
         </div>
       </section>
@@ -2303,23 +2247,11 @@
               <figure class="bw-guide-art" role="img" aria-label="100+ biomarkers available across panel options. Your baseline: a starting point for understanding changes over time." data-pp-reveal="fade">
                 <div class="bw-guide-art-canvas" aria-hidden="true">
                   <svg class="bw-guide-art-waves" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" fill="none">
-                    <defs>
-                      <linearGradient id="bw-guide-navy" x1="20" y1="20" x2="680" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#244457"/><stop offset="0.5" stop-color="#102633"/><stop offset="1" stop-color="#0b1b26"/></linearGradient>
-                      <linearGradient id="bw-guide-ribbon" x1="90" y1="50" x2="640" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#a78d5b" stop-opacity="0.08"/><stop offset="0.48" stop-color="var(--pp-prime-gold)" stop-opacity="0.58"/><stop offset="1" stop-color="var(--pp-prime-gold)" stop-opacity="0.03"/></linearGradient>
-                      <linearGradient id="bw-guide-blue" x1="720" y1="30" x2="120" y2="550" gradientUnits="userSpaceOnUse"><stop stop-color="#7f9cab" stop-opacity="0.45"/><stop offset="1" stop-color="#345367" stop-opacity="0.03"/></linearGradient>
-                    </defs>
-                    <g id="bw-guide-wave-motif">
-                    <path fill="url(#bw-guide-navy)" d="M0 0h720v600H0z"/>
-                    <path fill="url(#bw-guide-blue)" d="M320-60h450v135C503 117 507 374 264 479 153 527 66 532-50 660V483c200-166 295-143 358-306C340 94 327 26 320-60Z"/>
-                    <path fill="url(#bw-guide-ribbon)" d="M688-60h111C652 86 658 257 507 350 320 466 160 388-55 651V522c169-198 369-173 503-287C554 144 588 24 688-60Z"/>
-                    <g stroke="#d9bd86" stroke-opacity="0.25" stroke-width="1">
-                      <path d="M758-35C589 119 643 229 472 332S136 428-28 626"/>
-                      <path d="M781-27C612 128 666 238 495 341S159 437-5 635"/>
-                      <path d="M804-19C635 137 689 247 518 350S182 446 18 644"/>
-                      <path d="M827-11C658 146 712 256 541 359S205 455 41 653"/>
-                    </g>
-                    <path d="M-40 239C104 217 152 119 250-40" stroke="#a2bbc7" stroke-opacity="0.14"/>
-                    <path d="M-40 259C124 237 172 139 270-40" stroke="#a2bbc7" stroke-opacity="0.1"/>
+                    <g stroke="#c4a46a" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round">
+                      <path d="M402 105C530 128 568 9 738 24"/>
+                      <path d="M419 129C552 149 587 34 742 50"/>
+                      <path d="M-24 402C39 532 151 568 306 608"/>
+                      <path d="M-28 431C35 552 141 592 271 624"/>
                     </g>
                   </svg>
                   <span class="bw-guide-art-label">A clearer starting point</span>
@@ -2357,19 +2289,11 @@
               <figure class="bw-guide-art bw-insights-art" role="img" aria-label="Illustrative biomarker report with an overview of heart health, metabolic health, hormones, thyroid, liver and kidneys, and nutrient status." data-pp-reveal="fade">
                 <div class="bw-insights-canvas" aria-hidden="true">
                   <svg class="bw-insights-waves" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" fill="none">
-                    <defs>
-                      <linearGradient id="bw-insights-navy" x1="0" y1="0" x2="720" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#294b5c"/><stop offset="0.55" stop-color="#142e3c"/><stop offset="1" stop-color="#0a1b26"/></linearGradient>
-                      <linearGradient id="bw-insights-gold" x1="90" y1="0" x2="570" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#d3b780" stop-opacity="0.65"/><stop offset="0.5" stop-color="#a98d55" stop-opacity="0.3"/><stop offset="1" stop-color="#b89b63" stop-opacity="0.05"/></linearGradient>
-                      <linearGradient id="bw-insights-blue" x1="600" y1="0" x2="140" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#9eb3ba" stop-opacity="0.28"/><stop offset="1" stop-color="#56798a" stop-opacity="0.03"/></linearGradient>
-                    </defs>
-                    <path fill="url(#bw-insights-navy)" d="M0 0h720v600H0z"/>
-                    <path fill="url(#bw-insights-gold)" d="M-90 360C101 242 227 179 340-70h133C359 231 142 338-90 511V360Z"/>
-                    <path fill="url(#bw-insights-blue)" d="M790-90H558C550 211 309 296 164 390 76 449 19 519-66 657H91C193 499 333 458 472 348 629 224 674 93 790-90Z"/>
-                    <g stroke="#d9bd86" stroke-opacity="0.2" stroke-width="1">
-                      <path d="M-40 433C130 282 293 242 409-35"/>
-                      <path d="M-40 456C153 306 316 266 432-11"/>
-                      <path d="M112 650C236 439 484 470 656 159S795-40 795-40"/>
-                      <path d="M139 664C263 453 511 484 683 173S822-26 822-26"/>
+                    <g stroke="#c4a46a" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round">
+                      <path d="M402 105C530 128 568 9 738 24"/>
+                      <path d="M419 129C552 149 587 34 742 50"/>
+                      <path d="M-24 402C39 532 151 568 306 608"/>
+                      <path d="M-28 431C35 552 141 592 271 624"/>
                     </g>
                   </svg>
                   <span class="bw-insights-art-label">Your health, in focus</span>
@@ -2411,7 +2335,7 @@
                   <div class="bw-insights-results">
                     <span class="bw-insights-results-label">Biomarkers</span>
                     <div class="bw-insights-ring">
-                      <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="87" stroke="#f2e4c7" stroke-opacity="0.16" stroke-width="5"/><path d="M56.5 175.34a87 87 0 1 1 108.15-17.1" stroke="#d7b779" stroke-width="6" stroke-linecap="round"/></svg>
+                      <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="87" stroke="#e8dcc5" stroke-width="5"/><path d="M56.5 175.34a87 87 0 1 1 108.15-17.1" stroke="#b08a43" stroke-width="6" stroke-linecap="round"/></svg>
                       <span>Your<br>results</span>
                     </div>
                     <span class="bw-insights-results-caption">A clearer picture</span>
@@ -2440,24 +2364,17 @@
               <figure class="bw-guide-art bw-progress-art" role="img" aria-label="An illustrative progress timeline from your baseline to a six-month check-in and ongoing tracking." data-pp-reveal="fade">
                 <div class="bw-progress-canvas" aria-hidden="true">
                   <svg class="bw-progress-waves" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" fill="none">
-                    <defs>
-                      <linearGradient id="bw-progress-navy" x1="0" y1="0" x2="680" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#2b4a59"/><stop offset="0.55" stop-color="#142e3d"/><stop offset="1" stop-color="#0b1b26"/></linearGradient>
-                      <linearGradient id="bw-progress-gold" x1="100" y1="600" x2="650" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#bda16b" stop-opacity="0.08"/><stop offset="0.5" stop-color="#cbb17c" stop-opacity="0.5"/><stop offset="1" stop-color="#e0cca5" stop-opacity="0.18"/></linearGradient>
-                      <linearGradient id="bw-progress-blue" x1="0" y1="600" x2="720" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#577e92" stop-opacity="0.06"/><stop offset="1" stop-color="#9ab2bb" stop-opacity="0.32"/></linearGradient>
-                    </defs>
-                    <path fill="url(#bw-progress-navy)" d="M0 0h720v600H0z"/>
-                    <path fill="url(#bw-progress-blue)" d="M-80 630C109 369 351 453 486 154L594-70h196C614 166 623 313 365 424 177 505 111 582 69 670Z"/>
-                    <path fill="url(#bw-progress-gold)" d="M-70 553C118 337 301 397 431 208 511 91 523 18 570-70h119C565 116 589 270 356 370 147 459 83 537-70 690Z"/>
-                    <g stroke="#ddc797" stroke-opacity="0.2">
-                      <path d="M-30 548C125 365 322 430 468 212 525 128 560 35 606-35"/>
-                      <path d="M-18 569C137 386 334 451 480 233 537 149 572 56 618-14"/>
-                      <path d="M-6 590C149 407 346 472 492 254 549 170 584 77 630 7"/>
+                    <g stroke="#c4a46a" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round">
+                      <path d="M402 105C530 128 568 9 738 24"/>
+                      <path d="M419 129C552 149 587 34 742 50"/>
+                      <path d="M-24 402C39 532 151 568 306 608"/>
+                      <path d="M-28 431C35 552 141 592 271 624"/>
                     </g>
-                    <path d="M80 382C190 270 270 410 360 334S540 342 640 212" stroke="#f4ead7" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
-                    <g fill="#e5cf9f" fill-opacity="0.1" stroke="#e5cf9f" stroke-opacity="0.7">
+                    <path d="M80 382C190 270 270 410 360 334S540 342 640 212" stroke="#ac8b4b" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+                    <g fill="#b89550" fill-opacity="0.08" stroke="#b89550" stroke-opacity="0.45">
                       <circle cx="80" cy="382" r="18"/><circle cx="640" cy="212" r="18"/>
                     </g>
-                    <g fill="#f7f4ed"><circle cx="80" cy="382" r="6"/><circle cx="640" cy="212" r="6"/></g>
+                    <g fill="#a17a36"><circle cx="80" cy="382" r="6"/><circle cx="640" cy="212" r="6"/></g>
                   </svg>
                   <span class="bw-progress-art-label">A longer view of your health</span>
                   <div class="bw-progress-stat">
@@ -2608,7 +2525,7 @@
 
 
     <script src="script.js?v=46"></script>
-    <script src="js/bloodwork-vial.js?v=2"></script>
+    <script src="js/bloodwork-hero.js?v=2"></script>
     <script src="js/bloodwork-guide.js?v=6"></script>
     <script src="js/bloodwork-pricing.js?v=10"></script>
   </body>

@@ -1,19 +1,51 @@
+/* A quiet background film with a real poster and reduced-motion support. */
 (() => {
-  const visual = document.querySelector('.bw-laptop-visual');
-  const stage = visual?.querySelector('.bw-laptop-stage');
-  if (!visual || !stage) return;
+  const film = document.querySelector('.bw-reference-video');
+  if (!film) return;
 
-  // Keep the supplied photo and real homepage in the same coordinate system.
-  // Crop the bottom 36 pixels containing the source image-size badge.
-  const fit = () => {
-    const { width, height } = visual.getBoundingClientRect();
-    if (!width || !height) return;
-    const scale = Math.max(width / 778, height / 405);
-    const left = (width - 778 * scale) / 2;
-    stage.style.transform = `translateX(${left}px) scale(${scale})`;
-  };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  let inView = !('IntersectionObserver' in window);
+  let failed = false;
+  let pendingPlay = false;
+  film.muted = true;
 
-  fit();
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(visual);
-  else window.addEventListener('resize', fit, { passive: true });
+  const shouldPlay = () => !reducedMotion.matches && !connection?.saveData && !document.hidden && inView && !failed;
+
+  async function syncPlayback() {
+    if (!shouldPlay()) {
+      film.pause();
+      return;
+    }
+    if (pendingPlay) return;
+    if (!film.getAttribute('src')) film.src = film.dataset.src;
+    pendingPlay = true;
+    try {
+      await film.play();
+      if (!shouldPlay()) film.pause();
+    } catch {
+      // Keep the poster visible if the browser blocks autoplay.
+    } finally {
+      pendingPlay = false;
+    }
+  }
+
+  film.addEventListener('playing', () => {
+    film.classList.add('has-frame');
+  });
+  film.addEventListener('error', () => {
+    failed = true;
+    film.classList.remove('has-frame');
+  });
+  reducedMotion.addEventListener('change', syncPlayback);
+  connection?.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('pageshow', syncPlayback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncPlayback();
+    }, { threshold: .05 }).observe(film.closest('.bw-reference'));
+  }
+  syncPlayback();
 })();

@@ -8,8 +8,11 @@
       name="description"
       content="Prime Point Health peptide programs."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;800&amp;display=swap" />
     <link rel="stylesheet" href="css/global.css?v=50" />
-    <link rel="stylesheet" href="css/peptides.css?v=41" />
+    <link rel="stylesheet" href="css/peptides.css?v=59" />
     <link rel="stylesheet" href="css/peptide-lineup.css?v=14" />
     <link rel="stylesheet" href="css/section-headings.css?v=2" />
     <link rel="stylesheet" href="css/care-path.css?v=11" />
@@ -18,24 +21,34 @@
     <header class="site-header" data-site-header-mount aria-label="Primary navigation"></header>
 
     <main>
-      <section class="peptides-hero" id="top" aria-label="Peptide Therapy hero">
+      <section class="peptides-hero" id="top" aria-labelledby="peptides-hero-title">
         <img class="peptides-hero-image" src="assets/Peptides/peptide-cellular-hero.webp"
           width="1672" height="941" alt="" aria-hidden="true"
           fetchpriority="high" decoding="async" draggable="false" />
         <div class="peptides-hero-content">
-          <div class="peptides-hero-copy">
-            <h1 class="peptides-hero-title">
-              <span>Peptide therapy</span>
-              <span>tailored for you</span>
-            </h1>
-            <p class="peptides-hero-lede">
-              Physician-guided peptide therapy designed to support recovery, performance, sleep, focus, metabolism, and healthy aging&mdash;personalized around your goals and your biology.
-            </p>
+          <div class="peptides-hero-copy" data-pp-reveal="fade">
+            <h1 class="peptides-hero-title" id="peptides-hero-title">Peptide Therapy</h1>
+            <p class="peptides-hero-tagline">Trusted and Transparent</p>
           </div>
-
-          <a class="peptides-assessment-bubble" href="#peptide-lineup" aria-label="Learn more about the peptides in our lineup">
-            <span>Learn More</span><span aria-hidden="true">&rarr;</span>
-          </a>
+          <div class="peptides-hero-support" data-pp-reveal="fade">
+            <p class="peptides-hero-lede">
+              Explore your options with licensed clinical guidance and a clear understanding of your care.
+            </p>
+            <a class="peptides-hero-cta" href="#peptide-lineup">
+              Explore peptide options
+            </a>
+            <p class="peptides-hero-note">Prescribed only when clinically appropriate.</p>
+          </div>
+        </div>
+        <div class="peptides-sources" id="peptide-sources" data-pp-reveal="fade">
+          <div class="peptides-sources-summary">
+            <span class="peptides-sources-title">The Prime Point Difference</span>
+            <span class="peptides-sources-intro">Explore the difference between Prime Point and <strong>&ldquo;Research use only&rdquo;</strong></span>
+            <a class="peptides-sources-action" href="prime-point-difference.html" aria-label="Learn more about the Prime Point Difference">
+              <span class="peptides-sources-action-label">Learn More</span>
+              <svg class="peptides-sources-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -68,10 +81,11 @@
                    https://www.sciencedirect.com/science/article/pii/S0021967312014550;
                    https://pubmed.ncbi.nlm.nih.gov/34324435/;
                    https://jointdrs.org/full-text/1851/eng -->
+              <!-- TB-500 naming distinction: https://pubmed.ncbi.nlm.nih.gov/22962027/; https://www.fda.gov/media/193349/download -->
               <button type="button" data-profile="bpc-157-tb4" data-href="bpc-157-tb4.html"
                 data-photo="assets/Peptides/bpc-157-tb4-shoulder-rehab-header.webp"
-                data-overview="BPC-157 and TB-4 are two peptides often discussed together for tissue recovery. BPC-157 is a peptide originally derived from a protein found in stomach fluid. TB-4 (thymosin beta-4) is a naturally occurring peptide found in nearly every human cell, with a known role in how cells move and rebuild after injury. They're studied together because they appear to work through different but complementary pathways involved in tissue and muscle repair. TB-4 is the full-length peptide that TB-500 is derived from."
-                data-function="In laboratory and animal research, BPC-157 and TB-4 have been studied for their roles in the body's repair process. BPC-157 has been linked to new blood vessel formation (angiogenesis), growth factor signaling, and protection of tendon, muscle, and gut tissue in animal models, while TB-4 has been linked to cell migration, reduced inflammation, and tissue remodeling, which are key steps in healing. The idea behind combining them is that BPC-157 supports the blood supply and signaling around an injury while TB-4 helps repair cells get where they need to go.">BPC-157 / TB-4</button>
+                data-overview="BPC-157 and TB-500 are two investigational peptides often discussed together for tissue recovery. BPC-157 is a peptide originally derived from a protein found in stomach fluid. TB-500 is a synthetic fragment of thymosin beta-4, rather than the full-length peptide. Research on the full-length peptide does not establish the effects of TB-500, and the combination's benefits in humans remain unproven."
+                data-function="In laboratory and animal research, BPC-157 has been linked to new blood vessel formation (angiogenesis), growth factor signaling, and protection of tendon, muscle, and gut tissue. Full-length thymosin beta-4 has been studied for cell migration, inflammation, and tissue remodeling. TB-500 is a fragment of that peptide; these findings do not establish the benefits of the BPC-157 / TB-500 combination in humans.">BPC-157 / TB-500</button>
               <button type="button" data-profile="mots-c" data-href="mots-c.html"
                 data-photo="assets/Peptides/mots-c-endurance-header.webp"
                 data-overview="MOTS-c is a naturally occurring peptide your cells make using instructions in the DNA of their mitochondria, which help turn food into energy. It plays a role in how the body manages energy and responds to physical activity, making it an area of interest in metabolic health and exercise research.">MOTS-c</button>
@@ -117,7 +131,7 @@
           </template>
           <noscript><ul aria-label="Peptide profiles">
             <li><a href="bpc-157.html">BPC-157</a></li>
-            <li><a href="bpc-157-tb4.html">BPC-157 / TB-4</a></li>
+            <li><a href="bpc-157-tb4.html">BPC-157 / TB-500</a></li>
             <li><a href="mots-c.html">MOTS-c</a></li>
             <li><a href="kpv.html">KPV</a></li>
             <li><a href="semax.html">Semax</a></li>
@@ -127,14 +141,14 @@
         </div>
       </section>
 
-      <section class="care-path" id="peptide-standard" aria-labelledby="peptide-standard-title" data-care-path data-pp-reveal="off">
+      <section class="care-path" id="peptide-standard" aria-labelledby="peptide-standard-title" data-care-path>
         <img class="care-path-background" src="assets/Peptides/care-path-courtyard.webp" width="1774" height="887" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="care-path-inner">
-          <header class="care-path-heading">
+          <header class="care-path-heading" data-pp-reveal="fade">
             <p class="care-path-eyebrow">From understanding to your doorstep</p>
             <h2 class="pp-section-heading" id="peptide-standard-title">Your path, made Easy</h2>
           </header>
-          <ol class="care-path-steps" role="list" aria-label="Your four steps with Prime Point">
+          <ol class="care-path-steps" data-pp-reveal="fade" role="list" aria-label="Your four steps with Prime Point">
             <li class="care-path-step" data-care-step>
               <div class="care-path-card">
                 <span class="care-path-number" aria-hidden="true">01</span>

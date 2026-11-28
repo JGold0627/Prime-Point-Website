@@ -1,0 +1,181 @@
+/* Match the guide to the site's continuous ivory canvas and editorial type. */ #main, .difference-footer { --difference-champagne: #b9a37b; --difference-line: rgba(185, 163, 123, .38); --difference-paper: #fcfbf8; --sans: Inter, "Segoe UI", Arial, sans-serif; --body: #0f1f2d; --hairline: var(--difference-line); --gutter: var(--pp-page-gutter, clamp(20px, 4vw, 56px)); background: #f6f4f0; color: #0f1f2d; font-family: var(--sans); font-size: 1rem; line-height: 1.65; }
+#main ::selection, .difference-footer ::selection { background: #e6ddcb; color: #0f1f2d; }
+#main :focus-visible, .difference-footer :focus-visible { outline: 2px solid #8f6927; outline-offset: 5px; }
+#main .shell, .difference-footer .shell { max-width: 1440px; padding-inline: var(--gutter); }
+#main > section, #main .guide-nav { background: #f6f4f0; }
+#main > section + section { position: relative; }
+#main > section + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter)));
+  height: 1px;
+  background: var(--difference-champagne);
+  opacity: .65;
+  pointer-events: none;
+}
+#main > section[id] { scroll-margin-top: calc(var(--pp-header-height, 115px) + 24px); }
+#main :is(p, dd, th, td), .difference-footer :is(p, a, strong) { color: #0f1f2d; }
+#main :is(h1, h2) { color: #0f1f2d; font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; text-align: center; }
+#main h1 { font-size: clamp(4rem, calc(1rem + 4vw), 4.75rem); line-height: 1.08; }
+#main h2, #main .closing-copy h2 { font-size: calc(clamp(1.625rem, calc(1.25rem + 2vw), 3.25rem) + 3px); line-height: 1.12; }
+#main :is(h1, h2) :is(em, span) { color: inherit; font-size: inherit; font-style: normal; font-weight: inherit; }
+#main .quality-intro h2 em { display: inline; }
+#main #label-title em { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .12em; text-decoration-skip-ink: auto; }
+/* Keep every label as quiet supporting copy beneath its heading. */ #main .kicker { display: block; margin: 16px 0 0; color: #0f1f2d; font-family: var(--sans); font-size: .95rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; text-transform: none; }
+#main .kicker::before { content: none; }
+#main .hero-inner { min-height: 620px; padding-block: 76px 84px; justify-content: flex-start; }
+#main .hero-content { width: 61%; max-width: 780px; text-align: left; }
+#main h1 { text-align: left; }
+#main h1 span { white-space: nowrap; }
+#main .hero-picture { inset: 0 0 0 50%; }
+#main .hero-photo { height: 100%; object-fit: contain; object-position: center; }
+#main .hero-picture::after { content: none; }
+#main .hero-image-caption { position: absolute; z-index: 1; bottom: 12px; inset-inline: 20px; margin: 0; color: #53606b; font-size: .75rem; font-weight: 400; line-height: 1.5; text-align: center; }
+#main .lead { max-width: 34rem; margin: 20px 0 0; font-size: 1.08rem; line-height: 1.65; }
+#main .hero-actions { justify-content: flex-start; gap: 24px; margin-top: 30px; }
+#main .primary { min-height: 60px; padding: 16px 28px; border: 1px solid var(--pp-cta-border-color, rgba(143, 105, 39, .48)); border-radius: 8px; background: #0f1f2d; color: #f6f4f0; font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; box-shadow: 0 12px 26px rgba(15, 31, 45, .15); transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+#main .primary:hover, #main .primary:focus-visible { border-color: #b9a37b; background: #233c50; color: #f6f4f0; box-shadow: 0 16px 32px rgba(15, 31, 45, .18); }
+#main .text-link { color: #0f1f2d; font-size: .95rem; font-weight: 600; text-decoration-color: #b9a37b; }
+#main .guide-nav { border-color: var(--difference-line); }
+#main .guide-inner { min-height: 76px; gap: 36px; padding-block: 12px; }
+#main .guide-caption { display: block; color: #0f1f2d; font-size: .9rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+#main .guide-links { flex-wrap: wrap; gap: 8px 32px; }
+#main .guide-links a { display: inline-flex; align-items: center; min-height: 40px; color: #0f1f2d; font-size: .9rem; }
+#main .guide-links a:hover { color: #8f6927; }
+#main :is(.label-section, .testing-section, .comparison-section, .quality-section, .faq-section) { padding-block: clamp(72px, 7vw, 112px); }
+#main :is(.label-layout, .testing-layout, .quality-layout, .faq-layout) { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 36px; text-align: center; }
+#main :is(.label-layout, .testing-intro, .quality-intro) h2 { max-width: 60rem; margin-inline: auto; }
+#main :is(.testing-intro, .quality-intro) { width: 100%; }
+#main .label-copy { width: 100%; max-width: 52rem; font-size: 1rem; line-height: 1.7; }
+#main .section-heading { max-width: 60rem; margin-inline: auto; text-align: center; }
+#main :is(.testing-intro, .quality-intro, .section-heading) > p:not(.kicker) { max-width: 48rem; margin: 22px auto 0; font-size: 1rem; line-height: 1.65; }
+#main :is(.testing-questions, .quality-list, .faq-list) { width: 100%; max-width: 56rem; margin-inline: auto; }
+#main .lab-figure { max-width: 56rem; margin: 36px auto 0; }
+#main .lab-figure img { aspect-ratio: 2.6; }
+#main .testing-questions { padding: 4px 28px; border: 1px solid var(--difference-line); border-radius: 22px; background: var(--difference-paper); box-shadow: 0 14px 38px rgba(59, 46, 24, .06); }
+#main .question { border-color: var(--difference-line); }
+#main .question:last-child { border-bottom: 0; }
+#main .question summary { gap: 8px; padding: 24px 44px; }
+#main .q-title { color: #0f1f2d; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
+#main .q-term { color: #0f1f2d; font-size: .82rem; font-weight: 500; line-height: 1.45; letter-spacing: 0; text-transform: none; }
+#main :is(.question, .faq) summary i { border: 1px solid var(--difference-line); background: #f6f4f0; color: #0f1f2d; }
+#main .question[open] summary i, #main :is(.question, .faq) summary:hover i { background: #eee7d9; }
+#main :is(.question, .faq) p { max-width: 48rem; margin-inline: auto; padding: 0 24px 24px; color: #0f1f2d; font-size: .98rem; line-height: 1.65; }
+#main .table-shell { margin-top: 36px; border-color: var(--difference-line); border-radius: 20px; box-shadow: 0 14px 38px rgba(59, 46, 24, .04); }
+#main thead, #main tbody th { background: #f1eee7; }
+#main thead th:first-child { color: #0f1f2d; font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+#main thead th:nth-child(3) { background: #ece4d4; }
+#main :is(tbody th, tbody td), #main :is(thead th, tbody td):nth-child(2), #main :is(thead th, tbody td):nth-child(3) { border-color: var(--difference-line); }
+#main tbody th { font-weight: 600; }
+#main tbody td { background: #fcfbf8; }
+#main tbody td:nth-child(3) { background: #f6f2e9; color: #0f1f2d; }
+#main .mobile-col, #main .fineprint { color: #0f1f2d; }
+#main .fineprint { max-width: 60rem; margin: 22px auto 0; line-height: 1.65; text-align: center; }
+#main .quality-list > div, #main .faq-list, #main .faq { border-color: var(--difference-line); }
+#main .quality-list > div { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: center; justify-items: stretch; gap: 10px clamp(20px, 3vw, 36px); padding-block: 26px; text-align: left; }
+#main .quality-list dd { max-width: 44rem; }
+#main .quality-list dt { color: #0f1f2d; font-size: 1.7rem; line-height: 1.2; letter-spacing: -.015em; }
+#main .faq summary { padding: 24px 44px; font-weight: 600; }
+#main .faq p a { color: #0f1f2d; text-decoration-color: #b9a37b; }
+/* Keep the questions and coastal invitation together in one section. */
+#main .faq-column { display: grid; align-content: start; gap: 32px; width: 100%; min-width: 0; }
+#main .faq-layout .closing-panel { display: flex; align-items: center; width: 100%; min-width: 0; background: #f6f4f0; border: 1px solid var(--difference-line); }
+#main .faq-layout .coastal-photo { position: absolute; inset: 0; aspect-ratio: auto; }
+#main .coastal-photo::after { background: linear-gradient(180deg, rgba(246, 244, 240, .96), rgba(246, 244, 240, .87) 48%, rgba(246, 244, 240, .45)); }
+#main .closing-copy { width: 100%; max-width: none; margin-inline: auto; padding: clamp(32px, 3.2vw, 48px); text-align: center; }
+#main .closing-copy h2 { font-size: clamp(2rem, 3.3vw, 2.85rem); }
+#main .closing-copy > p:not(.kicker) { max-width: 28rem; margin: 22px auto 28px; }
+.difference-footer { border-color: var(--difference-line); }
+.difference-footer .foot-bottom { border-color: var(--difference-line); }
+.difference-footer .footer-reading a:hover, .difference-footer .foot-bottom a:hover { color: #8f6927; }
+
+/* Pair the testing introduction and image with the question panel on desktop. */
+@media (min-width: 871px) {
+#main .testing-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+#main .testing-intro, #main .testing-questions { min-width: 0; }
+#main .testing-questions { align-self: stretch; }
+#main .lab-figure img { aspect-ratio: 1.6; }
+#main .faq-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(32px, 4vw, 64px); }
+#main .faq-column { min-height: var(--faq-panel-height, 0px); }
+#main .faq-layout .closing-panel { height: var(--faq-panel-height, auto); }
+}
+
+@media (max-width: 1100px) and (min-width: 871px) {
+#main .hero-content { width: 50%; }
+#main h1 { font-size: clamp(2.75rem, 5.4vw, 4rem); }
+#main .guide-inner { gap: 24px; }
+#main .guide-links { column-gap: 22px; }
+#main .testing-questions { padding-inline: 22px; }
+}
+
+@media (max-width: 870px) {
+#main h1 { font-size: 3rem; }
+#main h1 span { white-space: normal; }
+#main .hero-inner { min-height: 0; padding-block: 52px 28px; }
+#main .hero-content { width: 100%; max-width: 100%; }
+#main .hero-picture { position: relative; inset: auto; aspect-ratio: auto; margin-top: 0; padding-inline: var(--gutter); }
+#main .hero-photo { height: auto; max-width: 640px; margin-inline: auto; object-position: center; }
+#main .hero-image-caption { position: relative; inset: auto; max-width: 640px; margin: 4px auto 16px; }
+#main .lead { max-width: 38rem; font-size: 1rem; }
+#main .hero-actions { margin-top: 26px; gap: 20px; }
+#main .guide-inner { display: block; padding-block: 18px; }
+#main .guide-caption { margin-bottom: 8px; }
+#main .guide-links { gap: 4px 22px; }
+#main .guide-links a { min-height: 36px; }
+#main :is(.label-section, .testing-section, .comparison-section, .quality-section, .faq-section) { padding-block: 56px; }
+#main :is(.label-layout, .testing-layout, .quality-layout, .faq-layout) { gap: 28px; }
+#main .lab-figure { margin-top: 28px; }
+#main .lab-figure img { aspect-ratio: 1.8; }
+#main .testing-questions { padding-inline: 24px; }
+#main .table-shell { margin-top: 28px; border: 0; border-radius: 0; box-shadow: none; }
+#main tbody tr { border-color: var(--difference-line); border-radius: 16px; }
+#main tbody th { border-top: 0; }
+#main tbody td:nth-child(2) { border-left: 0; }
+#main tbody td { font-size: .95rem; }
+#main .quality-list dt { font-size: 1.5rem; }
+#main .faq-column { gap: 28px; }
+#main .faq-layout .closing-panel { min-height: 460px; }
+#main .closing-copy { padding: 40px 28px; }
+}
+
+@media (max-width: 430px) {
+#main h1 { font-size: 2.5rem; }
+#main h1 span { white-space: normal; }
+#main .hero-inner { padding-top: 40px; }
+#main .hero-picture { aspect-ratio: auto; }
+#main .kicker { margin-top: 14px; font-size: .9rem; }
+#main .primary { min-height: 56px; padding-inline: 24px; }
+#main .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; }
+#main .text-link { font-size: .93rem; }
+#main .guide-links { column-gap: 18px; }
+#main .testing-questions { padding-inline: 20px; border-radius: 18px; }
+#main .question summary { padding: 22px 36px; }
+#main .faq summary { padding-inline: 36px; }
+#main .q-title { font-size: 1.35rem; }
+#main .quality-list > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#main :is(.question, .faq) p { padding-inline: 0; font-size: .95rem; }
+#main tbody td { padding: 16px 12px; }
+#main .mobile-col { font-size: .8rem; }
+#main .closing-copy { padding-inline: 22px; }
+}
+
+@media (max-width: 365px) {
+#main tbody td:nth-child(3) { border-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+#main .primary { transition: none; }
+}
+
+@media print {
+#main, #main > section, .difference-footer { background: #fff; }
+#main h1 { font-size: 36pt; }
+#main h2 { font-size: 25pt; }
+#main .hero-inner { min-height: 0; padding-block: 24px; }
+#main :is(.label-section, .testing-section, .comparison-section, .quality-section, .faq-section) { padding-block: 16px; }
+#main .testing-questions, #main .table-shell { box-shadow: none; }
+#main .faq-column { min-height: 0; }
+#main .faq-layout .closing-panel { display: none; }
+}
+

@@ -1,296 +1,282 @@
-/* Cream bloodwork hero with a fixed-size animated sample illustration. */
-.bw-reference {
-  --bw-reference-ivory: #f7f4ed;
-  --bw-reference-gold: var(--pp-prime-gold);
-  padding: 0;
-  background: var(--bw-reference-ivory);
-  color: var(--pp-prime-navy);
-}
+/* The bloodwork film continues behind this page's shared navigation. */
 body.blood-work-page .site-header {
-  background: #f7f4ed;
+  background: transparent;
+  color: #fffdf8;
 }
-.bw-reference-main {
+
+body.blood-work-page .site-header::after { content: none; }
+
+body.blood-work-page .site-header .nav-links > .nav-link,
+body.blood-work-page .site-header .nav-links > .glp-nav-dropdown > :is(.glp-nav-link, .glp-nav-trigger) {
+  color: #fffdf8;
+  text-shadow: 0 1px 8px rgba(15, 31, 45, .3);
+}
+
+body.blood-work-page .site-header .nav-links > .nav-link:is(:hover, :focus-visible, .nav-link-active),
+body.blood-work-page .site-header .nav-links > .glp-nav-dropdown:is(:hover, :focus-within, .is-open) > :is(.glp-nav-link, .glp-nav-trigger),
+body.blood-work-page .site-header .nav-links > .glp-nav-dropdown > .nav-link-active {
+  color: #e5d2ad;
+}
+
+body.blood-work-page .site-header .nav-link::after {
+  background: linear-gradient(90deg, transparent, #e5d2ad, transparent);
+}
+
+body.blood-work-page .site-header .nav-actions .header-login,
+body.blood-work-page .site-header .mobile-nav-toggle,
+body.blood-work-page .site-header .header-member-settings {
+  border-color: rgba(255, 253, 248, .55);
+  background: rgba(15, 31, 45, .24);
+  color: #fffdf8;
+  box-shadow: none;
+}
+
+body.blood-work-page .site-header .nav-actions .header-login:is(:hover, :focus-visible),
+body.blood-work-page .site-header .mobile-nav-toggle:is(:hover, [aria-expanded="true"]),
+body.blood-work-page .site-header .header-member-settings:is(:hover, [aria-expanded="true"]) {
+  border-color: #e5d2ad;
+  background: rgba(15, 31, 45, .55);
+}
+
+body.blood-work-page .site-header .header-member-greeting strong { color: #fffdf8; }
+body.blood-work-page .site-header .header-member-greeting small { color: #e5d2ad; }
+
+body.blood-work-page .site-header :is(.brand, .nav-link, .glp-nav-trigger, .header-login, .mobile-nav-toggle, .header-member-settings):focus-visible {
+  outline: 2px solid #e5d2ad;
+  outline-offset: 4px;
+}
+
+.bw-reference {
+  --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height)));
+  --bw-heading-gap: clamp(64px, 8.8svh, 84px);
   position: relative;
   isolation: isolate;
-  container-type: inline-size;
-  aspect-ratio: 1942 / 900;
-  overflow: hidden;
-  background: var(--bw-reference-ivory);
+  min-height: var(--bw-scene-height);
+  width: 100%;
+  background-color: #f7f4ed;
+  color: #0f1f2d;
+  overflow: visible;
 }
-.bw-reference-art {
+
+/* Poster and video share the same crop to prevent a jump when playback starts. */
+.bw-reference-media {
   position: absolute;
-  z-index: 0;
-  inset: 0 0 0 44%;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  overflow: hidden;
-  container-type: size;
-  background: radial-gradient(ellipse at 51% 49%, rgba(222,230,229,.68), transparent 62%);
+  inset: calc(0px - var(--pp-header-height)) 0 auto;
+  z-index: -3;
+  width: 100%;
+  height: calc(100% + var(--pp-header-height));
+  object-fit: cover;
+  object-position: 50% 62%;
+  filter: saturate(.76);
+  pointer-events: none;
 }
-.bw-reference-copy {
-  --bw-reference-copy-gap: 2.6cqw;
+
+.bw-reference-video {
+  z-index: -2;
+  opacity: 0;
+}
+
+.bw-reference-video.has-frame { opacity: 1; }
+
+.bw-reference::before {
+  content: "";
+  position: absolute;
+  inset: calc(0px - var(--pp-header-height)) 0 auto;
+  height: calc(100% + var(--pp-header-height));
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(15, 31, 45, .22), transparent 30%),
+    radial-gradient(ellipse 62% 66% at 50% 34%, rgba(15, 31, 45, .4) 0%, rgba(15, 31, 45, .28) 48%, transparent 100%),
+    linear-gradient(180deg, rgba(15, 31, 45, .4), rgba(15, 31, 45, .34));
+  pointer-events: none;
+}
+
+.bw-reference-main {
   position: relative;
   z-index: 1;
-  width: 43%;
-  /* Match the header logo artwork, including its transparent left inset. */
-  margin-left: calc(var(--pp-page-gutter) + (var(--pp-header-height) - 10px) * 0.072265625);
-  padding-top: 4.2cqw;
+  width: min(calc(100% - var(--pp-page-gutter) * 2), 1200px);
+  min-height: var(--bw-scene-height);
+  margin-inline: auto;
+  padding: clamp(76px, 14svh, 126px) 0 clamp(88px, 11svh, 112px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
 }
-body.blood-work-page main .bw-reference-eyebrow {
-  margin: 0 0 1.2cqw;
-  color: var(--bw-reference-gold);
-  font-size: 1cqw;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  line-height: 1.4;
-  text-transform: none;
+
+.bw-reference-copy {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  margin-top: calc(var(--bw-heading-gap) - 24px);
 }
-.bw-reference-title {
-  margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 5.25cqw;
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+
+.bw-reference-support {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 24px 0 40px;
 }
-.bw-reference-title > span { display: block; }
-body.blood-work-page main .bw-reference-title,
-.bw-reference-title > span { color: var(--pp-prime-navy); }
-/* Fit the complete subheader between the headline and the bottom benefits. */
-body.blood-work-page main .bw-reference-description {
-  width: min(100%, 38cqw);
-  margin: clamp(24px, 2.2cqw, 32px) 0 0;
-  color: var(--pp-prime-navy);
-  font-size: clamp(16px, 1.3cqw, 20px);
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0;
-  text-wrap: pretty;
-}
-.bw-reference-benefits {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  width: max-content;
+
+.bw-reference-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
   max-width: 100%;
-  gap: 0;
-  margin: var(--bw-reference-copy-gap) 0 2.6cqw;
-  padding: 0;
-  list-style: none;
 }
-.bw-reference-benefits li {
+
+.bw-reference-actions .bw-reference-primary {
+  margin-top: 0;
+}
+
+.bw-reference-tagline {
+  color: var(--pp-prime-navy);
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+  letter-spacing: .32em;
+  padding-inline-start: .32em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.bw-reference-tagline {
   display: flex;
   align-items: center;
-  gap: 0.85cqw;
-  min-width: 0;
-  margin: 0;
-  padding: 0 1cqw 0 0;
-  font-size: 1.02cqw;
-  font-weight: 400;
+  justify-content: center;
+  gap: clamp(8px, 1.2vw, 16px);
+  margin: clamp(8px, .6vw, 10px) 0 0;
+  font-size: clamp(.625rem, 1vw, .875rem);
+  font-weight: 500;
   line-height: 1.4;
 }
-.bw-reference-benefits li + li { padding-left: 1.35cqw; border-left: 1px solid rgba(var(--pp-gold-rgb),0.3); }
-.bw-reference-benefit-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 3.5cqw;
-  height: 3.5cqw;
-  border: 1px solid var(--bw-reference-gold);
-  border-radius: 50%;
-  color: var(--bw-reference-gold);
-  box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+
+.bw-reference-tagline::before,
+.bw-reference-tagline::after {
+  content: "";
+  flex: 0 0 clamp(18px, 4vw, 56px);
+  height: 1px;
+  background: var(--pp-prime-gold);
+  opacity: .7;
 }
-.bw-reference-benefit-icon svg { width: 1.7cqw; height: 1.7cqw; }
-.bw-reference svg { fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+
+.bw-reference-title {
+  margin: 0;
+  color: #0f1f2d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: calc(clamp(1.375rem, 4vw, 3.25rem) * 1.05);
+  font-weight: 400;
+  letter-spacing: .025em;
+  word-spacing: .22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+.bw-reference-title::after {
+  content: none;
+}
+
+.bw-reference-description {
+  max-width: 710px;
+  margin: 0 auto;
+  color: #0f1f2d;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
 .bw-reference-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1.6cqw;
-  min-height: 4.1cqw;
-  padding: 0.8cqw 2.6cqw;
-  border: 1px solid rgba(var(--pp-gold-rgb),0.35);
-  border-radius: 999px;
-  color: #f6f4f0;
-  background: linear-gradient(135deg, #142a39, #0f1f2d);
-  font-size: 1.3cqw;
-  line-height: 1.4;
+  max-width: 100%;
+  min-height: 64px;
+  padding: 18px clamp(28px, 3.8vw, 56px);
+  border: 1px solid rgba(255, 253, 248, .55);
+  border-radius: var(--pp-cta-radius);
+  background: rgba(15, 31, 45, .24);
+  color: #fffdf8;
+  font-size: .95rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: background 160ms ease;
-}
-.bw-reference-primary svg { width: 1.3cqw; height: 1.3cqw; }
-.bw-reference-primary:hover { background: #263f50; }
-.bw-reference a:focus-visible { outline: 2px solid #0f1f2d; outline-offset: 5px; }
-.bw-reference-accessible { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-/* Lift the headline and supporting statement by 15% of the desktop hero height.
-   Keep the copy height fixed so the benefits remain anchored to the bottom. */
-@media (min-width: 1101px) {
-  .bw-reference-copy {
-    --bw-reference-copy-gap: 1.4cqw;
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100cqw * 900 / 1942);
-    padding-top: calc(100cqw * 315 / 1942 - 5.145cqw);
-  }
-  .bw-reference-benefits { margin: auto 0 0; }
-  .bw-reference-primary { align-self: flex-start; margin-top: auto; }
-  .bw-reference-primary:focus-visible { outline-color: var(--pp-prime-gold); outline-offset: -5px; }
-}
-@media (min-width: 1101px) and (max-width: 1440px) {
-  .bw-reference-copy { margin-left: calc(clamp(14px, 2.2vw, 32px) + (var(--pp-header-height) - 24px) * 0.072265625); }
-}
-@media (min-width: 1101px) and (max-width: 1440px) and (hover: none) and (pointer: coarse) {
-  .bw-reference-copy { margin-left: calc(var(--pp-page-gutter) + (var(--pp-header-height) - 24px) * 0.072265625); }
-}
-@media (max-width: 1100px) {
-  .bw-reference-main { display: flex; flex-direction: column; aspect-ratio: auto; }
-  .bw-reference-copy { --bw-reference-copy-gap: 28px; order: 0; width: min(100%, 690px); margin: 0 auto; padding: clamp(84px, 10vw, 110px) var(--pp-page-gutter) 30px; }
-  body.blood-work-page main .bw-reference-eyebrow { margin-bottom: 20px; font-size: 0.72rem; }
-  .bw-reference-title { font-size: clamp(2.5rem, 6.5vw, 4.4rem); line-height: 1.03; }
-  body.blood-work-page main .bw-reference-description { width: min(100%, 560px); margin-top: 24px; font-size: clamp(1rem, 1.6vw, 1.125rem); }
-  .bw-reference-benefits { width: 100%; margin: var(--bw-reference-copy-gap) 0 28px; grid-template-columns: 1fr 1fr 1.1fr; gap: 0; }
-  .bw-reference-benefits li { gap: 10px; padding-right: 12px; font-size: 0.78rem; }
-  .bw-reference-benefits li + li { padding-left: 14px; }
-  .bw-reference-benefit-icon { flex-basis: 40px; height: 40px; }
-  .bw-reference-benefit-icon svg { width: 23px; height: 23px; }
-  .bw-reference-primary { gap: 25px; min-height: 54px; padding: 15px 27px; font-size: 0.95rem; }
-  .bw-reference-primary svg { width: 20px; height: 20px; }
-  .bw-reference-art {
-    position: relative;
-    order: 1;
-    inset: auto;
-    width: 100%;
-    height: clamp(520px, 75vw, 660px);
-  }
-}
-@media (max-width: 540px) {
-  .bw-reference-copy { padding-top: 84px; }
-  .bw-reference-title { font-size: clamp(2rem, 8.9vw, 3rem); }
-  .bw-reference-benefits li { flex-direction: column; align-items: flex-start; gap: 10px; padding-right: 8px; font-size: 0.73rem; }
-  .bw-reference-benefits li + li { padding-left: 12px; }
-  .bw-reference-benefit-icon { flex-basis: 38px; width: 38px; height: 38px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bw-reference-primary { transition: none; }
+  box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-/* The vessel, connector endpoints, and cards share one coordinate system. */
-.bw-vial-scene {
-  position: relative;
-  width: min(100%, 112.5cqh);
-  aspect-ratio: 9 / 8;
-  container-type: inline-size;
+.bw-reference-primary { margin-top: 30px; }
+
+.bw-reference-primary:is(:hover, :focus-visible) {
+  border-color: #e5d2ad;
+  background: rgba(15, 31, 45, .55);
 }
-.bw-reference .bw-vial-drawing {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: none;
-  pointer-events: none;
+
+.bw-reference-primary:focus-visible {
+  outline: 2px solid #e5d2ad;
+  outline-offset: 4px;
 }
-.bw-vial-liquid { transform-box: view-box; transform-origin: 362px 564px; }
-.bw-vial-art.is-loading .bw-vial-drawing { opacity: 0; }
-.bw-vial-callouts { margin: 0; padding: 0; list-style: none; }
-.bw-vial-callout {
-  position: absolute;
-  box-sizing: border-box;
-  width: 33%;
-  margin: 0;
-  padding: clamp(10px, 2cqw, 16px);
-  border: 1px solid rgba(173,145,94,.32);
-  border-radius: 13px;
-  background: linear-gradient(135deg, rgba(255,254,250,.97), rgba(249,247,240,.96));
-  box-shadow: 0 12px 26px rgba(26,45,57,.065), 0 2px 5px rgba(26,45,57,.025), inset 0 1px 0 #fff;
+
+.bw-reference-note {
+  margin: 13px 0 0;
+  color: #344654;
+  font-size: clamp(.82rem, 1vw, .95rem);
+  font-style: italic;
+  line-height: 1.5;
 }
-body.blood-work-page main .bw-vial-callout h2 {
-  margin: 0 0 7px;
-  color: #142c3c;
-  font-family: inherit;
-  font-size: clamp(13px, 2.15cqw, 16px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -.015em;
-}
-.bw-vial-marker-list {
-  display: grid;
-  gap: 3px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-body.blood-work-page main .bw-vial-marker-list li {
-  display: grid;
-  grid-template-columns: 7px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 7px;
-  margin: 0;
-  padding: 0;
-  color: #52616a;
-  font-family: inherit;
-  font-size: clamp(11.5px, 1.7cqw, 13px);
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-.bw-vial-marker-list li::before { content: '\2013'; color: #98763c; }
-.bw-vial-callout--hormonal { left: 1.5%; top: 12%; }
-.bw-vial-callout--heart { right: 1.5%; top: 27%; }
-.bw-vial-callout--metabolic { left: 1.5%; top: 41%; }
-.bw-vial-callout--inflammation { right: 1.5%; top: 56%; }
-.bw-vial-callout--nutrients { left: 1.5%; top: 70%; }
-.bw-vial-reveal--nutrients { --reveal-at: 1.2s; }
-.bw-vial-reveal--inflammation { --reveal-at: 2.55s; }
-.bw-vial-reveal--metabolic { --reveal-at: 4.05s; }
-.bw-vial-reveal--heart { --reveal-at: 5.65s; }
-.bw-vial-reveal--hormonal { --reveal-at: 7.1s; }
-.bw-vial-connector path { fill: none; stroke: #b08b47; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.bw-vial-connector circle { fill: #fffdf8; stroke: #a5803f; stroke-width: 1.5; }
-.bw-vial-art.is-animating .bw-vial-liquid { animation: bw-vial-fill 8s linear both; }
-.bw-vial-art.is-animating .bw-vial-callout { animation: bw-vial-card-in 500ms cubic-bezier(.2,.7,.25,1) calc(var(--reveal-at) + 180ms) both; }
-.bw-vial-art.is-animating .bw-vial-connector path { animation: bw-vial-line-in 480ms ease var(--reveal-at) both; }
-.bw-vial-art.is-animating .bw-vial-connector circle { animation: bw-vial-dot-in 350ms ease var(--reveal-at) both; }
-.bw-vial-art.is-paused :is(.bw-vial-liquid, .bw-vial-callout, .bw-vial-connector path, .bw-vial-connector circle) { animation-play-state: paused; }
-.bw-vial-control {
-  position: absolute;
-  right: 6%;
-  bottom: 16px;
-  min-height: 36px;
-  padding: 8px 0;
-  border: 0;
-  background: transparent;
-  color: #52616a;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-decoration-color: #c5ae83;
-  text-underline-offset: 5px;
-  cursor: pointer;
-}
-.bw-vial-control[hidden] { display: none; }
-.bw-vial-control:hover { color: #142c3c; }
-.bw-vial-control:focus-visible { outline: 2px solid #8f6927; outline-offset: 4px; }
-@keyframes bw-vial-fill { 0%, 6% { transform: scaleY(.001); } 92%, 100% { transform: scaleY(1); } }
-@keyframes bw-vial-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes bw-vial-line-in { from { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 0; } }
-@keyframes bw-vial-dot-in { from { opacity: 0; } to { opacity: 1; } }
+
 @media (max-width: 600px) {
-  /* Keep the photographic tube's proportions and give every list reading room. */
-  .bw-reference-art { height: auto; padding-bottom: 64px; container-type: inline-size; }
-  .bw-vial-scene { width: 100%; aspect-ratio: auto; }
-  .bw-reference .bw-vial-drawing { position: relative; height: auto; aspect-ratio: 9 / 8; }
-  .bw-vial-connector { display: none; }
-  .bw-vial-callouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 18px; }
-  .bw-vial-callout { position: static; width: auto; min-width: 0; padding: 14px 12px; border-radius: 12px; }
-  .bw-vial-callout:last-child { grid-column: 1 / -1; }
-  body.blood-work-page main .bw-vial-callout h2 { margin-bottom: 8px; font-size: 13px; }
-  body.blood-work-page main .bw-vial-marker-list li { font-size: 12px; line-height: 1.5; }
+  .bw-reference {
+    --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height)));
+    --bw-heading-gap: clamp(40px, 8svh, 64px);
+  }
+  .bw-reference-main { padding: 40px 0 clamp(72px, 10svh, 92px); }
+  .bw-reference-support { padding: 24px 0 32px; }
+  .bw-reference-title { font-size: clamp(1.85rem, 6.5vw, 2.55rem); }
+  .bw-reference-description {
+    max-width: 380px;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .bw-reference-primary { min-height: 56px; margin-top: 26px; padding: 16px 28px; }
+  .bw-reference-note { max-width: 290px; font-size: .8rem; }
 }
+
+@media (max-width: 600px) and (max-height: 700px) {
+  .bw-reference { --bw-scene-height: 600px; }
+  .bw-reference-main { padding-top: 32px; }
+}
+
+@media (min-width: 1001px) and (max-height: 760px) {
+  .bw-reference { --bw-scene-height: max(580px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height))); }
+  .bw-reference-main { padding-top: 56px; }
+  .bw-reference-primary { margin-top: 24px; }
+}
+
+/* Keep the peptide hero's type scale and spacing, with light type over the film. */
+body.blood-work-page main :is(.bw-reference-title, .bw-reference-tagline, .bw-reference-description, .bw-reference-note) {
+  color: #fffdf8;
+  text-shadow: 0 2px 18px rgba(15, 31, 45, .28);
+}
+
+body.blood-work-page main .bw-reference-tagline { text-shadow: none; }
+
+.bw-reference-tagline::before,
+.bw-reference-tagline::after {
+  background: #d8c5a1;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bw-vial-art :is(.bw-vial-liquid, .bw-vial-callout, .bw-vial-connector path, .bw-vial-connector circle) { animation: none !important; }
-  .bw-vial-control { display: none; }
+  .bw-reference-primary { transition: none; }
 }
