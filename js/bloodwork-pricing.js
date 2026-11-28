@@ -7,6 +7,10 @@
   const formatPanels = [...root.querySelectorAll('[data-bw-format-panel]')];
   const tierButtons = [...root.querySelectorAll('[data-bw-tier]')];
   const offers = [...root.querySelectorAll('[data-bw-offer]')];
+  const cardNav = root.querySelector('[data-bw-card-nav]');
+  const cardButtons = [...root.querySelectorAll('[data-bw-card]')];
+  const compactCards = window.matchMedia('(max-width: 900px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const audiences = { men: 'Men\u2019s', women: 'Women\u2019s' };
   let currentAudience = 'men';
   const labels = { quest: 'Quest', mobile: 'Mobile Phlebotomy' };
@@ -17,6 +21,54 @@
   const money = amount => new Intl.NumberFormat('en-US', {
     style: 'currency', currency: 'USD', maximumFractionDigits: 0
   }).format(amount);
+
+  const activeOffer = () => offers.find(offer => !offer.hidden);
+
+  function updateCardView(offer = activeOffer()) {
+    if (!offer || !compactCards.matches || !offer.clientWidth) return;
+    const maxScroll = offer.scrollWidth - offer.clientWidth;
+    const showingTests = maxScroll > 0 && offer.scrollLeft > maxScroll / 2;
+    const card = offer.querySelector(showingTests ? '.bw-pricing-copy' : '.bw-pricing-purchase');
+    // Fit the visible card so a long marker list doesn't leave empty space below pricing.
+    const trackStyle = getComputedStyle(offer);
+    const cardStyle = getComputedStyle(card);
+    const height = card.offsetHeight + parseFloat(cardStyle.marginTop) +
+      parseFloat(trackStyle.paddingTop) + parseFloat(trackStyle.paddingBottom);
+    offer.style.setProperty('--bw-card-track-height', `${Math.ceil(height)}px`);
+    cardButtons.forEach(button => {
+      const testsButton = button.dataset.bwCard === 'tests';
+      button.setAttribute('aria-pressed', String(testsButton === showingTests));
+      button.setAttribute('aria-controls', `${offer.id}-${testsButton ? 'tests' : 'pricing'}`);
+    });
+  }
+
+  function resetCardView() {
+    const offer = activeOffer();
+    if (!offer) return;
+    offer.scrollLeft = 0;
+    requestAnimationFrame(() => updateCardView(offer));
+  }
+
+  function goToCard(tests) {
+    const offer = activeOffer();
+    if (!offer || !compactCards.matches) return;
+    offer.scrollTo({
+      left: tests ? offer.scrollWidth - offer.clientWidth : 0,
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    });
+  }
+
+  function setCardLayout() {
+    if (cardNav) cardNav.hidden = !compactCards.matches;
+    offers.forEach(offer => {
+      if (compactCards.matches) offer.setAttribute('tabindex', '0');
+      else {
+        offer.removeAttribute('tabindex');
+        offer.style.removeProperty('--bw-card-track-height');
+      }
+    });
+    resetCardView();
+  }
 
   function showFormat(format) {
     if (!formatButtons.some(button => button.dataset.bwFormat === format)) return;
@@ -31,12 +83,14 @@
       }
     });
     offers.forEach(updateOffer);
+    resetCardView();
   }
 
   function showTier(tier) {
     if (!offers.some(offer => offer.dataset.bwOffer === tier)) return;
     tierButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bwTier === tier)));
     offers.forEach(offer => { offer.hidden = offer.dataset.bwOffer !== tier; });
+    resetCardView();
   }
 
   function updateOffer(offer) {
@@ -70,9 +124,35 @@
   });
 
   offers.forEach(offer => {
+    offer.querySelector('.bw-pricing-purchase').id = `${offer.id}-pricing`;
+    offer.querySelector('.bw-pricing-copy').id = `${offer.id}-tests`;
+    let scrollFrame = 0;
+    offer.addEventListener('scroll', () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updateCardView(offer);
+      });
+    }, { passive: true });
+    offer.addEventListener('keydown', event => {
+      // Leave native collection-select arrow keys alone.
+      if (event.target !== offer || !compactCards.matches) return;
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      goToCard(event.key === 'ArrowRight');
+    });
     offer.querySelector('[data-bw-collection]').addEventListener('change', () => updateOffer(offer));
     updateOffer(offer);
   });
+  cardButtons.forEach(button => button.addEventListener('click', () => goToCard(button.dataset.bwCard === 'tests')));
+  if ('ResizeObserver' in window) {
+    const cardResize = new ResizeObserver(() => updateCardView());
+    offers.forEach(offer => [...offer.children].forEach(card => cardResize.observe(card)));
+  } else {
+    window.addEventListener('resize', () => updateCardView());
+  }
+  compactCards.addEventListener('change', setCardLayout);
+  setCardLayout();
   window.addEventListener('pageshow', () => {
     const selected = formatButtons.find(button => button.getAttribute('aria-pressed') === 'true');
     showFormat(selected?.dataset.bwFormat ?? 'men');
