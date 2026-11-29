@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;800&amp;display=swap" />
-    <link rel="stylesheet" href="css/global.css?v=47" />
+    <link rel="stylesheet" href="css/global.css?v=20261129-smooth-scroll" />
     <style>
       .blood-work-page {
         --bw-navy: #102633;
@@ -1943,7 +1943,8 @@
   <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261128-video-outline">
   <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261125-sun">
   <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261128-champagne-curves">
-  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261129-mobile-pickers">
+  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261129-navy-selectors">
+  <link rel="stylesheet" href="css/bloodwork-faq.css?v=20261129-peptide-type">
   <link rel="stylesheet" href="css/section-headings.css?v=2" />
 </head>
   <body class="blood-work-page">
@@ -1951,8 +1952,8 @@
 
     <main>
       <!-- Bloodwork uses the shared scroll reveal in script.js and global.css.
-           New sections are discovered automatically; use content-level reveal hooks
-           inside large layouts and keep section backgrounds outside the animation. -->
+           Each top-level section enters as a unit; nested content and sticky cards
+           keep their existing layout throughout the transition. -->
       <section class="bw-intro bw-reference" id="top" aria-labelledby="bloodwork-hero-title">
         <img class="bw-reference-media" src="assets/bloodwork/bloodwork-homepage-poster.jpg" width="1080" height="2048" alt="" aria-hidden="true" fetchpriority="high" decoding="async" draggable="false">
         <video class="bw-reference-media bw-reference-video" id="bloodwork-hero-video" data-src="assets/bloodwork/Homepage%20Video.mp4" poster="assets/bloodwork/bloodwork-homepage-poster.jpg" width="2160" height="4096" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -2489,7 +2490,63 @@
             </table>
           </div>
           <p class="bw-difference-note" data-pp-reveal id="bloodwork-difference-note">Testing varies by panel. Standard checkup services depend on your provider and individual needs.</p>
-          <p class="bw-coming-soon bw-coming-soon--difference" data-pp-reveal><em>Coming soon</em></p>
+        </div>
+      </section>
+
+      <section class="bw-faq" id="bloodwork-faq" aria-labelledby="bloodwork-faq-title">
+        <div class="bw-faq-inner">
+          <header class="bw-faq-heading" data-pp-reveal>
+            <h2 class="pp-section-heading" id="bloodwork-faq-title">Frequently asked Questions</h2>
+          </header>
+          <!-- Questions without supplied answers remain static until their copy is added. -->
+          <div class="bw-faq-list" data-pp-reveal="fade">
+            <article class="bw-faq-item">
+              <h3 class="bw-faq-question">
+                <span>How do I schedule my lab visit?</span>
+                <span class="bw-faq-icon" aria-hidden="true"></span>
+              </h3>
+            </article>
+            <article class="bw-faq-item">
+              <h3 class="bw-faq-question">
+                <span>Where do I go for my lab visit?</span>
+                <span class="bw-faq-icon" aria-hidden="true"></span>
+              </h3>
+            </article>
+            <details class="bw-faq-item" name="bloodwork-faq">
+              <summary class="bw-faq-question">
+                <span>Is testing required to purchase medication on Prime Point?</span>
+                <span class="bw-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="bw-faq-answer">
+                <p>No. Testing is not required to purchase any medication on the Prime Point website. However, we recommend doing bloodwork twice a year in order to best understand and track your progress.</p>
+              </div>
+            </details>
+            <article class="bw-faq-item">
+              <h3 class="bw-faq-question">
+                <span>How does the process work?</span>
+                <span class="bw-faq-icon" aria-hidden="true"></span>
+              </h3>
+            </article>
+            <article class="bw-faq-item">
+              <h3 class="bw-faq-question">
+                <span>What do I do with my results?</span>
+                <span class="bw-faq-icon" aria-hidden="true"></span>
+              </h3>
+            </article>
+          </div>
+          <!-- Native accordion pattern ready for the approved questions and answers. -->
+          <template id="bloodwork-faq-item-template">
+            <details class="bw-faq-item" name="bloodwork-faq">
+              <summary class="bw-faq-question">
+                <span data-bw-faq-question></span>
+                <span class="bw-faq-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="bw-faq-answer"><p data-bw-faq-answer></p></div>
+            </details>
+          </template>
+          <div class="bw-faq-actions" data-pp-reveal>
+            <a class="button bw-difference-cta" href="#bloodwork-pricing">Start now <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </section>
 
@@ -2539,7 +2596,7 @@
     </footer>
 
 
-    <script src="script.js?v=46"></script>
+    <script src="script.js?v=20261129-smooth-scroll"></script>
     <script src="js/bloodwork-hero.js?v=2"></script>
     <script src="js/bloodwork-guide.js?v=6"></script>
     <script src="js/bloodwork-pricing.js?v=20261129-mobile-pickers"></script>

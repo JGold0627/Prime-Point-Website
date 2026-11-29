@@ -1077,103 +1077,148 @@ document.querySelectorAll(".cellular-motion-canvas").forEach((canvas) => {
 window.addEventListener("pageshow", () => {
   requestAnimationFrame(() => {
     if (!document.activeViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: "ease-in-out" });
     }
   });
 });
 
-// Shared scroll reveal: replay on entry and recede on exit across every page.
+// Shared scroll reveal: sections gradually fade with the reader's scroll position.
 (() => {
-  if (!("IntersectionObserver" in window)) {
-    return;
-  }
-
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const revealSelector = "[data-pp-reveal]";
-  const ignoredElements =
-    "script, style, link, template, noscript, canvas, video, source, nav, dialog, [role='dialog'], [role='tablist'], .site-header, .home-hero-scroll-cue, [aria-hidden='true'], [data-pp-reveal='off']";
+  const root = document.documentElement;
+  const sections = [...document.querySelectorAll("main > *, body > section, body > .pp-footer")].filter(
+    (element) => !element.matches("script, style, link, template, noscript, svg, canvas, dialog, [aria-hidden='true']")
+  );
+  if (!sections.length) return;
 
-  const prepareContent = (element, index = 0) => {
-    if (element.closest(ignoredElements) || element.closest(revealSelector)) {
-      return;
-    }
-
-    // Follow nested layouts to their content, preserving section backgrounds.
-    // Forms stay together; hidden tabs are observed so they can reveal on opening.
-    const isContainer = element.matches("section, article") || (
-      !element.matches("form") &&
-      element.querySelector(`section, article, ${revealSelector}`)
-    );
-
-    if (isContainer) {
-      [...element.children].forEach(prepareContent);
-      return;
-    }
-
-    element.setAttribute("data-pp-reveal", "");
-    element.style.setProperty("--pp-reveal-delay", `${Math.min(index * 70, 210)}ms`);
-  };
-
-  document.querySelectorAll("main, body > section, .pp-footer").forEach((root) => {
-    [...root.children].forEach(prepareContent);
+  // Small trust strips and closing CTAs belong to their preceding section.
+  // Keep layout wrappers (forms, legal copy and sidebars) intact, with no new DOM wrappers.
+  const companions = ".care-strip, .glutathione-care-strip, .nad-care-strip, .mic-b12-care-strip, .semaglutide-marquee, .glp-start-section, .peptides-bottom-cta";
+  const scenes = [];
+  sections.forEach((element) => {
+    const previous = scenes[scenes.length - 1];
+    if (previous && element.matches(companions)) previous.members.push(element);
+    else scenes.push({ members: [element] });
+    element.classList.add("pp-reveal-scene");
+  });
+  scenes.forEach((scene) => {
+    // Retain component visibility hooks, without independently fading their children.
+    scene.items = scene.members.flatMap((element) => [...element.querySelectorAll("[data-pp-reveal]:not([data-pp-reveal='off']), .bw-guide-art")]);
+    scene.items.forEach((item) => item.classList.add("pp-reveal-item"));
   });
 
-  const revealItems = [...document.querySelectorAll(revealSelector)].filter(
-    (element) => !element.closest(ignoredElements) &&
-      !element.parentElement?.closest(revealSelector)
-  );
+  let scrollFrame = 0;
+  let immediateFrame = 0;
+  let focusScene = null;
 
-  if (!revealItems.length) {
-    return;
-  }
-
-  revealItems.forEach((item) => item.classList.add("pp-reveal-item"));
-
-  const isHomePage = document.body.classList.contains("home-page");
-  const createRevealObserver = () => new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          const isAbove = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
-          entry.target.style.setProperty("--pp-reveal-shift", isAbove ? "-18px" : "18px");
-        }
-
-        entry.target.classList.toggle("pp-reveal-visible", entry.isIntersecting);
-      });
-    },
-    {
-      // The homepage waits until content is well inside the viewport, then
-      // recedes before it leaves. Other pages retain their existing timing.
-      rootMargin: isHomePage
-        ? `-${Math.round(window.innerHeight * 0.14)}px 0px -${Math.round(window.innerHeight * 0.22)}px 0px`
-        : "-32px 0px -32px 0px",
-      threshold: 0,
+  const sceneFor = (element) => element && scenes.find((scene) => scene.members.some((member) => member.contains(element)));
+  const boundsFor = (scene) => {
+    const rects = scene.members.map((member) => member.getBoundingClientRect()).filter((rect) => rect.height > 0 && rect.width > 0);
+    if (!rects.length) return null;
+    return { top: Math.min(...rects.map((rect) => rect.top)), bottom: Math.max(...rects.map((rect) => rect.bottom)) };
+  };
+  const setOpacity = (scene, opacity) => {
+    const value = opacity.toFixed(3);
+    if (scene.opacity === value) return;
+    scene.opacity = value;
+    const active = opacity >= 0.5;
+    const entering = active && !scene.active;
+    scene.active = active;
+    scene.members.forEach((member) => {
+      member.style.setProperty("--pp-scene-opacity", value);
+      member.classList.toggle("pp-scene-active", active);
+    });
+    scene.items.forEach((item) => item.classList.toggle("pp-reveal-visible", active));
+    if (entering) scene.members.forEach((member) => member.dispatchEvent(new CustomEvent("pp:scene-enter")));
+  };
+  const immediateUpdate = (callback) => {
+    cancelAnimationFrame(immediateFrame);
+    root.classList.add("pp-reveal-immediate");
+    callback();
+    root.getBoundingClientRect();
+    immediateFrame = requestAnimationFrame(() => root.classList.remove("pp-reveal-immediate"));
+  };
+  const smoothstep = (value) => {
+    const progress = Math.max(0, Math.min(1, value));
+    return progress * progress * (3 - 2 * progress);
+  };
+  const update = () => {
+    scrollFrame = 0;
+    if (reducedMotion.matches) return;
+    if (focusScene) {
+      scenes.forEach((scene) => setOpacity(scene, scene === focusScene ? 1 : 0));
+      return;
     }
-  );
-
-  let revealObserver = createRevealObserver();
-
+    const visible = scenes.map((scene) => ({ scene, bounds: boundsFor(scene) })).filter(({ bounds }) => bounds);
+    const readingLine = window.innerHeight * 0.5;
+    // Blend across a broad scroll distance, holding long sections at full opacity
+    // until the reader approaches the next section. Neighbor weights sum to one.
+    const boundaries = visible.slice(0, -1).map(({ bounds }, index) => {
+      const next = visible[index + 1].bounds;
+      const midpoint = (bounds.bottom + next.top) / 2;
+      const range = Math.min(window.innerHeight * 0.3, (bounds.bottom - bounds.top) * 0.45, (next.bottom - next.top) * 0.45);
+      return smoothstep((readingLine - midpoint + range) / (range * 2));
+    });
+    visible.forEach(({ scene }, index) => {
+      const entry = index === 0 ? 1 : boundaries[index - 1];
+      const exit = index === visible.length - 1 ? 1 : 1 - boundaries[index];
+      setOpacity(scene, Math.min(entry, exit));
+    });
+  };
+  const scheduleUpdate = () => {
+    if (!scrollFrame && !reducedMotion.matches) scrollFrame = requestAnimationFrame(update);
+  };
+  const revealHash = () => {
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+    const target = id && document.getElementById(id);
+    const scene = sceneFor(target);
+    if (scene && !reducedMotion.matches) immediateUpdate(() => {
+      focusScene = null;
+      scenes.forEach((item) => setOpacity(item, item === scene ? 1 : 0));
+    });
+  };
   const syncMotionPreference = () => {
-    revealObserver.disconnect();
-    document.documentElement.classList.toggle("pp-reveal-ready", !reducedMotion.matches);
-
-    if (!reducedMotion.matches) {
-      revealItems.forEach((item) => revealObserver.observe(item));
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+    focusScene = null;
+    root.classList.toggle("pp-reveal-ready", !reducedMotion.matches);
+    if (reducedMotion.matches) {
+      scenes.forEach((scene) => setOpacity(scene, 1));
+    } else {
+      immediateUpdate(update);
     }
   };
 
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  // Keyboard focus remains readable; deliberate scrolling releases that exception.
+  const resumeScrollFade = () => { focusScene = null; scheduleUpdate(); };
+  window.addEventListener("wheel", resumeScrollFade, { passive: true });
+  window.addEventListener("touchstart", resumeScrollFade, { passive: true });
+  document.addEventListener("pointerdown", resumeScrollFade, { passive: true });
+  document.addEventListener("keydown", (event) => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) resumeScrollFade();
+  });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  window.addEventListener("hashchange", revealHash);
+  window.addEventListener("pageshow", () => immediateUpdate(update));
+  document.addEventListener("focusin", (event) => {
+    const scene = sceneFor(event.target);
+    if (scene && event.target.matches(":focus-visible")) {
+      focusScene = scene;
+      immediateUpdate(update);
+    }
+  });
+  document.addEventListener("focusout", (event) => {
+    if (sceneFor(event.relatedTarget) !== focusScene) resumeScrollFade();
+  });
+  // Accordion, tab, image and font changes can move section boundaries without a scroll.
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(scheduleUpdate);
+    sections.forEach((section) => observer.observe(section));
+  }
+  document.fonts?.ready.then(scheduleUpdate);
   reducedMotion.addEventListener("change", syncMotionPreference);
   syncMotionPreference();
-
-  if (isHomePage) {
-    let resizeFrame = 0;
-    window.addEventListener("resize", () => {
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(() => {
-        revealObserver.disconnect();
-        revealObserver = createRevealObserver();
-        syncMotionPreference();
-      });
-    });
-  }
+  revealHash();
 })();

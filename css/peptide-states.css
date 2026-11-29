@@ -1,0 +1,239 @@
+/* Shared state coverage map. Each page supplies its own coverage data. */
+.peptide-states {
+  --peptide-status-served: #397252;
+  --peptide-status-progress: #b7742b;
+  --peptide-status-unlicensed: #ae5b59;
+  padding: clamp(78px, 8vw, 118px) var(--pp-page-gutter) 0;
+  color: var(--pp-prime-navy, #0f1f2d);
+}
+
+.peptide-states [data-status="served"] { --peptide-status-color: var(--peptide-status-served); }
+.peptide-states [data-status="in-progress"] { --peptide-status-color: var(--peptide-status-progress); }
+.peptide-states [data-status="not-licensed"],
+.peptide-states [data-status="not-served"] { --peptide-status-color: var(--peptide-status-unlicensed); }
+
+.peptide-states--product {
+  padding-top: clamp(40px, 4vw, 60px);
+  padding-bottom: clamp(78px, 8vw, 118px);
+}
+
+/* Individual wellness pages already supply the shared page gutters. */
+.wellness-product-main > .peptide-states {
+  padding-inline: 0;
+}
+
+.peptide-states-inner {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+
+.peptide-states-heading {
+  max-width: 840px;
+  margin-inline: auto;
+  margin-bottom: clamp(32px, 4vw, 56px);
+  text-align: center;
+}
+
+.peptide-states-heading h2 {
+  margin: 0 0 clamp(10px, 1vw, 14px);
+  color: #0f1f2d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: 0;
+}
+
+.peptide-states-heading .peptides-faq-support {
+  margin-inline: auto;
+}
+
+.peptide-states-support {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--pp-prime-navy, #0f1f2d);
+  font-family: Inter, Arial, sans-serif;
+  font-size: clamp(.98rem, 1.15vw, 1.12rem);
+  line-height: 1.65;
+}
+
+.peptide-states-figure {
+  margin: 0;
+  border-bottom: 1px solid rgba(154, 120, 58, .24);
+}
+
+.peptide-states-map-scroll {
+  width: min(100%, max(800px, 85%));
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #b9a37b transparent;
+  -webkit-overflow-scrolling: touch;
+  background: radial-gradient(ellipse at 48% 58%, rgba(218, 198, 159, .13), transparent 65%);
+}
+
+.peptide-states-map-scroll:focus-visible,
+.peptide-states-list summary:focus-visible {
+  outline: 2px solid #9a783a;
+  outline-offset: 5px;
+}
+
+.peptide-states-map {
+  display: block;
+  width: 100%;
+  min-width: 800px;
+  height: auto;
+  overflow: visible;
+}
+
+.peptide-states-route {
+  fill: none;
+  stroke: #b49a69;
+  stroke-width: 1.25;
+  stroke-opacity: .62;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.peptide-states-stop circle,
+.peptide-states-marker circle {
+  fill: var(--peptide-status-color);
+  stroke: #f6f4f0;
+  stroke-width: 2;
+}
+
+.peptide-states-stop text,
+.peptide-states-marker text,
+.peptide-states-origin text {
+  fill: #0f1f2d;
+  font: 500 16px Inter, Arial, sans-serif;
+  letter-spacing: .055em;
+  paint-order: stroke;
+  stroke: #f6f4f0;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.peptide-states-leader {
+  fill: none;
+  stroke: #9f927c;
+  stroke-width: 1;
+}
+
+.peptide-states-origin-halo {
+  fill: #cfb986;
+  opacity: .2;
+}
+
+.peptide-states-origin-ring {
+  fill: #f6f4f0;
+  stroke: #b49a69;
+  stroke-width: 1.5;
+}
+
+.peptide-states-origin-core { fill: var(--peptide-status-served); }
+.peptide-states-origin .peptide-states-origin-label { font-size: 12px; letter-spacing: .025em; }
+
+.peptide-states-map-scroll.is-waiting .peptide-states-route { stroke-dashoffset: 1; }
+.peptide-states-map-scroll.is-waiting .peptide-states-stop { opacity: 0; }
+
+.peptide-states-map-scroll.is-playing .peptide-states-route {
+  animation: peptide-states-draw 1.35s cubic-bezier(.25, .1, .25, 1) var(--route-delay) both;
+}
+
+.peptide-states-map-scroll.is-playing .peptide-states-stop {
+  animation: peptide-states-arrive .32s ease-out calc(var(--route-delay) + 1.25s) both;
+}
+
+.peptide-states-map-scroll.is-playing .peptide-states-origin-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: peptide-states-pulse 1.8s ease-out 2;
+}
+
+.peptide-states-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px 0 28px;
+  font: 400 .9rem/1.5 Inter, Arial, sans-serif;
+}
+
+.peptide-states-legend { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.peptide-states-legend span { display: inline-flex; align-items: center; gap: 9px; }
+.peptide-states-status-dot {
+  display: inline-block;
+  flex: 0 0 9px;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--peptide-status-color);
+}
+
+.peptide-states-scroll-hint { display: none; }
+
+.peptide-states-list {
+  padding-block: 24px 8px;
+  font: 400 .95rem/1.65 Inter, Arial, sans-serif;
+}
+
+.peptide-states-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.peptide-states-list summary::-webkit-details-marker { display: none; }
+.peptide-states-list summary::after { content: "+"; color: #9a783a; font-size: 1.5rem; font-weight: 400; }
+.peptide-states-list[open] summary::after { content: "\2212"; }
+.peptide-states-list ul { columns: 4; column-gap: 28px; margin: 14px 0 0; padding: 0; list-style: none; }
+.peptide-states-list li { break-inside: avoid; padding-block: 5px; }
+.peptide-states-list abbr { display: inline-block; width: 32px; color: #8c6b32; font-size: .8rem; text-decoration: none; }
+
+.peptide-states-status-group { padding-block: 24px; }
+.peptide-states-status-group + .peptide-states-status-group { border-top: 1px solid rgba(154, 120, 58, .18); }
+.peptide-states-status-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #0f1f2d;
+  font: 500 1rem/1.5 Inter, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+@keyframes peptide-states-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes peptide-states-arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes peptide-states-pulse { from { transform: scale(.75); opacity: .45; } to { transform: scale(1.65); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .peptide-states-scroll-hint {
+    display: block;
+    margin: 0 0 12px;
+    color: #53636e;
+    font: 400 .8rem/1.5 Inter, Arial, sans-serif;
+    text-align: right;
+  }
+  .peptide-states-list ul { columns: 3; }
+}
+
+@media (max-width: 560px) {
+  .peptide-states-list ul { columns: 2; column-gap: 16px; }
+  .peptide-states-caption { font-size: .8rem; gap: 8px; padding-block: 16px; }
+  .peptide-states-legend { gap: 12px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peptide-states-map-scroll .peptide-states-route { animation: none !important; stroke-dashoffset: 0 !important; }
+  .peptide-states-map-scroll .peptide-states-stop { animation: none !important; opacity: 1 !important; }
+  .peptide-states-map-scroll .peptide-states-origin-halo { animation: none !important; }
+}

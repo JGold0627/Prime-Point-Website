@@ -3744,22 +3744,6 @@ a.home-product-card:is(:active, .is-pressed) .home-product-image-wrap {
   .home-care-cta { transition: none; }
 }
 
-/* A stronger, repeatable fade lets each homepage section arrive with the scroll. */
-html.pp-reveal-ready body.home-page .pp-reveal-item {
-  translate: none;
-  transition: opacity 900ms ease-in-out;
-  transition-delay: 0ms;
-}
-
-html.pp-reveal-ready body.home-page .pp-reveal-item:not(.pp-reveal-visible):not(:focus-within) {
-  pointer-events: none;
-}
-
-html.pp-reveal-ready body.home-page .pp-reveal-item:focus-within {
-  opacity: 1;
-  transition: none;
-}
-
 /* Match closed FAQ rows to the square photo; answers never resize the image. */
 .home-faq {
   --home-faq-action-gap: calc((clamp(88px, 9vw, 132px) + 26px) / 2);

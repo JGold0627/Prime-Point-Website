@@ -66,12 +66,21 @@ document.querySelectorAll('[data-care-path]').forEach((section) => {
   }
 
   highlight(0);
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
+  let inView = false;
+  let started = false;
+  const startWhenVisible = () => {
+    if (started || !inView || reducedMotion.matches) return;
+    if (document.documentElement.classList.contains('pp-reveal-ready') && !section.classList.contains('pp-scene-active')) return;
+    started = true;
     observer.disconnect();
     steps.slice(1).forEach((_, index) => {
       timers.push(window.setTimeout(() => highlight(index + 1), (index + 1) * 1100));
     });
+  };
+  section.addEventListener('pp:scene-enter', startWhenVisible);
+  const observer = new IntersectionObserver((entries) => {
+    inView = entries.some((entry) => entry.isIntersecting);
+    startWhenVisible();
   }, { threshold: .3 });
   observer.observe(section.querySelector('.care-path-steps'));
 

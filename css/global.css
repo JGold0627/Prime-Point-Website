@@ -1716,54 +1716,59 @@ img {
 
 /* Component: Shared Hero Framework V1 locked candidate */
 
-/* Use the browser's crossfade for navigation between site pages. */
+/* Keep document navigation soft, consistent with the scroll-driven section fades. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
+
+  ::view-transition-old(root) {
+    animation: pp-page-exit 600ms ease-in-out both;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: pp-page-enter 700ms ease-in-out 180ms both;
+    mix-blend-mode: normal;
+  }
 }
 
-/* Shared section reveal: keeps page backgrounds continuous while content recedes. */
-html.pp-reveal-ready .pp-reveal-item {
-  opacity: 0;
-  translate: 0 var(--pp-reveal-shift, 18px);
-  transition:
-    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    translate 620ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: 0ms;
+@keyframes pp-page-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
-html.pp-reveal-ready .pp-reveal-item[data-pp-reveal="fade"] {
-  translate: none;
+@keyframes pp-page-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-html.pp-reveal-ready .pp-reveal-item.pp-reveal-visible {
-  opacity: 1;
-  translate: 0 0;
-  transition-delay: var(--pp-reveal-delay, 0ms);
+/* Opacity follows scroll progress; no entrance threshold or timed section swap.
+   The short interpolation softens mouse-wheel increments without moving content. */
+html.pp-reveal-ready .pp-reveal-scene {
+  opacity: var(--pp-scene-opacity, 1);
+  pointer-events: none;
+  transition: opacity 180ms linear;
 }
 
-html.pp-reveal-ready .pp-reveal-item[data-pp-reveal="fade"].pp-reveal-visible {
-  translate: none;
+html.pp-reveal-ready .pp-reveal-scene.pp-scene-active {
+  pointer-events: auto;
 }
 
-/* Keyboard focus must remain visible even near the viewport's reveal boundary. */
-html.pp-reveal-ready .pp-reveal-item:focus-within {
-  opacity: 1;
-  translate: none;
+/* Initial load, restored pages and keyboard/hash navigation must appear immediately. */
+html.pp-reveal-ready.pp-reveal-immediate .pp-reveal-scene {
   transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.pp-reveal-ready .pp-reveal-item {
+  html.pp-reveal-ready .pp-reveal-scene {
     opacity: 1;
-    translate: none;
+    pointer-events: auto;
     transition: none;
   }
 }
 
 @media print {
-  html.pp-reveal-ready .pp-reveal-item {
+  html.pp-reveal-ready .pp-reveal-scene {
     opacity: 1 !important;
-    translate: none !important;
     transition: none !important;
   }
 }

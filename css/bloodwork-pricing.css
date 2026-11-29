@@ -86,7 +86,7 @@
 #bloodwork-pricing .bw-pricing-format {
   min-height: 50px;
   padding: 13px 24px;
-  border: 1px solid var(--bw-price-outline);
+  border: 1px solid var(--pp-prime-navy);
   border-radius: 14px;
   background: #fbf8f2;
   color: var(--pp-prime-navy);
@@ -100,7 +100,7 @@
 }
 #bloodwork-pricing .bw-pricing-studio {
   padding: clamp(24px, 3.5vw, 44px);
-  border: 1px solid var(--bw-price-outline);
+  border: 1px solid var(--pp-prime-navy);
   border-radius: 28px;
   background: #fbf8f2;
   box-shadow: 0 16px 42px rgba(15, 31, 45, .045);
@@ -114,7 +114,7 @@
 #bloodwork-pricing .bw-pricing-tier {
   min-height: 76px;
   padding: 14px 12px;
-  border: 1px solid #ddd6ca;
+  border: 1px solid var(--pp-prime-navy);
   border-radius: 14px;
   background: #f7f4ed;
   color: var(--pp-prime-navy);
@@ -130,11 +130,11 @@
   font-weight: 500;
 }
 #bloodwork-pricing .bw-pricing-tier[aria-pressed='true'] {
-  border-color: var(--bw-price-gold);
+  border-color: var(--pp-prime-navy);
   background: #f1e8d7;
 }
-#bloodwork-pricing .bw-pricing-format:hover { border-color: var(--bw-price-outline); }
-#bloodwork-pricing .bw-pricing-tier:hover { border-color: var(--bw-price-gold); }
+#bloodwork-pricing .bw-pricing-format:hover { border-color: var(--pp-prime-navy); }
+#bloodwork-pricing .bw-pricing-tier:hover { border-color: var(--pp-prime-navy); }
 #bloodwork-pricing .bw-pricing-offer,
 #bloodwork-pricing .bw-pricing-kit {
   display: grid;
@@ -508,7 +508,7 @@ body.blood-work-page main .bw-coming-soon--difference {
     min-height: 54px;
     margin: 0;
     padding: 14px;
-    border: 1px solid var(--bw-price-outline);
+    border: 1px solid var(--pp-prime-navy);
     border-radius: 14px;
     background-color: #fbf8f2;
     color: var(--pp-prime-navy);

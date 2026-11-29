@@ -830,6 +830,10 @@ main {
   text-align: left;
 }
 
+.semaglutide-faq-shell > h2.semaglutide-faq-title-centered {
+  text-align: center;
+}
+
 .semaglutide-faq-shell > h2,
 .glp-options-copy h2 {
   color: var(--pp-prime-navy);
