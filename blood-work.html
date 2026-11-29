@@ -1943,7 +1943,7 @@
   <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261128-video-outline">
   <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261125-sun">
   <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261128-champagne-curves">
-  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261128-swipe-cards">
+  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261129-mobile-pickers">
   <link rel="stylesheet" href="css/section-headings.css?v=2" />
 </head>
   <body class="blood-work-page">
@@ -1979,17 +1979,28 @@
             <p class="bw-pricing-intro">Explore bloodwork panels and Tasso at-home kits in one place.</p>
           </header>
           <div class="bw-pricing-selector" data-pp-reveal="fade">
-            <select class="bw-pricing-format-select" data-bw-format-select aria-label="Testing format" aria-controls="bloodwork-pricing-lab bloodwork-pricing-tasso">
-              <option value="men">Men&rsquo;s Lab &amp; Mobile Panels</option>
-              <option value="women">Women&rsquo;s Lab &amp; Mobile Panels</option>
-              <option value="tasso">At-Home Bloodwork</option>
-            </select>
+            <div class="bw-pricing-mobile-field">
+              <label for="bloodwork-format-picker">Choose your preference</label>
+              <select class="bw-pricing-format-select" id="bloodwork-format-picker" data-bw-format-select aria-controls="bloodwork-pricing-lab bloodwork-pricing-tasso">
+                <option value="men">Men&rsquo;s Lab &amp; Mobile Panels</option>
+                <option value="women">Women&rsquo;s Lab &amp; Mobile Panels</option>
+                <option value="tasso">At-Home Bloodwork</option>
+              </select>
+            </div>
             <div class="bw-pricing-formats" role="group" aria-label="Testing format">
               <button class="bw-pricing-format" type="button" data-bw-format="men" aria-pressed="true" aria-controls="bloodwork-pricing-lab">Men&rsquo;s Lab &amp; Mobile Panels</button>
               <button class="bw-pricing-format" type="button" data-bw-format="women" aria-pressed="false" aria-controls="bloodwork-pricing-lab">Women&rsquo;s Lab &amp; Mobile Panels</button>
               <button class="bw-pricing-format" type="button" data-bw-format="tasso" aria-pressed="false" aria-controls="bloodwork-pricing-tasso">At-Home Bloodwork</button>
             </div>
             <div class="bw-pricing-studio" id="bloodwork-pricing-lab" data-bw-format-panel="lab" role="region" aria-label="Men&rsquo;s Lab &amp; Mobile Panels">
+              <div class="bw-pricing-mobile-field">
+                <label for="bloodwork-tier-picker">Choose your Tier</label>
+                <select id="bloodwork-tier-picker" data-bw-tier-select aria-controls="bloodwork-pricing-basic bloodwork-pricing-advanced bloodwork-pricing-comprehensive">
+                  <option value="basic">Basic</option>
+                  <option value="advanced" selected>Advanced &mdash; Recommended</option>
+                  <option value="comprehensive">Comprehensive</option>
+                </select>
+              </div>
               <div class="bw-pricing-tiers" role="group" aria-label="Choose a bloodwork panel">
                 <button class="bw-pricing-tier" type="button" data-bw-tier="basic" aria-pressed="false" aria-controls="bloodwork-pricing-basic">Basic</button>
                 <button class="bw-pricing-tier" type="button" data-bw-tier="advanced" aria-pressed="true" aria-controls="bloodwork-pricing-advanced">Advanced<small>Recommended</small></button>
@@ -2531,7 +2542,7 @@
     <script src="script.js?v=46"></script>
     <script src="js/bloodwork-hero.js?v=2"></script>
     <script src="js/bloodwork-guide.js?v=6"></script>
-    <script src="js/bloodwork-pricing.js?v=20261128-swipe-cards"></script>
+    <script src="js/bloodwork-pricing.js?v=20261129-mobile-pickers"></script>
   </body>
 </html>
 

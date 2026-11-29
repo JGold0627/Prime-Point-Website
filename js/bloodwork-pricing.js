@@ -6,6 +6,7 @@
   const formatSelect = root.querySelector('[data-bw-format-select]');
   const formatPanels = [...root.querySelectorAll('[data-bw-format-panel]')];
   const tierButtons = [...root.querySelectorAll('[data-bw-tier]')];
+  const tierSelect = root.querySelector('[data-bw-tier-select]');
   const offers = [...root.querySelectorAll('[data-bw-offer]')];
   const cardNav = root.querySelector('[data-bw-card-nav]');
   const cardButtons = [...root.querySelectorAll('[data-bw-card]')];
@@ -28,13 +29,14 @@
     if (!offer || !compactCards.matches || !offer.clientWidth) return;
     const maxScroll = offer.scrollWidth - offer.clientWidth;
     const showingTests = maxScroll > 0 && offer.scrollLeft > maxScroll / 2;
-    const card = offer.querySelector(showingTests ? '.bw-pricing-copy' : '.bw-pricing-purchase');
-    // Fit the visible card so a long marker list doesn't leave empty space below pricing.
+    const purchase = offer.querySelector('.bw-pricing-purchase');
+    // Keep both cards level with pricing; long marker lists scroll inside the details card.
     const trackStyle = getComputedStyle(offer);
-    const cardStyle = getComputedStyle(card);
-    const height = card.offsetHeight + parseFloat(cardStyle.marginTop) +
+    const height = purchase.offsetHeight +
       parseFloat(trackStyle.paddingTop) + parseFloat(trackStyle.paddingBottom);
+    offer.style.setProperty('--bw-card-height', `${purchase.offsetHeight}px`);
     offer.style.setProperty('--bw-card-track-height', `${Math.ceil(height)}px`);
+    offer.querySelector('.bw-pricing-marker-list').setAttribute('tabindex', showingTests ? '0' : '-1');
     cardButtons.forEach(button => {
       const testsButton = button.dataset.bwCard === 'tests';
       button.setAttribute('aria-pressed', String(testsButton === showingTests));
@@ -46,6 +48,7 @@
     const offer = activeOffer();
     if (!offer) return;
     offer.scrollLeft = 0;
+    offer.querySelector('.bw-pricing-marker-list').scrollTop = 0;
     requestAnimationFrame(() => updateCardView(offer));
   }
 
@@ -61,9 +64,15 @@
   function setCardLayout() {
     if (cardNav) cardNav.hidden = !compactCards.matches;
     offers.forEach(offer => {
-      if (compactCards.matches) offer.setAttribute('tabindex', '0');
+      const markers = offer.querySelector('.bw-pricing-marker-list');
+      if (compactCards.matches) {
+        offer.setAttribute('tabindex', '0');
+        markers.setAttribute('tabindex', '-1');
+      }
       else {
         offer.removeAttribute('tabindex');
+        markers.removeAttribute('tabindex');
+        offer.style.removeProperty('--bw-card-height');
         offer.style.removeProperty('--bw-card-track-height');
       }
     });
@@ -88,6 +97,7 @@
 
   function showTier(tier) {
     if (!offers.some(offer => offer.dataset.bwOffer === tier)) return;
+    if (tierSelect) tierSelect.value = tier;
     tierButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bwTier === tier)));
     offers.forEach(offer => { offer.hidden = offer.dataset.bwOffer !== tier; });
     resetCardView();
@@ -111,6 +121,7 @@
   formatButtons.forEach(button => button.addEventListener('click', () => showFormat(button.dataset.bwFormat)));
   formatSelect?.addEventListener('change', () => showFormat(formatSelect.value));
   tierButtons.forEach(button => button.addEventListener('click', () => showTier(button.dataset.bwTier)));
+  tierSelect?.addEventListener('change', () => showTier(tierSelect.value));
 
   document.querySelectorAll('[data-bw-start-basic]').forEach(link => {
     link.addEventListener('click', () => {
@@ -147,7 +158,7 @@
   cardButtons.forEach(button => button.addEventListener('click', () => goToCard(button.dataset.bwCard === 'tests')));
   if ('ResizeObserver' in window) {
     const cardResize = new ResizeObserver(() => updateCardView());
-    offers.forEach(offer => [...offer.children].forEach(card => cardResize.observe(card)));
+    offers.forEach(offer => cardResize.observe(offer.querySelector('.bw-pricing-purchase')));
   } else {
     window.addEventListener('resize', () => updateCardView());
   }
@@ -156,5 +167,7 @@
   window.addEventListener('pageshow', () => {
     const selected = formatButtons.find(button => button.getAttribute('aria-pressed') === 'true');
     showFormat(selected?.dataset.bwFormat ?? 'men');
+    const selectedTier = tierButtons.find(button => button.getAttribute('aria-pressed') === 'true');
+    showTier(selectedTier?.dataset.bwTier ?? 'advanced');
   });
 })();

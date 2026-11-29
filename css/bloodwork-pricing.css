@@ -36,6 +36,10 @@
   background: currentColor;
 }
 #bloodwork-pricing .bw-pricing-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
   margin: 0;
   color: var(--pp-prime-navy);
   font-family: Georgia, 'Times New Roman', serif;
@@ -45,6 +49,14 @@
   letter-spacing: -.035em;
   text-wrap: balance;
 }
+#bloodwork-pricing .bw-pricing-title::before,
+#bloodwork-pricing .bw-pricing-title::after {
+  content: '';
+  flex: 0 0 clamp(20px, 5vw, 72px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(185, 153, 101, .18), #b99b64);
+}
+#bloodwork-pricing .bw-pricing-title::after { transform: rotate(180deg); }
 #bloodwork-pricing .bw-pricing-title span { color: var(--bw-price-gold); }
 #bloodwork-pricing .bw-pricing-intro {
   max-width: 650px;
@@ -61,7 +73,7 @@
   outline-offset: 4px;
 }
 #bloodwork-pricing .bw-pricing-selector { margin-top: clamp(32px, 4vw, 48px); }
-#bloodwork-pricing .bw-pricing-format-select { display: none; }
+#bloodwork-pricing .bw-pricing-mobile-field { display: none; }
 #bloodwork-pricing .bw-pricing-card-nav { display: none; }
 #bloodwork-pricing .bw-pricing-formats {
   display: flex;
@@ -444,21 +456,6 @@ body.blood-work-page main .bw-coming-soon--difference {
   font-size: .8rem;
 }
 @media (max-width: 760px) {
-  #bloodwork-pricing .bw-pricing-formats { display: none; }
-  #bloodwork-pricing .bw-pricing-format-select {
-    display: block;
-    width: 100%;
-    min-height: 52px;
-    margin: 0 0 20px;
-    padding: 12px 14px;
-    border: 1px solid var(--bw-price-outline);
-    border-radius: 14px;
-    background-color: #fbf8f2;
-    color: var(--pp-prime-navy);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.4;
-  }
   #bloodwork-pricing .bw-pricing-shell { width: calc(100% - 36px); }
   #bloodwork-pricing .bw-pricing-studio { padding: 22px; border-radius: 22px; }
   #bloodwork-pricing .bw-pricing-offer,
@@ -490,6 +487,35 @@ body.blood-work-page main .bw-coming-soon--difference {
 }
 /* Pricing leads on small screens, with the next card peeking out to swipe. */
 @media screen and (max-width: 900px) {
+  #bloodwork-pricing .bw-pricing-formats,
+  #bloodwork-pricing .bw-pricing-tiers { display: none; }
+  #bloodwork-pricing .bw-pricing-mobile-field {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 24px;
+  }
+  #bloodwork-pricing .bw-pricing-mobile-field label {
+    color: var(--pp-prime-navy);
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  #bloodwork-pricing .bw-pricing-mobile-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--bw-price-outline);
+    border-radius: 14px;
+    background-color: #fbf8f2;
+    color: var(--pp-prime-navy);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
   #bloodwork-pricing .bw-pricing-card-nav {
     display: flex;
     align-items: center;
@@ -542,8 +568,44 @@ body.blood-work-page main .bw-coming-soon--difference {
   }
   #bloodwork-pricing .bw-pricing-offer > .bw-pricing-purchase { order: -1; }
   #bloodwork-pricing .bw-pricing-offer > .bw-pricing-copy {
-    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    height: var(--bw-card-height, auto);
+    margin-top: 0;
     scroll-snap-align: end;
+  }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-copy > :is(h3, .bw-pricing-description) {
+    flex: 0 0 auto;
+  }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-included {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-included h4 { flex: 0 0 auto; }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-content: start;
+    padding-right: 8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b99b64 #eee5d6;
+    scrollbar-gutter: stable;
+  }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list::-webkit-scrollbar { width: 5px; }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list::-webkit-scrollbar-track {
+    border-radius: 4px;
+    background: #eee5d6;
+  }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: #b99b64;
+  }
+  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list:focus-visible {
+    outline: 2px solid #8f6927;
+    outline-offset: 3px;
   }
 }
 @media screen and (max-width: 560px) {
