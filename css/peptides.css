@@ -1507,18 +1507,9 @@
 
 .peptide-basics-copy p + p { margin-top: 16px; }
 
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .peptide-basics-inner:not(:focus-within) {
-      animation: peptide-basics-fade linear both;
-      animation-timeline: view();
-    }
-    @keyframes peptide-basics-fade {
-      entry 0%, exit 100% { opacity: 0; }
-      entry 55%, exit 45% { opacity: 1; }
-    }
-  }
-}
+/* Keep the approved hero sequence while shared styles supply the entrance. */
+body.peptides-page .peptides-hero-support { --pp-reveal-delay: 100ms; }
+body.peptides-page .peptides-sources { --pp-reveal-delay: 180ms; }
 
 .peptide-basics-diagram {
   display: block;

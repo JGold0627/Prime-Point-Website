@@ -544,6 +544,7 @@ html.pp-reveal-ready .bw-guide-art:not(.pp-reveal-visible) .bw-guide-baseline-po
     opacity: 1;
     translate: none;
     transition: none;
+    animation: none;
   }
 }
 

@@ -46,12 +46,10 @@
     viewport.classList.add('is-waiting');
     const startWhenVisible = () => {
       if (started || !inView || motion.matches) return;
-      if (document.documentElement.classList.contains('pp-reveal-ready') && !section.classList.contains('pp-scene-active')) return;
       started = true;
       observer.disconnect();
       play();
     };
-    section.addEventListener('pp:scene-enter', startWhenVisible);
     observer = new IntersectionObserver((entries) => {
       inView = entries.some((entry) => entry.isIntersecting);
       startWhenVisible();

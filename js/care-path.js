@@ -70,14 +70,12 @@ document.querySelectorAll('[data-care-path]').forEach((section) => {
   let started = false;
   const startWhenVisible = () => {
     if (started || !inView || reducedMotion.matches) return;
-    if (document.documentElement.classList.contains('pp-reveal-ready') && !section.classList.contains('pp-scene-active')) return;
     started = true;
     observer.disconnect();
     steps.slice(1).forEach((_, index) => {
       timers.push(window.setTimeout(() => highlight(index + 1), (index + 1) * 1100));
     });
   };
-  section.addEventListener('pp:scene-enter', startWhenVisible);
   const observer = new IntersectionObserver((entries) => {
     inView = entries.some((entry) => entry.isIntersecting);
     startWhenVisible();

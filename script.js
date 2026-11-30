@@ -1073,152 +1073,118 @@ document.querySelectorAll(".cellular-motion-canvas").forEach((canvas) => {
   window.addEventListener("resize", updateScrollCue);
 })();
 
-// Some navigations skip the browser's cross-document snapshot.
-window.addEventListener("pageshow", () => {
-  requestAnimationFrame(() => {
-    if (!document.activeViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: "ease-in-out" });
-    }
-  });
-});
-
-// Shared scroll reveal: sections gradually fade with the reader's scroll position.
+// Shared content reveal: repeat on downward passes; upward passes stay still.
 (() => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
-  const sections = [...document.querySelectorAll("main > *, body > section, body > .pp-footer")].filter(
-    (element) => !element.matches("script, style, link, template, noscript, svg, canvas, dialog, [aria-hidden='true']")
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const repeatMode = document.body.getAttribute("data-pp-reveal-repeat") ?? "down";
+  const repeat = repeatMode !== "once";
+  const downOnly = repeatMode === "down";
+  const selector = "[data-pp-reveal]";
+  const ignored = "script, style, link, template, noscript, svg, canvas, video, source, nav, dialog, [role='dialog'], [role='tablist'], .site-header, .home-hero-scroll-cue, [aria-hidden='true'], [data-pp-reveal='off']";
+
+  const prepare = (element) => {
+    if (element.closest(ignored) || element.closest(selector)) return;
+    // Animate content, preserving backgrounds, sticky geometry and complete forms.
+    const container = element.matches("section, article") || (
+      !element.matches("form") && element.querySelector(`section, article, ${selector}`)
+    );
+    if (container) [...element.children].forEach(prepare);
+    else element.setAttribute("data-pp-reveal", "fade");
+  };
+  document.querySelectorAll("main, body > section, .pp-footer").forEach((element) => {
+    [...element.children].forEach(prepare);
+  });
+  const items = [...document.querySelectorAll(selector)].filter((element) =>
+    !element.closest(ignored) && !element.parentElement?.closest(selector)
   );
-  if (!sections.length) return;
+  if (!items.length) return;
+  items.forEach((item) => item.classList.add("pp-reveal-item"));
 
-  // Small trust strips and closing CTAs belong to their preceding section.
-  // Keep layout wrappers (forms, legal copy and sidebars) intact, with no new DOM wrappers.
-  const companions = ".care-strip, .glutathione-care-strip, .nad-care-strip, .mic-b12-care-strip, .semaglutide-marquee, .glp-start-section, .peptides-bottom-cta";
-  const scenes = [];
-  sections.forEach((element) => {
-    const previous = scenes[scenes.length - 1];
-    if (previous && element.matches(companions)) previous.members.push(element);
-    else scenes.push({ members: [element] });
-    element.classList.add("pp-reveal-scene");
-  });
-  scenes.forEach((scene) => {
-    // Retain component visibility hooks, without independently fading their children.
-    scene.items = scene.members.flatMap((element) => [...element.querySelectorAll("[data-pp-reveal]:not([data-pp-reveal='off']), .bw-guide-art")]);
-    scene.items.forEach((item) => item.classList.add("pp-reveal-item"));
-  });
-
-  let scrollFrame = 0;
-  let immediateFrame = 0;
-  let focusScene = null;
-
-  const sceneFor = (element) => element && scenes.find((scene) => scene.members.some((member) => member.contains(element)));
-  const boundsFor = (scene) => {
-    const rects = scene.members.map((member) => member.getBoundingClientRect()).filter((rect) => rect.height > 0 && rect.width > 0);
-    if (!rects.length) return null;
-    return { top: Math.min(...rects.map((rect) => rect.top)), bottom: Math.max(...rects.map((rect) => rect.bottom)) };
-  };
-  const setOpacity = (scene, opacity) => {
-    const value = opacity.toFixed(3);
-    if (scene.opacity === value) return;
-    scene.opacity = value;
-    const active = opacity >= 0.5;
-    const entering = active && !scene.active;
-    scene.active = active;
-    scene.members.forEach((member) => {
-      member.style.setProperty("--pp-scene-opacity", value);
-      member.classList.toggle("pp-scene-active", active);
-    });
-    scene.items.forEach((item) => item.classList.toggle("pp-reveal-visible", active));
-    if (entering) scene.members.forEach((member) => member.dispatchEvent(new CustomEvent("pp:scene-enter")));
-  };
-  const immediateUpdate = (callback) => {
-    cancelAnimationFrame(immediateFrame);
-    root.classList.add("pp-reveal-immediate");
-    callback();
-    root.getBoundingClientRect();
-    immediateFrame = requestAnimationFrame(() => root.classList.remove("pp-reveal-immediate"));
-  };
-  const smoothstep = (value) => {
-    const progress = Math.max(0, Math.min(1, value));
-    return progress * progress * (3 - 2 * progress);
-  };
-  const update = () => {
-    scrollFrame = 0;
-    if (reducedMotion.matches) return;
-    if (focusScene) {
-      scenes.forEach((scene) => setOpacity(scene, scene === focusScene ? 1 : 0));
-      return;
+  let observer;
+  let resetObserver;
+  let lastScrollY = Math.max(0, window.scrollY);
+  let direction = "down";
+  let directionFrame = 0;
+  const readDirection = () => {
+    const scrollY = Math.max(0, window.scrollY);
+    if (Math.abs(scrollY - lastScrollY) > 0.5) {
+      direction = scrollY < lastScrollY ? "up" : "down";
+      lastScrollY = scrollY;
     }
-    const visible = scenes.map((scene) => ({ scene, bounds: boundsFor(scene) })).filter(({ bounds }) => bounds);
-    const readingLine = window.innerHeight * 0.5;
-    // Blend across a broad scroll distance, holding long sections at full opacity
-    // until the reader approaches the next section. Neighbor weights sum to one.
-    const boundaries = visible.slice(0, -1).map(({ bounds }, index) => {
-      const next = visible[index + 1].bounds;
-      const midpoint = (bounds.bottom + next.top) / 2;
-      const range = Math.min(window.innerHeight * 0.3, (bounds.bottom - bounds.top) * 0.45, (next.bottom - next.top) * 0.45);
-      return smoothstep((readingLine - midpoint + range) / (range * 2));
-    });
-    visible.forEach(({ scene }, index) => {
-      const entry = index === 0 ? 1 : boundaries[index - 1];
-      const exit = index === visible.length - 1 ? 1 : 1 - boundaries[index];
-      setOpacity(scene, Math.min(entry, exit));
+  };
+  const reveal = (item, immediate = false) => {
+    if (downOnly && (immediate || direction === "up")) item.classList.add("pp-reveal-static");
+    item.classList.add("pp-reveal-visible");
+    if (!repeat) observer?.unobserve(item);
+  };
+  const reset = (item) => item.classList.remove("pp-reveal-visible", "pp-reveal-static");
+  const syncUpwardPass = () => {
+    directionFrame = 0;
+    if (motion.matches || !("IntersectionObserver" in window) || direction !== "up") return;
+    // Read before writing. This also handles jumping straight back to the top,
+    // where an observer may see offscreen -> offscreen without an intersection.
+    const positions = items.map((item) => ({ item, bounds: item.getBoundingClientRect() }));
+    positions.forEach(({ item, bounds }) => {
+      if (bounds.height <= 0 || bounds.width <= 0) return;
+      if (bounds.top > window.innerHeight + 64) reset(item);
+      else if (bounds.bottom > 0 && bounds.top < window.innerHeight + 64) reveal(item, true);
     });
   };
-  const scheduleUpdate = () => {
-    if (!scrollFrame && !reducedMotion.matches) scrollFrame = requestAnimationFrame(update);
+  const revealCurrentContent = () => {
+    items.forEach((item) => {
+      const bounds = item.getBoundingClientRect();
+      // Repeating pages leave offscreen blocks ready for their next entrance.
+      if (bounds.height > 0 && bounds.width > 0 && bounds.top < window.innerHeight && (!repeat || bounds.bottom > 0)) reveal(item);
+    });
+  };
+  const revealTarget = (target) => {
+    if (!target) return;
+    items.forEach((item) => {
+      if (item.contains(target) || target.contains(item)) reveal(item, downOnly);
+    });
   };
   const revealHash = () => {
-    let id;
-    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
-    const target = id && document.getElementById(id);
-    const scene = sceneFor(target);
-    if (scene && !reducedMotion.matches) immediateUpdate(() => {
-      focusScene = null;
-      scenes.forEach((item) => setOpacity(item, item === scene ? 1 : 0));
-    });
+    try { revealTarget(document.getElementById(decodeURIComponent(window.location.hash.slice(1)))); }
+    catch { /* A malformed hash should not interfere with the page. */ }
   };
-  const syncMotionPreference = () => {
-    cancelAnimationFrame(scrollFrame);
-    scrollFrame = 0;
-    focusScene = null;
-    root.classList.toggle("pp-reveal-ready", !reducedMotion.matches);
-    if (reducedMotion.matches) {
-      scenes.forEach((scene) => setOpacity(scene, 1));
-    } else {
-      immediateUpdate(update);
+  const syncMotion = () => {
+    observer?.disconnect();
+    resetObserver?.disconnect();
+    cancelAnimationFrame(directionFrame);
+    directionFrame = 0;
+    if (motion.matches || !("IntersectionObserver" in window)) {
+      root.classList.remove("pp-reveal-ready");
+      items.forEach((item) => reveal(item));
+      return;
     }
+    revealCurrentContent();
+    revealHash();
+    observer = new IntersectionObserver((entries) => {
+      if (downOnly) readDirection();
+      entries.forEach((entry) => { if (entry.isIntersecting) reveal(entry.target); });
+    }, { rootMargin: "0px 0px -40px 0px", threshold: 0 });
+    if (repeat) {
+      // Reset only after the entire block has left the screen. The buffer is
+      // larger than the entrance lift so its motion cannot retrigger the observer.
+      resetObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting && (!downOnly || entry.boundingClientRect.top > window.innerHeight + 64)) reset(entry.target);
+        });
+      }, { rootMargin: "64px 0px 64px 0px", threshold: 0 });
+      items.forEach((item) => resetObserver.observe(item));
+    }
+    items.filter((item) => repeat || !item.classList.contains("pp-reveal-visible")).forEach((item) => observer.observe(item));
+    root.classList.add("pp-reveal-ready");
   };
 
-  window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  // Keyboard focus remains readable; deliberate scrolling releases that exception.
-  const resumeScrollFade = () => { focusScene = null; scheduleUpdate(); };
-  window.addEventListener("wheel", resumeScrollFade, { passive: true });
-  window.addEventListener("touchstart", resumeScrollFade, { passive: true });
-  document.addEventListener("pointerdown", resumeScrollFade, { passive: true });
-  document.addEventListener("keydown", (event) => {
-    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) resumeScrollFade();
-  });
-  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  document.addEventListener("focusin", (event) => revealTarget(event.target));
+  if (downOnly) window.addEventListener("scroll", () => {
+    readDirection();
+    if (!motion.matches && direction === "up" && !directionFrame) directionFrame = requestAnimationFrame(syncUpwardPass);
+  }, { passive: true });
   window.addEventListener("hashchange", revealHash);
-  window.addEventListener("pageshow", () => immediateUpdate(update));
-  document.addEventListener("focusin", (event) => {
-    const scene = sceneFor(event.target);
-    if (scene && event.target.matches(":focus-visible")) {
-      focusScene = scene;
-      immediateUpdate(update);
-    }
-  });
-  document.addEventListener("focusout", (event) => {
-    if (sceneFor(event.relatedTarget) !== focusScene) resumeScrollFade();
-  });
-  // Accordion, tab, image and font changes can move section boundaries without a scroll.
-  if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(scheduleUpdate);
-    sections.forEach((section) => observer.observe(section));
-  }
-  document.fonts?.ready.then(scheduleUpdate);
-  reducedMotion.addEventListener("change", syncMotionPreference);
-  syncMotionPreference();
-  revealHash();
+  window.addEventListener("pageshow", revealCurrentContent);
+  motion.addEventListener("change", syncMotion);
+  syncMotion();
 })();

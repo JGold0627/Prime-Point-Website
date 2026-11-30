@@ -1,7 +1,7 @@
 /* Shared state coverage map. Each page supplies its own coverage data. */
 .peptide-states {
   --peptide-status-served: #397252;
-  --peptide-status-progress: #b7742b;
+  --peptide-status-progress: #e6c43a;
   --peptide-status-unlicensed: #ae5b59;
   padding: clamp(78px, 8vw, 118px) var(--pp-page-gutter) 0;
   color: var(--pp-prime-navy, #0f1f2d);

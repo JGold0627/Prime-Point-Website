@@ -1,8 +1,8 @@
-﻿/* Legacy compatibility entrypoint. Active pages now load css/global.css plus their page stylesheet. */
-@import url("css/global.css?v=20261129-smooth-scroll");
+﻿/* Legacy compatibility entrypoint. Active pages now load css/global.css?v=20261130-site-reveal plus their page stylesheet. */
+@import url("css/global.css?v=20261130-site-reveal");
 @import url("css/home.css?v=20261129-smooth-scroll");
 @import url("css/glp.css?v=5");
-@import url("css/peptides.css?v=22");
+@import url("css/peptides.css?v=20261130-site-reveal");
 @import url("css/bloodwork.css");
 @import url("css/supplements.css");
 @import url("css/about.css?v=1");

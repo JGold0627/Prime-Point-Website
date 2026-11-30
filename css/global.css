@@ -1716,59 +1716,53 @@ img {
 
 /* Component: Shared Hero Framework V1 locked candidate */
 
-/* Keep document navigation soft, consistent with the scroll-driven section fades. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-
-  ::view-transition-old(root) {
-    animation: pp-page-exit 600ms ease-in-out both;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-new(root) {
-    animation: pp-page-enter 700ms ease-in-out 180ms both;
-    mix-blend-mode: normal;
-  }
-}
-
-@keyframes pp-page-exit {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes pp-page-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Opacity follows scroll progress; no entrance threshold or timed section swap.
-   The short interpolation softens mouse-wheel increments without moving content. */
-html.pp-reveal-ready .pp-reveal-scene {
-  opacity: var(--pp-scene-opacity, 1);
-  pointer-events: none;
-  transition: opacity 180ms linear;
-}
-
-html.pp-reveal-ready .pp-reveal-scene.pp-scene-active {
-  pointer-events: auto;
-}
-
-/* Initial load, restored pages and keyboard/hash navigation must appear immediately. */
-html.pp-reveal-ready.pp-reveal-immediate .pp-reveal-scene {
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.pp-reveal-ready .pp-reveal-scene {
-    opacity: 1;
-    pointer-events: auto;
+/* Shared slow fade and gentle lift. The controller rearms offscreen content
+   for the next downward pass and keeps upward scrolling static. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.pp-reveal-ready .pp-reveal-item {
+    --pp-reveal-rise: 32px;
+    opacity: 0;
+    translate: 0 var(--pp-reveal-rise);
     transition: none;
+    animation: none;
+    animation-timeline: auto;
+  }
+
+  html.pp-reveal-ready .pp-reveal-item.pp-reveal-visible {
+    opacity: 1;
+    translate: none;
+    animation: pp-content-arrive 1300ms cubic-bezier(.22, .61, .36, 1) var(--pp-reveal-delay, 0ms) backwards;
+    animation-timeline: auto;
+  }
+
+  /* Upward passes stay still, even if the scroll reverses during an entrance. */
+  html.pp-reveal-ready .pp-reveal-item.pp-reveal-static {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+
+  /* Keep focused controls readable without restarting the entrance on blur. */
+  html.pp-reveal-ready .pp-reveal-item:focus-within {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
+  @keyframes pp-content-arrive {
+    from { opacity: 0; translate: 0 var(--pp-reveal-rise); }
+    to { opacity: 1; translate: none; }
   }
 }
 
-@media print {
-  html.pp-reveal-ready .pp-reveal-scene {
+@media screen and (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  html.pp-reveal-ready .pp-reveal-item { --pp-reveal-rise: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  html.pp-reveal-ready .pp-reveal-item {
     opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
     transition: none !important;
   }
 }

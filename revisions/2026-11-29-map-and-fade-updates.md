@@ -65,4 +65,6 @@ Change record:
 
 - Map imports checked for exact source coverage, routes, unique IDs, FAQ placement and preservation of existing content.
 - JavaScript syntax and whitespace checks passed.
+- Simulated scroll/DOM checks passed for continuous opacity, forward/reverse scrolling, no blank midpoint, tall sections, rapid scrolling, focus, anchors, reduced motion and accordion height changes.
+- All 33 public pages use the updated shared assets; existing page content was preserved apart from the requested map imports and an implementation comment.
 - Browser rendering was not available in this session; visual feel should be reviewed on the local pages.
