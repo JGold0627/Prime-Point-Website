@@ -51,6 +51,18 @@
     const rates = plans.map(plan => product.rates[plan]).filter(Number.isFinite);
     badge.textContent = rates.length ? `Starting from ${money(Math.min(...rates))}` : product.priceLabel || 'View pricing';
   });
+  // Product cards can show one formulation's monthly rate (including the
+  // combined BPC-157 / TB-500 vial), or the lowest offered formulation.
+  document.querySelectorAll('[data-product-card-price]').forEach(badge => {
+    const product = products[badge.dataset.productCardPrice];
+    if (!product) return;
+    const plan = badge.dataset.productCardPlan;
+    const plans = plan ? [plan] : product.startingPlans || Object.keys(product.rates);
+    const rates = plans.map(key => product.rates[key]).filter(Number.isFinite);
+    badge.textContent = rates.length
+      ? `${plan ? '' : 'From '}${money(Math.min(...rates))} / month`
+      : product.priceLabel || 'View pricing';
+  });
   // Peptide pages keep their own formulation, photo, and availability controls.
   // Hydrate their option prices before their inline selection scripts run.
   document.querySelectorAll('[data-product-option-prices]').forEach(panel => {

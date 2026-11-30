@@ -1,0 +1,376 @@
+/* Peptide catalog: Prime Point product cards with independently expanding details. */
+.peptide-catalog {
+  padding: clamp(64px, 7vw, 112px) 0;
+  color: var(--pp-prime-navy, #0f1f2d);
+  background: var(--pp-warm-ivory, #f6f4f0);
+  scroll-margin-top: var(--pp-header-height, 115px);
+}
+
+.peptide-catalog-inner {
+  width: min(100% - var(--pp-page-gutter, 32px) * 2, 1440px);
+  margin-inline: auto;
+}
+
+.peptide-catalog-heading {
+  margin-bottom: clamp(36px, 4vw, 60px);
+}
+
+.peptide-catalog-heading h2 {
+  margin: 0;
+  color: var(--pp-prime-navy, #0f1f2d);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.peptide-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(22px, 2.4vw, 36px);
+  scroll-margin-top: calc(var(--pp-header-height, 115px) + 32px);
+}
+
+.peptide-product-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--pp-gold-rgb, 143, 105, 39), 0.2);
+  border-radius: 28px;
+  background: #fffdf9;
+  box-shadow: 0 12px 32px rgba(15, 31, 45, 0.045);
+  scroll-margin-top: calc(var(--pp-header-height, 115px) + 24px);
+}
+
+.peptide-product-visual {
+  position: relative;
+  aspect-ratio: 1.25 / 1;
+  flex: 0 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse 42% 47% at 50% 57%, rgba(221, 234, 245, 0.72) 0%, rgba(231, 222, 203, 0.4) 48%, transparent 82%),
+    #f6f5f1;
+}
+
+.peptide-product-badges {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.peptide-product-price,
+.peptide-product-status {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2;
+}
+
+.peptide-product-price {
+  border: 1px solid rgba(var(--pp-gold-rgb, 143, 105, 39), 0.16);
+  color: #465b68;
+  background: rgba(255, 253, 249, 0.82);
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.peptide-product-status {
+  max-width: 54%;
+  min-height: 32px;
+  padding-inline: 10px;
+  border: 1px solid rgba(var(--pp-gold-rgb, 143, 105, 39), 0.26);
+  color: var(--pp-prime-navy, #0f1f2d);
+  background: rgba(255, 253, 249, 0.94);
+  font-size: 11px;
+  text-align: center;
+}
+
+.peptide-product-status:only-child {
+  margin-left: auto;
+}
+
+.peptide-product-image {
+  position: absolute;
+  inset: 48px 22px 14px;
+  display: block;
+  width: calc(100% - 44px);
+  height: calc(100% - 62px);
+  max-width: none;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 10px 9px rgba(15, 31, 45, 0.1));
+  transform: scale(var(--peptide-product-scale, 1));
+  transform-origin: center;
+}
+
+.peptide-product-image text {
+  fill: #102134;
+  font: 700 54px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-anchor: middle;
+}
+
+.peptide-product-image--nasal text {
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
+.peptide-product-image .peptide-product-blend-label {
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+
+.peptide-product-content {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding: 17px 10px 8px;
+}
+
+.peptide-product-format {
+  margin: 0 0 7px;
+  color: #5e6b73;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.peptide-product-name {
+  margin: 0 0 8px;
+  color: var(--pp-prime-navy, #0f1f2d);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 2.25vw, 32px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.peptide-product-description {
+  min-height: 3.1em;
+  margin: 0;
+  color: #536675;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.peptide-product-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.peptide-product-cta,
+.peptide-product-details > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 17px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.peptide-product-cta {
+  border: 1px solid var(--pp-prime-navy, #0f1f2d);
+  color: #fffdf9;
+  background: var(--pp-prime-navy, #0f1f2d);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.peptide-product-cta > span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.peptide-product-cta:hover {
+  border-color: #294454;
+  color: #fffdf9;
+  background: #294454;
+}
+
+.peptide-product-details {
+  margin: 0;
+}
+
+.peptide-product-details > summary {
+  min-height: 42px;
+  justify-content: space-between;
+  border: 1px solid rgba(var(--pp-gold-rgb, 143, 105, 39), 0.33);
+  color: var(--pp-prime-navy, #0f1f2d);
+  background: transparent;
+  list-style: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.peptide-product-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.peptide-product-details > summary::after {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.peptide-product-details[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.peptide-product-details > summary:hover,
+.peptide-product-details[open] > summary {
+  border-color: rgba(var(--pp-gold-rgb, 143, 105, 39), 0.6);
+  background: #f6f3ed;
+}
+
+.peptide-product-evidence {
+  padding: 6px 4px 4px;
+  color: #536675;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.peptide-product-evidence h4 {
+  margin: 15px 0 7px;
+  color: var(--pp-prime-navy, #0f1f2d);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.peptide-product-evidence p {
+  margin: 0 0 11px;
+}
+
+.peptide-product-evidence p:last-child {
+  margin-bottom: 4px;
+}
+
+.peptide-product-safety {
+  justify-self: center;
+  margin-top: 0;
+  padding: 3px 0;
+  color: #536675;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.peptide-product-safety:hover {
+  color: var(--pp-prime-navy, #0f1f2d);
+}
+
+.peptide-product-cta:focus-visible,
+.peptide-product-details > summary:focus-visible,
+.peptide-product-safety:focus-visible {
+  outline: 2px solid var(--pp-prime-gold, #8f6927);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1099px) {
+  .peptide-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .peptide-product-name {
+    font-size: clamp(25px, 3vw, 32px);
+  }
+}
+
+@media (max-width: 639px) {
+  .peptide-catalog {
+    padding-block: 60px;
+  }
+
+  .peptide-catalog-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .peptide-product-card {
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .peptide-product-visual {
+    border-radius: 16px;
+  }
+
+  .peptide-product-content {
+    padding: 17px 10px 8px;
+  }
+
+  .peptide-product-name {
+    font-size: clamp(25px, 6.6vw, 32px);
+  }
+
+  .peptide-product-description {
+    min-height: 0;
+  }
+
+  .peptide-product-price {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .peptide-product-badges {
+    right: 10px;
+    left: 10px;
+    gap: 6px;
+  }
+
+  .peptide-product-price {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .peptide-product-status {
+    padding-inline: 9px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peptide-product-cta,
+  .peptide-product-details > summary {
+    transition: none;
+  }
+}

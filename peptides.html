@@ -12,8 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;800&amp;display=swap" />
     <link rel="stylesheet" href="css/global.css?v=20261130-site-reveal" />
-    <link rel="stylesheet" href="css/peptides.css?v=20261130-site-reveal" />
-    <link rel="stylesheet" href="css/peptide-lineup.css?v=14" />
+    <link rel="stylesheet" href="css/peptides.css?v=20261130-clean-headings" />
+    <link rel="stylesheet" href="css/peptide-catalog.css?v=3" />
     <link rel="stylesheet" href="css/section-headings.css?v=2" />
     <link rel="stylesheet" href="css/care-path.css?v=11" />
     <link rel="stylesheet" href="css/peptide-states.css?v=20261130-yellow-status" />
@@ -33,7 +33,7 @@
           </div>
           <div class="peptides-hero-support" data-pp-reveal="fade">
             <p class="peptides-hero-lede">
-              Explore your options with licensed clinical guidance and a clear understanding of your care.
+              Most peptides sold online are labeled &ldquo;research only.&rdquo; Prime Point Health has peptides prescribed by real clinicians, delivered to you from US-licensed pharmacies.
             </p>
             <a class="peptides-hero-cta" href="#peptide-lineup">
               Explore peptide options
@@ -64,81 +64,211 @@
         </div>
       </section>
 
-      <section class="peptide-lineup" id="peptide-lineup" aria-labelledby="lineup-title">
-        <div class="lineup-inner">
-          <header class="lineup-heading">
-            <h2 class="pp-section-heading" id="lineup-title">Know your Options</h2>
+      <section class="peptide-catalog" id="peptide-lineup" aria-labelledby="lineup-title">
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="peptide-grid-vial">
+            <image id="peptide-grid-vial-photo" href="assets/glp-page-pieces/glutathione-bottle-navy-v4.png" width="1024" height="1536" />
+            <svg x="299" y="901" width="438" height="55" viewBox="299 884 438 13" preserveAspectRatio="none" overflow="hidden">
+              <use href="#peptide-grid-vial-photo" />
+            </svg>
+          </g>
+          <g id="peptide-grid-spray">
+            <image id="peptide-grid-spray-photo" href="assets/glp-page-pieces/glutathione-nasal-upright-navy-v3.png" width="1024" height="1536" />
+            <svg x="352" y="1089" width="316" height="44" viewBox="352 1072 316 13" preserveAspectRatio="none" overflow="hidden">
+              <use href="#peptide-grid-spray-photo" />
+            </svg>
+          </g>
+        </defs>
+      </svg>
+        <div class="peptide-catalog-inner">
+          <header class="peptide-catalog-heading" data-pp-reveal="fade">
+            <h2 class="pp-section-heading" id="lineup-title">Understand your options</h2>
           </header>
-          <div class="lineup-gallery" data-pp-reveal="fade" hidden>
-            <div class="lineup-stage" id="lineup-stage" role="region" aria-label="Peptide profiles" aria-roledescription="carousel" tabindex="0" data-pp-reveal="off"></div>
-            <p class="lineup-touch-hint">Swipe left or right to browse</p>
-            <div class="lineup-index" role="group" aria-label="Select a peptide">
-              <button type="button" data-profile="bpc-157" data-href="bpc-157.html"
-                data-photo="assets/Peptides/bpc-157-tendon-header.webp"
-                data-overview="BPC-157 (Body Protection Compound-157) is a 15-amino-acid peptide derived from a protein found in stomach fluid. BPC-157 is now being studied for its potential role in the body's natural healing processes."
-                data-function="BPC-157 is being studied for how it interacts with the body's natural tissue repair processes. Early research suggests it may stimulate angiogenesis, the formation of new blood vessels, support the movement of cells involved in healing, and influence collagen production, a key component of tendons, ligaments, and connective tissue. These mechanisms could play a role in tissue regeneration and recovery from injury, although these effects have primarily been observed in laboratory and animal studies and remain unproven in humans.">BPC-157</button>
-              <!-- Overview sources: https://www.sciencedirect.com/science/article/pii/S0014299999004860;
-                   https://pubmed.ncbi.nlm.nih.gov/6940133/;
-                   https://www.sciencedirect.com/science/article/pii/S0021967312014550;
-                   https://pubmed.ncbi.nlm.nih.gov/34324435/;
-                   https://jointdrs.org/full-text/1851/eng -->
-              <!-- TB-500 naming distinction: https://pubmed.ncbi.nlm.nih.gov/22962027/; https://www.fda.gov/media/193349/download -->
-              <button type="button" data-profile="bpc-157-tb4" data-href="bpc-157-tb4.html"
-                data-photo="assets/Peptides/bpc-157-tb4-shoulder-rehab-header.webp"
-                data-overview="BPC-157 and TB-500 are two investigational peptides often discussed together for tissue recovery. BPC-157 is a peptide originally derived from a protein found in stomach fluid. TB-500 is a synthetic fragment of thymosin beta-4, rather than the full-length peptide. Research on the full-length peptide does not establish the effects of TB-500, and the combination's benefits in humans remain unproven."
-                data-function="In laboratory and animal research, BPC-157 has been linked to new blood vessel formation (angiogenesis), growth factor signaling, and protection of tendon, muscle, and gut tissue. Full-length thymosin beta-4 has been studied for cell migration, inflammation, and tissue remodeling. TB-500 is a fragment of that peptide; these findings do not establish the benefits of the BPC-157 / TB-500 combination in humans.">BPC-157 / TB-500</button>
-              <button type="button" data-profile="mots-c" data-href="mots-c.html"
-                data-photo="assets/Peptides/mots-c-endurance-header.webp"
-                data-overview="MOTS-c is a naturally occurring peptide your cells make using instructions in the DNA of their mitochondria, which help turn food into energy. It plays a role in how the body manages energy and responds to physical activity, making it an area of interest in metabolic health and exercise research.">MOTS-c</button>
-              <button type="button" data-profile="kpv" data-href="kpv.html"
-                data-photo="assets/Peptides/kpv-digestive-health-header.webp"
-                data-overview="KPV is a three-amino-acid fragment of alpha-MSH, a naturally occurring hormone involved in regulating inflammation. Researchers are studying its potential effects on inflammatory activity, particularly in the digestive tract."
-                data-function="KPV is a three-amino-acid peptide that acts as a potent anti-inflammatory agent by shutting down master inflammatory pathways like NF-κB inside cells. It specifically targets and calms immune overactivity in tissues like the gut and skin without altering body pigmentation or hormone levels.">KPV</button>
-              <button type="button" data-profile="semax" data-href="semax.html"
-                data-photo="assets/Peptides/semax-chess-header.webp"
-                data-overview="Semax is a synthetic peptide studied for its effects on the brain and nervous system. Research examines how it influences proteins that help nerve cells survive, adapt, and communicate."
-                data-function="Semax functions by upregulating brain-derived neurotrophic factor (BDNF), which stimulates specific receptors to enhance synaptic plasticity and neural growth. It simultaneously accelerates the turnover and metabolism of dopamine and serotonin within the prefrontal cortex to improve focus and cognitive processing.">Semax</button>
-              <button type="button" data-profile="ghk-cu" data-href="ghk-cu.html"
-                data-photo="assets/Peptides/ghk-cu-skin-header.webp"
-                data-overview="GHK-Cu is a naturally occurring copper-binding peptide found in the body. It plays a role in tissue maintenance and has gained attention for its potential effects on skin health, collagen production, and the body's natural repair processes."
-                data-function="GHK-Cu is being studied for its potential role in supporting the body's natural skin renewal and tissue repair processes. Early research suggests it may stimulate the production of collagen and elastin, two essential proteins that help keep skin firm, smooth, and flexible. It may also influence how cells repair damaged tissue, regulate inflammation, and rebuild the structures that support healthy skin. Researchers are exploring its effects on hair follicles, including whether it may support the cellular activity involved in hair growth.">GHK-Cu</button>
-              <button type="button" data-profile="epitalon" data-href="epitalon.html"
-                data-photo="assets/Peptides/epitalon-circadian-header.webp"
-                data-overview="Epitalon is a synthetic peptide modeled after epithalamin, a naturally derived peptide mixture originally isolated from the pineal gland, a small structure in the brain responsible for producing melatonin and regulating the body's sleep-wake cycle. Developed as a four-amino-acid peptide, Epitalon is being studied for its potential influence on cellular aging, telomere maintenance, and the biological processes associated with longevity."
-                data-function="Epitalon is being studied for its potential to protect telomeres, the protective caps at the ends of our chromosomes that naturally shorten as we age. Early research suggests it may help maintain these protective structures by activating an enzyme involved in their upkeep. This has sparked interest in Epitalon's potential to support cellular health and longevity, although its anti-aging benefits have not yet been proven in humans.">Epitalon</button>
-            </div>
-            <span class="lineup-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
-          </div>
-          <template id="lineup-function-mots-c">
-            <p>MOTS-c is a naturally occurring peptide produced by the mitochondria, the parts of our cells responsible for generating energy. Early research suggests it may activate AMPK, a key cellular pathway that helps regulate how the body uses glucose (blood sugar) and fat for energy. By influencing this pathway, MOTS-c may help muscles respond to increased energy demands, improve metabolic efficiency, and support the body's ability to adapt to physical activity. These mechanisms are being investigated for their potential roles in metabolic health, exercise endurance, and recovery, although these benefits have not yet been established in humans.</p>
-          </template>
-          <template id="lineup-profile-template">
-            <article class="lineup-profile">
-              <header class="lineup-profile-header">
-                <div class="lineup-visual" aria-hidden="true"></div>
-                <h3 class="lineup-name"></h3>
-              </header>
-              <div class="lineup-profile-copy">
-                <dl class="lineup-fields">
-                  <dt>About this peptide</dt>
-                  <dd data-overview>Overview coming soon.</dd>
-                  <dt class="lineup-function-label">Potential function</dt>
-                  <dd data-function>Function details coming soon.</dd>
-                </dl>
-                <a class="lineup-cta" href="#peptides-faq-title">Learn More <span aria-hidden="true">&rarr;</span></a>
-                <p class="lineup-research-note">Investigational and not FDA approved. Human studies are small and early</p>
+          <div class="peptide-catalog-grid" id="lineup-stage">
+            <article class="peptide-product-card" id="lineup-profile-bpc-157" aria-labelledby="peptide-product-bpc-157" data-pp-reveal="fade">
+              <div class="peptide-product-visual">
+                <div class="peptide-product-badges">
+                <span class="peptide-product-price" data-product-card-price="bpc-157" data-product-card-plan="bpc-157">$249 / month</span>
+                <span class="peptide-product-status">Coming soon</span>
+                </div>
+                <svg class="peptide-product-image" viewBox="0 0 1024 1536" role="img" aria-label="Prime Point BPC-157 vial" focusable="false">
+                  <use href="#peptide-grid-vial" />
+                  <text x="517" y="947" aria-hidden="true">BPC-157</text>
+                </svg>
+              </div>
+              <div class="peptide-product-content">
+                <p class="peptide-product-format">Injection</p>
+                <h3 class="peptide-product-name" id="peptide-product-bpc-157">BPC-157</h3>
+                <p class="peptide-product-description">Studied for its role in tissue repair</p>
+                <div class="peptide-product-actions">
+                  <a class="peptide-product-cta" href="bpc-157.html" aria-label="Learn more about BPC-157">Learn more <span aria-hidden="true">&rarr;</span></a>
+                  <details class="peptide-product-details">
+                    <summary>What is being studied?</summary>
+                    <div class="peptide-product-evidence">
+                      <h4>About this peptide</h4>
+                      <p>BPC-157 (Body Protection Compound-157) is a 15-amino-acid peptide derived from a protein found in stomach fluid. BPC-157 is now being studied for its potential role in the body's natural healing processes.</p>
+                      <h4>Potential function</h4>
+                      <p>BPC-157 is being studied for how it interacts with the body's natural tissue repair processes. Early research suggests it may stimulate angiogenesis, the formation of new blood vessels, support the movement of cells involved in healing, and influence collagen production, a key component of tendons, ligaments, and connective tissue. These mechanisms could play a role in tissue regeneration and recovery from injury, although these effects have primarily been observed in laboratory and animal studies and remain unproven in humans.</p>
+                      <p class="peptide-product-research-note">Investigational and not FDA approved. Human studies are small and early</p>
+                    </div>
+                  </details>
+                  <a class="peptide-product-safety" href="bpc-157.html#faq-title" aria-label="Questions about BPC-157 care">Questions about care</a>
+                </div>
               </div>
             </article>
-          </template>
-          <noscript><ul aria-label="Peptide profiles">
-            <li><a href="bpc-157.html">BPC-157</a></li>
-            <li><a href="bpc-157-tb4.html">BPC-157 / TB-500</a></li>
-            <li><a href="mots-c.html">MOTS-c</a></li>
-            <li><a href="kpv.html">KPV</a></li>
-            <li><a href="semax.html">Semax</a></li>
-            <li><a href="ghk-cu.html">GHK-Cu</a></li>
-            <li><a href="epitalon.html">Epitalon</a></li>
-          </ul></noscript>
+            <article class="peptide-product-card" id="lineup-profile-bpc-157-tb4" aria-labelledby="peptide-product-bpc-157-tb4" data-pp-reveal="fade">
+              <div class="peptide-product-visual">
+                <div class="peptide-product-badges">
+                <span class="peptide-product-price" data-product-card-price="bpc-157" data-product-card-plan="bpc-157-tb4">$349 / month</span>
+                <span class="peptide-product-status">Coming soon</span>
+                </div>
+                <svg class="peptide-product-image" viewBox="0 0 1024 1536" role="img" aria-label="One Prime Point vial containing the BPC-157 / TB-500 blend" focusable="false">
+                  <use href="#peptide-grid-vial" />
+                  <text x="517" y="947" class="peptide-product-blend-label" aria-hidden="true">BPC-157 / TB-500</text>
+                </svg>
+              </div>
+              <div class="peptide-product-content">
+                <p class="peptide-product-format">Injection · Single-vial blend</p>
+                <h3 class="peptide-product-name" id="peptide-product-bpc-157-tb4">BPC-157 / TB-500</h3>
+                <p class="peptide-product-description">BPC-157 and TB-500 combined in a single vial.</p>
+                <div class="peptide-product-actions">
+                  <a class="peptide-product-cta" href="bpc-157-tb4.html" aria-label="Learn more about BPC-157 / TB-500">Learn more <span aria-hidden="true">&rarr;</span></a>
+                  <details class="peptide-product-details">
+                    <summary>What is being studied?</summary>
+                    <div class="peptide-product-evidence">
+                      <h4>About this peptide</h4>
+                      <p>BPC-157 and TB-500 are two investigational peptides often discussed together for tissue recovery. BPC-157 is a peptide originally derived from a protein found in stomach fluid. TB-500 is a synthetic fragment of thymosin beta-4, rather than the full-length peptide. Research on the full-length peptide does not establish the effects of TB-500, and the combination's benefits in humans remain unproven.</p>
+                      <h4>Potential function</h4>
+                      <p>In laboratory and animal research, BPC-157 has been linked to new blood vessel formation (angiogenesis), growth factor signaling, and protection of tendon, muscle, and gut tissue. Full-length thymosin beta-4 has been studied for cell migration, inflammation, and tissue remodeling. TB-500 is a fragment of that peptide; these findings do not establish the benefits of the BPC-157 / TB-500 combination in humans.</p>
+                      <p class="peptide-product-research-note">Investigational and not FDA approved. Human studies are small and early</p>
+                    </div>
+                  </details>
+                  <a class="peptide-product-safety" href="bpc-157-tb4.html#faq-title" aria-label="Questions about BPC-157 / TB-500 care">Questions about care</a>
+                </div>
+              </div>
+            </article>
+            <article class="peptide-product-card" id="lineup-profile-mots-c" aria-labelledby="peptide-product-mots-c" data-pp-reveal="fade">
+              <div class="peptide-product-visual">
+                <div class="peptide-product-badges">
+                <span class="peptide-product-price" data-product-card-price="mots-c" data-product-card-plan="mots-c">$229 / month</span>
+                <span class="peptide-product-status">Coming soon</span>
+                </div>
+                <svg class="peptide-product-image" viewBox="0 0 1024 1536" role="img" aria-label="Prime Point MOTS-C vial" focusable="false">
+                  <use href="#peptide-grid-vial" />
+                  <text x="517" y="947" aria-hidden="true">MOTS-C</text>
+                </svg>
+              </div>
+              <div class="peptide-product-content">
+                <p class="peptide-product-format">Injection</p>
+                <h3 class="peptide-product-name" id="peptide-product-mots-c">MOTS-c</h3>
+                <p class="peptide-product-description">Studied for its role in energy use and exercise</p>
+                <div class="peptide-product-actions">
+                  <a class="peptide-product-cta" href="mots-c.html" aria-label="Learn more about MOTS-c">Learn more <span aria-hidden="true">&rarr;</span></a>
+                  <details class="peptide-product-details">
+                    <summary>What is being studied?</summary>
+                    <div class="peptide-product-evidence">
+                      <h4>About this peptide</h4>
+                      <p>MOTS-c is a naturally occurring peptide your cells make using instructions in the DNA of their mitochondria, which help turn food into energy. It plays a role in how the body manages energy and responds to physical activity, making it an area of interest in metabolic health and exercise research.</p>
+                      <h4>Potential function</h4>
+                      <p>MOTS-c is a naturally occurring peptide produced by the mitochondria, the parts of our cells responsible for generating energy. Early research suggests it may activate AMPK, a key cellular pathway that helps regulate how the body uses glucose (blood sugar) and fat for energy. By influencing this pathway, MOTS-c may help muscles respond to increased energy demands, improve metabolic efficiency, and support the body's ability to adapt to physical activity.</p>
+                      <p class="peptide-product-research-note">Investigational and not FDA approved. Human studies are small and early</p>
+                    </div>
+                  </details>
+                  <a class="peptide-product-safety" href="mots-c.html#faq-title" aria-label="Questions about MOTS-c care">Questions about care</a>
+                </div>
+              </div>
+            </article>
+            <article class="peptide-product-card" id="lineup-profile-epitalon" aria-labelledby="peptide-product-epitalon" data-pp-reveal="fade">
+              <div class="peptide-product-visual">
+                <div class="peptide-product-badges">
+                <span class="peptide-product-price" data-product-card-price="epitalon" data-product-card-plan="epitalon">$399 / month</span>
+                <span class="peptide-product-status">Coming soon</span>
+                </div>
+                <svg class="peptide-product-image" viewBox="0 0 1024 1536" role="img" aria-label="Prime Point EPITALON vial" focusable="false">
+                  <use href="#peptide-grid-vial" />
+                  <text x="517" y="947" aria-hidden="true">EPITALON</text>
+                </svg>
+              </div>
+              <div class="peptide-product-content">
+                <p class="peptide-product-format">Injection</p>
+                <h3 class="peptide-product-name" id="peptide-product-epitalon">Epitalon</h3>
+                <p class="peptide-product-description">Studied for its role in cellular aging and sleep patterns</p>
+                <div class="peptide-product-actions">
+                  <a class="peptide-product-cta" href="epitalon.html" aria-label="Learn more about Epitalon">Learn more <span aria-hidden="true">&rarr;</span></a>
+                  <details class="peptide-product-details">
+                    <summary>What is being studied?</summary>
+                    <div class="peptide-product-evidence">
+                      <h4>About this peptide</h4>
+                      <p>Epitalon is a synthetic peptide modeled after epithalamin, a naturally derived peptide mixture originally isolated from the pineal gland, a small structure in the brain responsible for producing melatonin and regulating the body's sleep-wake cycle. Developed as a four-amino-acid peptide, Epitalon is being studied for its potential influence on cellular aging, telomere maintenance, and the biological processes associated with longevity.</p>
+                      <h4>Potential function</h4>
+                      <p>Epitalon is being studied for its potential to protect telomeres, the protective caps at the ends of our chromosomes that naturally shorten as we age. Early research suggests it may help maintain these protective structures by activating an enzyme involved in their upkeep. This has sparked interest in Epitalon's potential to support cellular health and longevity, although its anti-aging benefits have not yet been proven in humans.</p>
+                      <p class="peptide-product-research-note">Investigational and not FDA approved. Human studies are small and early</p>
+                    </div>
+                  </details>
+                  <a class="peptide-product-safety" href="epitalon.html#faq-title" aria-label="Questions about Epitalon care">Questions about care</a>
+                </div>
+              </div>
+            </article>
+            <article class="peptide-product-card" id="lineup-profile-semax" aria-labelledby="peptide-product-semax" data-pp-reveal="fade">
+              <div class="peptide-product-visual">
+                <div class="peptide-product-badges">
+                <span class="peptide-product-price" data-product-card-price="semax" data-product-card-plan="semax">$249 / month</span>
+                <span class="peptide-product-status">Coming soon</span>
+                </div>
+                <svg class="peptide-product-image peptide-product-image--nasal" viewBox="0 0 1024 1536" role="img" aria-label="Prime Point SEMAX nasal spray bottle" focusable="false">
+                  <use href="#peptide-grid-spray" />
+                  <text x="510" y="1125" aria-hidden="true">SEMAX</text>
+                </svg>
+              </div>
+              <div class="peptide-product-content">
+                <p class="peptide-product-format">Nasal spray</p>
+                <h3 class="peptide-product-name" id="peptide-product-semax">Semax</h3>
+                <p class="peptide-product-description">Studied for its effects on focus and memory</p>
+                <div class="peptide-product-actions">
+                  <a class="peptide-product-cta" href="semax.html" aria-label="Learn more about Semax">Learn more <span aria-hidden="true">&rarr;</span></a>
+                  <details class="peptide-product-details">
+                    <summary>What is being studied?</summary>
+                    <div class="peptide-product-evidence">
+                      <h4>About this peptide</h4>
+                      <p>Semax is a synthetic peptide studied for its effects on the brain and nervous system. Research examines how it influences proteins that help nerve cells survive, adapt, and communicate.</p>
+                      <h4>Potential function</h4>
+                      <p>Semax functions by upregulating brain-derived neurotrophic factor (BDNF), which stimulates specific receptors to enhance synaptic plasticity and neural growth. It simultaneously accelerates the turnover and metabolism of dopamine and serotonin within the prefrontal cortex to improve focus and cognitive processing.</p>
+                      <p class="peptide-product-research-note">Investigational and not FDA approved. Human studies are small and early</p>
+                    </div>
+                  </details>
+                  <a class="peptide-product-safety" href="semax.html#faq-title" aria-label="Questions about Semax care">Questions about care</a>
+                </div>
+              </div>
+            </article>
+            <article class="peptide-product-card" id="lineup-profile-ghk-cu" aria-labelledby="peptide-product-ghk-cu" data-pp-reveal="fade">
+              <div class="peptide-product-visual">
+                <div class="peptide-product-badges">
+                <span class="peptide-product-price" data-product-card-price="ghk-cu">From $139 / month</span>
+                </div>
+                <img class="peptide-product-image" src="assets/treatments/ghk-cu-glass-jar-packshot.png" width="1254" height="1254" alt="Prime Point GHK-Cu cream jar" loading="lazy" decoding="async" />
+              </div>
+              <div class="peptide-product-content">
+                <p class="peptide-product-format">Cream · Hair · Injection</p>
+                <h3 class="peptide-product-name" id="peptide-product-ghk-cu">GHK-Cu</h3>
+                <p class="peptide-product-description">Studied for its role in collagen production and skin repair</p>
+                <div class="peptide-product-actions">
+                  <a class="peptide-product-cta" href="ghk-cu.html" aria-label="Learn more about GHK-Cu">Learn more <span aria-hidden="true">&rarr;</span></a>
+                  <details class="peptide-product-details">
+                    <summary>What is being studied?</summary>
+                    <div class="peptide-product-evidence">
+                      <h4>About this peptide</h4>
+                      <p>GHK-Cu is a naturally occurring copper-binding peptide found in the body. It plays a role in tissue maintenance and has gained attention for its potential effects on skin health, collagen production, and the body's natural repair processes.</p>
+                      <h4>Potential function</h4>
+                      <p>GHK-Cu is being studied for its potential role in supporting the body's natural skin renewal and tissue repair processes. Early research suggests it may stimulate the production of collagen and elastin, two essential proteins that help keep skin firm, smooth, and flexible. It may also influence how cells repair damaged tissue, regulate inflammation, and rebuild the structures that support healthy skin. Researchers are exploring its effects on hair follicles, including whether it may support the cellular activity involved in hair growth.</p>
+                      <p class="peptide-product-research-note">Investigational and not FDA approved. Human studies are small and early</p>
+                    </div>
+                  </details>
+                  <a class="peptide-product-safety" href="ghk-cu.html#faq-title" aria-label="Questions about GHK-Cu care">Questions about care</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -188,8 +318,8 @@
       <section class="peptide-states" id="states-served" aria-labelledby="peptide-states-title" data-peptide-states>
         <div class="peptide-states-inner">
           <header class="peptide-states-heading" data-pp-reveal="fade">
+            <p class="care-path-eyebrow">Our expanding footprint</p>
             <h2 class="pp-section-heading" id="peptide-states-title">States served</h2>
-            <p class="peptides-faq-support">We are always expanding our footprint, be sure to check back to see when your state gets added</p>
           </header>
           <!-- Peptide coverage from the user-supplied November 29, 2026 reference: 36 served, 9 licensure in progress, 5 not yet licensed. -->
           <figure class="peptide-states-figure" data-pp-reveal="fade">
@@ -382,6 +512,7 @@
             <p class="peptides-faq-support">Explore clear answers about peptide-focused care, provider review, eligibility, and what to expect throughout the process.</p>
           </div>
 
+          <div class="peptides-faq-layout">
           <div class="peptides-faq-list" data-pp-reveal>
             <article class="peptides-faq-item">
               <h3>
@@ -532,7 +663,7 @@
                   aria-expanded="false"
                   aria-controls="peptides-faq-answer-6"
                 >
-                  <span>How long does it take to notice results?</span>
+                  <span>What happens after I check out?</span>
                   <span class="peptides-faq-icon" aria-hidden="true"></span>
                 </button>
               </h3>
@@ -545,7 +676,7 @@
               >
                 <div class="peptides-faq-answer">
                   <p>
-                    Timelines vary based on the individual, the peptide used, consistency, lifestyle, and the treatment goal. Some people may notice changes within weeks, while others may require more time and ongoing provider guidance.
+                    A board certified clinician reviews your health history with you by chat, with no video visit needed. They prescribe only if a peptide fits your individual needs. If it isn&rsquo;t right for you, they&rsquo;ll tell you, and you&rsquo;ll get a refund. If it&rsquo;s prescribed, it ships free to your door in 3 to 5 days.
                   </p>
                 </div>
               </div>
@@ -560,7 +691,7 @@
                   aria-expanded="false"
                   aria-controls="peptides-faq-answer-7"
                 >
-                  <span>Is peptide therapy safe?</span>
+                  <span>How is this different from the peptides I can buy online?</span>
                   <span class="peptides-faq-icon" aria-hidden="true"></span>
                 </button>
               </h3>
@@ -573,7 +704,7 @@
               >
                 <div class="peptides-faq-answer">
                   <p>
-                    Peptide therapy is not appropriate for everyone. Treatment should only be used under medical supervision. Prime Point Health uses physician-guided review to help assess eligibility, safety considerations, and ongoing support.
+                    Many peptides sold online are labeled for research use only, with no prescriber and no real way to know what&rsquo;s in the vial. Yours is made for your prescription by a licensed 503A compounding pharmacy, using ingredients from manufacturers and distributors registered with the FDA. Compounded medications aren&rsquo;t FDA approved, so your clinician walks you through what&rsquo;s known about yours and what isn&rsquo;t.
                   </p>
                 </div>
               </div>
@@ -606,6 +737,10 @@
                 </div>
               </div>
             </article>
+          </div>
+          <figure class="peptides-faq-photo" data-pp-reveal="fade">
+            <img src="assets/Peptides/faq-editorial-bottles.png" width="1024" height="1536" alt="Decorative still life of navy bottles and an amber glass vial in warm champagne light" loading="lazy" decoding="async" />
+          </figure>
           </div>
         </div>
       </section>
@@ -660,9 +795,10 @@
     </footer>
     </main>
 
-    <script src="js/peptide-lineup.js?v=14"></script>
+    <script src="js/product-plans.js?v=20261130-peptide-cards"></script>
     <script src="js/care-path.js?v=20261130-light-reveal"></script>
     <script src="js/peptide-states.js?v=20261130-light-reveal"></script>
+    <script src="js/peptides-faq-layout.js?v=1"></script>
     <script src="script.js?v=20261130-site-reveal"></script>
     <script>
       document.querySelectorAll("[data-peptides-how]").forEach((section) => {
