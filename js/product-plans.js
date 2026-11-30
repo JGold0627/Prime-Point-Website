@@ -49,6 +49,13 @@
     if (!product) return;
     const plans = product.startingPlans || Object.keys(product.rates);
     const rates = plans.map(plan => product.rates[plan]).filter(Number.isFinite);
+    // Program previews keep their price period and qualifying plan alongside
+    // the amount. Existing single-line catalog badges retain their wording.
+    const amount = badge.querySelector('[data-product-starting-price-value]');
+    if (amount && rates.length) {
+      amount.textContent = money(Math.min(...rates));
+      return;
+    }
     badge.textContent = rates.length ? `Starting from ${money(Math.min(...rates))}` : product.priceLabel || 'View pricing';
   });
   // Product cards can show one formulation's monthly rate (including the

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Peptide Header Options | Prime Point Health</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; background:#ecece8; color:#0f1f2d; font-family:Arial,sans-serif; }
+.preview-toolbar { padding:22px clamp(18px,4vw,56px) 20px; background:#fffdf9; border-bottom:1px solid #dfd5c3; }
+.preview-top { display:flex; justify-content:space-between; align-items:start; gap:20px; flex-wrap:wrap; }
+.preview-brand { margin:0 0 6px; font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#8f6927; }
+h1 { margin:0; font:400 25px/1.2 Georgia,serif; }
+.preview-size, .preview-options { display:flex; gap:8px; flex-wrap:wrap; }
+button { cursor:pointer; font:400 14px/1.2 Arial,sans-serif; border:1px solid #d8cbb4; border-radius:999px; background:transparent; color:#294454; padding:11px 17px; min-height:40px; }
+button[aria-pressed="true"] { background:#0f1f2d; border-color:#0f1f2d; color:#fffdf9; }
+button:focus-visible, a:focus-visible { outline:2px solid #8f6927; outline-offset:3px; }
+.preview-options { margin-top:20px; }
+.recommendation { font-size:11px; margin-left:6px; opacity:.8; }
+.preview-note { margin:12px 0 0; color:#536675; font-size:14px; line-height:1.5; }
+.preview-stage { padding:24px 18px 32px; }
+.preview-frame { width:min(100%,1440px); margin:auto; background:#f6f4f0; border:1px solid #d7d8d4; box-shadow:0 12px 35px rgba(15,31,45,.07); border-radius:12px; overflow:hidden; }
+.preview-frame[data-size="phone"] { width:min(390px,100%); border-radius:28px; }
+iframe { display:block; width:100%; height:780px; border:0; background:#f6f4f0; }
+.preview-frame[data-size="phone"] iframe { height:780px; }
+.preview-footer { padding:0 18px 24px; text-align:center; font-size:13px; color:#536675; }
+.preview-footer a { color:#294454; text-underline-offset:3px; }
+@media(max-width:600px) { .preview-toolbar {padding:18px 16px;} .preview-stage {padding:16px 8px 24px;} .preview-options {gap:6px;} .preview-options button {padding:10px 12px;} .recommendation {display:none;} }
+</style></head><body>
+<header class="preview-toolbar">
+ <div class="preview-top"><div><p class="preview-brand">Prime Point Health</p><h1>Header options</h1></div>
+ <div class="preview-size" role="group" aria-label="Preview size"><button type="button" data-size="desktop" aria-pressed="true">Desktop</button><button type="button" data-size="phone" aria-pressed="false">Phone</button></div></div>
+ <nav class="preview-options" aria-label="Choose a header design">
+  <button type="button" data-design="centered" aria-pressed="true">Centered <span class="recommendation">Recommended</span></button>
+  <button type="button" data-design="split" aria-pressed="false">Split header</button>
+  <button type="button" data-design="left" aria-pressed="false">Left aligned</button>
+ </nav>
+ <p class="preview-note" id="preview-note" aria-live="polite">Centered title, softer supporting text, and two clean lines above the cards.</p>
+</header>
+<main class="preview-stage"><div class="preview-frame" id="preview-frame" data-size="desktop"><iframe id="preview" title="Prime Point peptide header design preview"></iframe></div></main>
+<footer class="preview-footer">Preview only &middot; <a href="../peptides.html#peptide-options">Return to the peptide page</a></footer>
+<script>
+(() => {
+ const frame = document.getElementById('preview');
+ const shell = document.getElementById('preview-frame');
+ const notes = { centered:'Centered title, softer supporting text, and two clean lines above the cards.', split:'Title and supporting copy share one row, with a fine gold divider. They stack on phones.', left:'A slightly smaller title, tighter spacing, and a small gold accent keep the heading aligned with the cards.' };
+ let design = Object.hasOwn(notes, location.hash.slice(1)) ? location.hash.slice(1) : 'centered';
+ const showDesign = () => {
+  document.querySelectorAll('[data-design]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.design === design)));
+  document.getElementById('preview-note').textContent = notes[design];
+  frame.contentWindow?.postMessage({type:'peptide-heading-preview',design}, '*');
+ };
+ document.querySelectorAll('[data-design]').forEach(button => button.addEventListener('click', () => {design=button.dataset.design; showDesign();}));
+ document.querySelectorAll('button[data-size]').forEach(button => button.addEventListener('click', () => {
+  shell.dataset.size = button.dataset.size;
+  document.querySelectorAll('button[data-size]').forEach(item => item.setAttribute('aria-pressed', String(item===button)));
+ }));
+ window.addEventListener('message', event => { if(event.source===frame.contentWindow && event.data?.type==='peptide-heading-ready') showDesign(); });
+ frame.addEventListener('load', showDesign);
+ frame.src = 'peptide-heading-preview-content.html';
+ showDesign();
+})();
+</script></body></html>
