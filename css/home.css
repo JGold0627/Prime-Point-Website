@@ -4435,8 +4435,23 @@ body.home-page h2.home-feature-title {
   .home-online-care-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 540px) {
-  .home-online-care-features { grid-template-columns: 1fr; }
+@media (max-width: 600px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .home-online-care { padding-bottom: 24px; }
+  .home-online-care-features {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 24rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .home-online-care-features li { scroll-snap-align: start; }
+  .home-online-care-features:focus-visible,
+  .home-online-care .home-program-controls button:focus-visible {
+    outline: 2px solid var(--home-prime-navy);
+    outline-offset: 3px;
+  }
   .home-online-care-features svg { margin-bottom: 12px; }
   .home-online-care-features p { max-width: 44ch; }
 }
@@ -4468,7 +4483,7 @@ body.home-page h2.home-feature-title {
   height: calc(100% + 12px);
   object-fit: cover;
   object-position: center top;
-  filter: blur(2px) saturate(.72) sepia(.38) brightness(1.3) contrast(.88);
+  filter: blur(.6px) saturate(.75);
 }
 
 .home-longevity-caption {

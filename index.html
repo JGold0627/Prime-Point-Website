@@ -341,9 +341,9 @@
       </article>
     </template>
 
-    <section class="home-online-care" aria-labelledby="home-online-care-title">
-      <h2 id="home-online-care-title">Bringing quality care<br />home, 100% online</h2>
-      <ul class="home-online-care-features">
+    <section class="home-online-care" aria-labelledby="home-online-care-title" data-home-collection>
+      <h2 id="home-online-care-title">Quality care, made simple and accessible</h2>
+      <ul class="home-online-care-features" id="home-online-care-features" aria-labelledby="home-online-care-title" tabindex="0" data-collection-track>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M5 3H3v5a5 5 0 0 0 10 0V3h-2M8 13v2a5.5 5.5 0 0 0 11 0v-2" />
@@ -378,6 +378,11 @@
           <p>All treatments are sourced from U.S. based and licensed pharmacies to ensure verified safety and consistent quality.</p>
         </li>
       </ul>
+      <div class="home-program-controls" data-collection-controls data-pp-reveal="off" hidden>
+        <button type="button" data-collection-prev aria-controls="home-online-care-features" aria-label="Previous care highlight">←</button>
+        <span class="home-program-position" data-collection-position aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-collection-next aria-controls="home-online-care-features" aria-label="Next care highlight">→</button>
+      </div>
     </section>
 
     <section class="home-longevity-intro" aria-labelledby="home-longevity-intro-title">
