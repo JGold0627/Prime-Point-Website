@@ -164,6 +164,9 @@
   }
   compactCards.addEventListener('change', setCardLayout);
   setCardLayout();
+  const requestedPanel = new URLSearchParams(window.location.search).get('panel');
+  if (requestedPanel === 'tasso') showFormat('tasso');
+  else if (requestedPanel) showTier(requestedPanel);
   window.addEventListener('pageshow', () => {
     const selected = formatButtons.find(button => button.getAttribute('aria-pressed') === 'true');
     showFormat(selected?.dataset.bwFormat ?? 'men');

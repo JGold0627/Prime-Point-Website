@@ -553,6 +553,10 @@
         photoButton.click();
       });
       window.addEventListener('pageshow', updateGhkPlan);
+      const requestedPlan = new URLSearchParams(window.location.search).get('plan');
+      if ([...planSelect.options].some(option => option.value === requestedPlan)) {
+        planSelect.value = requestedPlan;
+      }
       updateGhkPlan();
 
       const careStrip = document.querySelector('.care-strip');

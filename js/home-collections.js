@@ -11,7 +11,7 @@
     const position = section.querySelector('[data-collection-position]');
     if (!track || !controls || !previous || !next) return;
 
-    const cards = [...track.children].filter(card => card.matches('li.home-treatment-card'));
+    const cards = [...track.children].filter(card => card.matches('li'));
     let frame = 0;
 
     const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
@@ -23,6 +23,7 @@
       const overflowing = cards.length > 0 && maximum > tolerance;
       const current = currentScroll();
       controls.hidden = !overflowing;
+      track.tabIndex = overflowing ? 0 : -1;
       previous.disabled = !overflowing || current <= tolerance;
       next.disabled = !overflowing || current >= maximum - tolerance;
       if (!position) return;
@@ -62,26 +63,47 @@
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    const scrollTo = left => {
+    const scrollTo = (left, behavior = motion.matches ? 'instant' : 'smooth') => {
       track.scrollTo({
         left: Math.max(0, Math.min(maxScroll(), left)),
-        behavior: motion.matches ? 'instant' : 'smooth'
+        behavior
       });
       scheduleUpdate();
     };
 
-    const move = direction => {
+    const move = (direction, behavior) => {
       if (!cards.length) return;
       const first = cards[0].getBoundingClientRect();
       const stride = cards.length > 1
         ? Math.abs(cards[1].getBoundingClientRect().left - first.left)
         : first.width;
-      scrollTo(currentScroll() + direction * stride);
+      scrollTo(currentScroll() + direction * stride, behavior);
     };
 
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     track.addEventListener('scroll', scheduleUpdate, { passive: true });
+    if (track.hasAttribute('data-collection-wheel')) {
+      let wheelDistance = 0;
+      let lastWheelTime = 0;
+      track.addEventListener('wheel', event => {
+        if (!event.cancelable || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+            Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+        const forward = event.deltaY > 0;
+        const remaining = forward ? maxScroll() - currentScroll() : currentScroll();
+        if (remaining <= tolerance) return; // Resume normal page scrolling at either end.
+
+        event.preventDefault();
+        if (event.timeStamp - lastWheelTime > 200 || (wheelDistance > 0) !== forward) wheelDistance = 0;
+        lastWheelTime = event.timeStamp;
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientHeight : 1;
+        wheelDistance += event.deltaY * unit;
+        if (Math.abs(wheelDistance) >= 40) {
+          move(Math.sign(wheelDistance), 'instant');
+          wheelDistance = 0;
+        }
+      }, { passive: false });
+    }
     track.addEventListener('keydown', event => {
       if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || maxScroll() <= tolerance) return;
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
