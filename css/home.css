@@ -630,7 +630,6 @@
 
 /* Alternating photos, raised ivory copy panels, and a shared gold connector. */
 .home-commitment {
-  --commitment-heading-size: 4.25rem;
   --commitment-photo-width: clamp(260px, 24vw, 350px);
   padding: clamp(48px, 5vw, 72px) var(--pp-page-gutter) 0;
   background: var(--home-warm-ivory);
@@ -645,14 +644,8 @@
 }
 
 .home-commitment-title {
-  margin: 0 0 clamp(28px, 3vw, 40px);
+  margin: 0;
   color: var(--home-prime-navy);
-  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
-  font-size: var(--commitment-heading-size);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  text-align: left;
   text-wrap: balance;
 }
 
@@ -860,7 +853,6 @@
 }
 
 @media (max-width: 900px) {
-  .home-commitment { --commitment-heading-size: 3.6rem; }
   .home-commitment-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -880,12 +872,7 @@
   .home-commitment-row--reverse .home-commitment-copy { grid-area: auto; }
 }
 
-@media (max-width: 767px) {
-  .home-commitment { --commitment-heading-size: 2.75rem; }
-}
-
 @media (max-width: 560px) {
-  .home-commitment { --commitment-heading-size: clamp(1.5rem, 8vw, 2.25rem); }
   .home-commitment-photo { border-radius: 22px; }
   .home-commitment-copy { padding: 24px 20px; border-radius: 24px; }
   .home-commitment-copy h3 { margin-bottom: 18px; }
@@ -3759,17 +3746,12 @@ body.home-page .home-product-showcase-heading h2.pp-section-heading {
 }
 
 .home-faq-intro {
-  width: calc(50% - var(--pp-page-gutter));
-  margin: 0 auto 28px 0;
-  text-align: left;
+  margin: 0;
+  text-wrap: balance;
   color: var(--pp-prime-navy);
   font-family: var(--pp-font-body);
   font-size: clamp(1rem, 1.3vw, 1.2rem);
   line-height: 1.6;
-}
-
-@media (max-width: 900px) {
-  .home-faq-intro { width: 100%; }
 }
 
 .home-faq-layout {
@@ -3840,7 +3822,6 @@ body.home-page .home-product-showcase-heading h2.pp-section-heading {
 }
 
 @media (max-width: 560px) {
-  .home-faq-intro { margin-top: 28px; }
   .home-faq-photo { border-radius: 22px; }
   .home-faq-list summary { min-height: 72px; gap: 18px; padding: 18px 0; }
   .home-faq-answer { padding-right: 20px; }
@@ -4268,7 +4249,6 @@ body.home-page h2.home-feature-title {
 }
 
 /* A quieter, consistent editorial treatment for the main section headings. */
-body.home-page h2.home-commitment-title,
 body.home-page .home-services--products h2.home-services-title,
 body.home-page h2.home-feature-title {
   display: flex;
@@ -4324,6 +4304,12 @@ body.home-page h2.home-feature-title {
 
 .home-explore h2 {
   margin: 0;
+}
+
+.home-explore h2,
+.home-commitment-title,
+.home-faq-title,
+.home-care-path .care-path-heading h2 {
   font: 400 clamp(2.4rem, 5.1vw, 4.9rem)/1.08 "Manrope", "Segoe UI", Arial, sans-serif;
   letter-spacing: -.045em;
 }
@@ -4354,7 +4340,46 @@ body.home-page h2.home-feature-title {
   padding: 0 var(--panel-inset) clamp(12px, 2.4svh, 28px);
 }
 
-.home-weight-intro .home-treatment-title { grid-area: 1 / 1 / 2 / -1; padding-inline: 0; color: #fffdf7; }
+.home-treatment-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  align-self: start;
+  gap: 12px;
+  padding: clamp(20px, 3.4svh, 44px) var(--panel-inset) 0;
+}
+
+.home-treatment-heading .home-treatment-title { padding: 0; }
+
+.home-weight-intro .home-treatment-heading {
+  grid-area: 1 / 1 / 2 / -1;
+  padding-inline: 0;
+  color: #fffdf7;
+}
+
+.home-treatment-cta {
+  justify-self: end;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 16px;
+  gap: 10px;
+  font-size: .875rem;
+  box-shadow: none;
+}
+
+.home-treatment-cta span { font-size: 1rem; }
+
+.home-weight-panel .home-treatment-cta {
+  background: var(--home-warm-ivory);
+  color: var(--home-prime-navy);
+}
+
+.home-weight-panel .home-treatment-cta span { color: currentColor; }
+
+@media (max-width: 460px) {
+  .home-treatment-heading { grid-template-columns: minmax(0, 1fr); }
+  .home-treatment-cta { grid-row: 1; }
+}
 
 .home-online-care {
   padding: clamp(24px, 2.5vw, 48px) clamp(14px, 2.4vw, 42px) clamp(48px, 6vw, 104px);
@@ -4797,12 +4822,16 @@ body.home-page h2.home-feature-title {
   max-width: 1440px;
   padding-inline: 0;
 }
+.home-commitment-heading,
+.home-faq-heading,
 .home-care-path .care-path-heading {
-  margin-bottom: clamp(44px, 4vw, 56px);
-  text-align: left;
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 1.8vw, 28px);
+  margin-bottom: clamp(26px, 3vw, 42px);
+  text-align: center;
 }
 .home-care-path .home-section-number { margin-bottom: 18px; }
-body.home-page .home-care-path h2.home-feature-title { margin: 0; }
 .home-care-path .care-path-steps {
   width: min(540px, calc(100% - 2 * (var(--care-loop-reach) + 8px)));
   margin-inline: calc(var(--care-loop-reach) + 8px) 0;

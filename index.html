@@ -29,10 +29,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;800&amp;display=swap" />
     <link rel="stylesheet" href="css/global.css?v=20261130-site-reveal" />
-    <link rel="stylesheet" href="css/home.css?v=v26-lasting-health-intro" />
+    <link rel="stylesheet" href="css/home.css?v=v30-panel-links" />
     <link rel="stylesheet" href="css/section-headings.css?v=2" />
     <link rel="stylesheet" href="css/care-path.css?v=11" />
-    <link rel="stylesheet" href="css/home-guided-process.css?v=11" />
+    <link rel="stylesheet" href="css/home-guided-process.css?v=12" />
     <link rel="stylesheet" href="css/home-button-motion.css?v=3" />
   </head>
   <body class="home-page">
@@ -110,7 +110,12 @@
       <img class="home-weight-photo" src="assets/home/weight-loss-studio-6453883.avif" width="2250" height="1500"
         alt="" loading="lazy" decoding="async" data-pp-reveal="off" />
       <div class="home-weight-intro">
-        <h2 class="home-treatment-title" id="home-services-title">Weight Loss</h2>
+        <header class="home-treatment-heading">
+          <h2 class="home-treatment-title" id="home-services-title">Weight Loss</h2>
+          <a class="home-care-cta home-treatment-cta" href="treatments.html#weight-loss" aria-label="Explore treatments for weight loss">
+            Explore treatments <span aria-hidden="true">&rarr;</span>
+          </a>
+        </header>
         <template id="home-weight-examples">
           <aside class="home-provider-message" aria-label="Example message from Samantha Stevenson">
             <img src="assets/home/samantha-stevenson.jpg" width="48" height="48" alt="" loading="lazy" decoding="async" />
@@ -175,14 +180,19 @@
     <section class="home-treatment-panel home-metabolic-panel" aria-labelledby="home-longevity-intro-title">
       <img class="home-metabolic-photo" src="assets/home/Pexels%20-%202.jpg" width="4608" height="3456"
         alt="A cyclist holds a mountain bike on a ridge overlooking a sunlit valley" loading="lazy" decoding="async" data-pp-reveal="off" />
-      <h2 class="home-treatment-title" id="home-longevity-intro-title">Metabolic Health</h2>
+      <header class="home-treatment-heading">
+        <h2 class="home-treatment-title" id="home-longevity-intro-title">Longevity</h2>
+        <a class="home-care-cta home-treatment-cta" href="treatments.html#longevity" aria-label="Explore treatments for longevity">
+          Explore treatments <span aria-hidden="true">&rarr;</span>
+        </a>
+      </header>
       <div class="home-product-catalog" data-home-collection>
         <div class="home-program-controls" data-collection-controls hidden>
-          <button type="button" data-collection-prev aria-controls="home-longevity-products" aria-label="Previous Metabolic Health options"><span aria-hidden="true">&larr;</span></button>
+          <button type="button" data-collection-prev aria-controls="home-longevity-products" aria-label="Previous Longevity options"><span aria-hidden="true">&larr;</span></button>
           <span class="home-program-position" data-collection-position aria-live="polite" aria-atomic="true"></span>
-          <button type="button" data-collection-next aria-controls="home-longevity-products" aria-label="Next Metabolic Health options"><span aria-hidden="true">&rarr;</span></button>
+          <button type="button" data-collection-next aria-controls="home-longevity-products" aria-label="Next Longevity options"><span aria-hidden="true">&rarr;</span></button>
         </div>
-        <ul class="home-program-products" id="home-longevity-products" aria-label="Metabolic Health products" tabindex="0" data-collection-track data-collection-wheel>
+        <ul class="home-program-products" id="home-longevity-products" aria-label="Longevity products" tabindex="0" data-collection-track data-collection-wheel>
           <li class="home-program-card">
             <h3>NAD+</h3>
             <p class="home-program-form">Injection</p>
@@ -288,7 +298,12 @@
     <section class="home-treatment-panel home-peptide-panel" id="peptide-therapy" aria-labelledby="home-peptides-title">
       <img class="home-peptide-photo" src="assets/Peptides/faq-editorial-bottles.png" width="1024" height="1536"
         alt="" loading="lazy" decoding="async" data-pp-reveal="off" />
-      <h2 class="home-treatment-title" id="home-peptides-title">Peptide Therapy</h2>
+      <header class="home-treatment-heading">
+        <h2 class="home-treatment-title" id="home-peptides-title">Peptide Therapy</h2>
+        <a class="home-care-cta home-treatment-cta" href="treatments.html#peptide-therapy" aria-label="Explore treatments for peptide therapy">
+          Explore treatments <span aria-hidden="true">&rarr;</span>
+        </a>
+      </header>
       <div class="home-product-catalog" data-home-collection>
         <div class="home-program-controls" data-collection-controls hidden>
           <button type="button" data-collection-prev aria-controls="home-peptides-products" aria-label="Previous Peptide Therapy options"><span aria-hidden="true">&larr;</span></button>
@@ -409,9 +424,10 @@
 
     <section class="home-commitment" id="our-commitment" aria-labelledby="home-commitment-title">
       <div class="home-commitment-inner">
-        <h2 class="home-commitment-title" id="home-commitment-title">
-          <span>Our Commitment<br />To You</span>
-        </h2>
+        <header class="home-commitment-heading">
+          <p class="home-explore-label">Who we are</p>
+          <h2 class="home-commitment-title" id="home-commitment-title">Our Commitment<br />To You</h2>
+        </header>
 
         <article class="home-commitment-row" aria-labelledby="home-vision-title">
           <figure class="home-commitment-photo">
@@ -462,17 +478,10 @@
       <img class="care-path-background" src="assets/Peptides/care-path-courtyard.webp" width="1774" height="887" alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div class="care-path-inner">
         <header class="care-path-heading">
-          <h2 class="pp-section-heading home-feature-title" id="home-care-title"><span>Your Path, Made Easy</span></h2>
+          <p class="home-explore-label">How it Works</p>
+          <h2 id="home-care-title">Getting started is simple.</h2>
         </header>
         <div class="home-guided" data-home-guided>
-          <div class="home-guided-tabs" role="tablist" aria-label="Your six steps with Prime Point">
-            <button class="home-guided-tab" type="button" role="tab" id="home-step-education" aria-controls="home-panel-education" aria-selected="true" tabindex="0"><span>Step 1</span> <span>Education</span></button>
-            <button class="home-guided-tab" type="button" role="tab" id="home-step-medication" aria-controls="home-panel-medication" aria-selected="false" tabindex="-1"><span>Step 2</span> <span>Explore Treatments</span></button>
-            <button class="home-guided-tab" type="button" role="tab" id="home-step-biomarkers" aria-controls="home-panel-biomarkers" aria-selected="false" tabindex="-1"><span>Step 3</span> <span>Blood Work</span></button>
-            <button class="home-guided-tab" type="button" role="tab" id="home-step-intake" aria-controls="home-panel-intake" aria-selected="false" tabindex="-1"><span>Step 4</span> <span>Health Intake</span></button>
-            <button class="home-guided-tab" type="button" role="tab" id="home-step-review" aria-controls="home-panel-review" aria-selected="false" tabindex="-1"><span>Step 5</span> <span>Provider Review</span></button>
-            <button class="home-guided-tab" type="button" role="tab" id="home-step-fulfillment" aria-controls="home-panel-fulfillment" aria-selected="false" tabindex="-1"><span>Step 6</span> <span>Fast Fulfillment</span></button>
-          </div>
           <div class="home-guided-panels">
             <div class="home-guided-panel" id="home-panel-education" role="tabpanel" aria-labelledby="home-step-education" aria-hidden="false" tabindex="0">
               <div class="home-guided-main">
@@ -578,16 +587,30 @@
               </div>
             </div>
           </div>
+          <div class="home-guided-controls">
+            <button type="button" class="home-guided-arrow" data-guided-prev aria-label="Previous step" aria-disabled="true">&uarr;</button>
+            <div class="home-guided-tabs" role="tablist" aria-label="Your six steps with Prime Point">
+              <button type="button" role="tab" id="home-step-education" aria-controls="home-panel-education" aria-label="Step 1, Education" aria-selected="true"></button>
+              <button type="button" role="tab" id="home-step-medication" aria-controls="home-panel-medication" aria-label="Step 2, Explore Treatments" aria-selected="false" tabindex="-1"></button>
+              <button type="button" role="tab" id="home-step-biomarkers" aria-controls="home-panel-biomarkers" aria-label="Step 3, Blood Work" aria-selected="false" tabindex="-1"></button>
+              <button type="button" role="tab" id="home-step-intake" aria-controls="home-panel-intake" aria-label="Step 4, Health Intake" aria-selected="false" tabindex="-1"></button>
+              <button type="button" role="tab" id="home-step-review" aria-controls="home-panel-review" aria-label="Step 5, Provider Review" aria-selected="false" tabindex="-1"></button>
+              <button type="button" role="tab" id="home-step-fulfillment" aria-controls="home-panel-fulfillment" aria-label="Step 6, Fast Fulfillment" aria-selected="false" tabindex="-1"></button>
+            </div>
+            <button type="button" class="home-guided-arrow" data-guided-next aria-label="Next step">&darr;</button>
+            <span class="home-guided-status" role="status"></span>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="home-faq" id="home-faq" aria-labelledby="home-faq-title" data-home-faq>
       <div class="home-faq-inner">
-        <h2 class="home-faq-title pp-section-heading home-feature-title" id="home-faq-title">
-          <span>A little Clarity.<br />A Lot of Possibility.</span>
-        </h2>
-        <p class="home-faq-intro">Answers to help you feel ready for your next step.</p>
+        <header class="home-faq-heading">
+          <p class="home-explore-label">FAQ</p>
+          <h2 class="home-faq-title" id="home-faq-title">A little Clarity.<br />A Lot of Possibility.</h2>
+          <p class="home-faq-intro">Answers to help you feel ready for your next step.</p>
+        </header>
         <div class="home-faq-layout">
           <figure class="home-faq-photo">
             <!-- Photo by Sevde Sen: https://www.pexels.com/photo/workplace-with-opened-notebook-and-pen-placed-on-table-7582013/ -->
@@ -678,7 +701,7 @@
     <script src="js/product-plans.js?v=48"></script>
     <script src="js/home-services.js?v=13"></script>
     <script src="js/home-collections.js"></script>
-    <script src="js/home-guided-process.js?v=5"></script>
+    <script src="js/home-guided-process.js?v=6"></script>
   </body>
 </html>
 
