@@ -48,9 +48,6 @@ const globalHeaderMarkup = `
       <div class="pp-welcome-group">${welcomeOfferSequence.repeat(2)}</div>
       <div class="pp-welcome-group">${welcomeOfferSequence.repeat(2)}</div>
     </div>
-    <button class="pp-welcome-pause" type="button" aria-label="Pause offer scrolling" aria-pressed="false">
-      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="pp-welcome-pause-icon" d="M5 3v10M11 3v10" /><path class="pp-welcome-play-icon" d="m5 3 7 5-7 5Z" /></svg>
-    </button>
   </div>
   <header class="site-header" data-site-header="global" aria-label="Primary navigation">
     <div class="nav-shell">
@@ -353,18 +350,12 @@ if (pageHeader) {
 }
 
 const welcomeOfferBar = document.querySelector(".pp-welcome-bar");
-const welcomeOfferPause = welcomeOfferBar?.querySelector(".pp-welcome-pause");
 if (welcomeOfferBar && "ResizeObserver" in window) {
   // The static reduced-motion version can wrap; keep dropdowns clear of its actual height.
   new ResizeObserver(() => {
     document.documentElement.style.setProperty("--pp-offer-offset", `${welcomeOfferBar.offsetHeight}px`);
   }).observe(welcomeOfferBar);
 }
-welcomeOfferPause?.addEventListener("click", () => {
-  const paused = welcomeOfferBar.classList.toggle("is-paused");
-  welcomeOfferPause.setAttribute("aria-pressed", String(paused));
-  welcomeOfferPause.setAttribute("aria-label", paused ? "Resume offer scrolling" : "Pause offer scrolling");
-});
 
 // Keep these destinations available on every page, including account pages.
 if (!document.querySelector("footer[data-site-footer-preserve]")) {
@@ -1051,28 +1042,6 @@ document.querySelectorAll(".cellular-motion-canvas").forEach((canvas) => {
   });
 })();
 
-(() => {
-  const hero = document.querySelector(".home-hero");
-  const scrollCue = document.querySelector(".home-hero-scroll-cue");
-
-  if (!hero || !scrollCue) {
-    return;
-  }
-
-  const updateScrollCue = () => {
-    const heroBounds = hero.getBoundingClientRect();
-    const actionBounds = hero.querySelector(".home-hero-centered-actions")?.getBoundingClientRect();
-    const heroIsActive = heroBounds.top < window.innerHeight && heroBounds.bottom > 80;
-    const hasClearSpace = !actionBounds || actionBounds.bottom < window.innerHeight - 56;
-
-    scrollCue.classList.toggle("is-visible", heroIsActive && hasClearSpace);
-  };
-
-  updateScrollCue();
-  window.addEventListener("scroll", updateScrollCue, { passive: true });
-  window.addEventListener("resize", updateScrollCue);
-})();
-
 // Shared content reveal: repeat on downward passes; upward passes stay still.
 (() => {
   const root = document.documentElement;
@@ -1081,7 +1050,7 @@ document.querySelectorAll(".cellular-motion-canvas").forEach((canvas) => {
   const repeat = repeatMode !== "once";
   const downOnly = repeatMode === "down";
   const selector = "[data-pp-reveal]";
-  const ignored = "script, style, link, template, noscript, svg, canvas, video, source, nav, dialog, [role='dialog'], [role='tablist'], .site-header, .home-hero-scroll-cue, [aria-hidden='true'], [data-pp-reveal='off']";
+  const ignored = "script, style, link, template, noscript, svg, canvas, video, source, nav, dialog, [role='dialog'], [role='tablist'], .site-header, [aria-hidden='true'], [data-pp-reveal='off']";
 
   const prepare = (element) => {
     if (element.closest(ignored) || element.closest(selector)) return;

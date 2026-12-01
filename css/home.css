@@ -21,22 +21,23 @@
 */
 
 .home-hero {
-  --home-hero-height: calc(100vh - var(--pp-header-height));
+  --home-hero-height: calc(100svh - var(--pp-header-height) - var(--pp-offer-offset, var(--pp-offer-height)) - var(--home-panel-gutter));
   --home-hero-copy-bottom: clamp(24px, 5vh, 64px);
   position: relative;
   z-index: 1;
   display: grid;
-  width: 100%;
-  min-height: var(--home-hero-height);
-  overflow: visible;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  margin: calc(0px - var(--pp-header-height)) var(--home-panel-gutter) 0;
+  min-height: calc(var(--home-hero-height) + var(--pp-header-height));
+  padding-top: var(--pp-header-height);
+  border-radius: var(--home-panel-radius);
+  overflow: hidden;
   isolation: isolate;
   background-color: var(--home-warm-ivory);
 }
 
 .home-hero-video,
 .home-hero-poster {
-  /* Keep fractional video bounds from repeating the mask's opaque first row. */
-  --home-hero-video-mask: linear-gradient(180deg, #000 64%, rgba(0, 0, 0, 0.96) 70%, rgba(0, 0, 0, 0.84) 76%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0.32) 88%, rgba(0, 0, 0, 0.1) 94%, transparent 98%);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -48,14 +49,6 @@
   object-fit: cover;
   object-position: center;
   background: url("../assets/home/home-pursuit-poster.webp") center / cover no-repeat;
-  -webkit-mask-image: var(--home-hero-video-mask);
-  mask-image: var(--home-hero-video-mask);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  /* The fade is already transparent here; clip any compositor edge pixels. */
-  clip-path: inset(0 0 2px 0);
 }
 
 .home-hero-poster { display: none; }
@@ -66,7 +59,6 @@
   .home-hero.is-video-playing .home-hero-poster { visibility: hidden; }
   .home-hero-video { opacity: 0; }
   .home-hero.is-video-playing .home-hero-video { opacity: 1; }
-  .home-hero .home-hero-scroll-cue { display: none; }
   .home-hero-video::-webkit-media-controls,
   .home-hero-video::-webkit-media-controls-enclosure,
   .home-hero-video::-webkit-media-controls-panel,
@@ -86,7 +78,7 @@
   z-index: 0;
   background:
     linear-gradient(90deg, rgba(246, 244, 240, 0.74) 0%, rgba(246, 244, 240, 0.42) 46%, rgba(246, 244, 240, 0.18) 100%),
-    linear-gradient(180deg, rgba(246, 244, 240, 0.2) 0%, rgba(246, 244, 240, 0.08) 66%, rgba(246, 244, 240, 0.62) 100%);
+    linear-gradient(180deg, rgba(246, 244, 240, 0.52), rgba(246, 244, 240, 0.08) 32%, rgba(246, 244, 240, 0.08) 66%, rgba(246, 244, 240, 0.62) 100%);
   pointer-events: none;
 }
 
@@ -96,41 +88,41 @@
   display: grid;
   place-items: stretch;
   width: 100%;
-  min-height: inherit;
   padding: 0 var(--pp-page-gutter);
 }
 
-/* One header-to-video blend at every viewport size and input mode.
-   Keep the fade behind the title and overlap the join to cover fractional pixels. */
-.home-page .site-header::after {
-  display: none;
+/* The video extends behind the shared header; menus stay outside the clipped panel. */
+.home-page .site-header {
+  width: auto;
+  margin-inline: var(--home-panel-gutter);
+  background: transparent;
 }
 
-.home-hero::after {
-  content: "";
-  position: absolute;
-  inset: -2px 0 auto;
-  z-index: 1;
-  height: clamp(88px, 18vh, 128px);
-  background: linear-gradient(
-    to bottom,
-    var(--home-warm-ivory) 0px,
-    var(--home-warm-ivory) 4px,
-    rgba(246, 244, 240, 0.86) 20%,
-    rgba(246, 244, 240, 0.38) 52%,
-    rgba(246, 244, 240, 0.08) 80%,
-    rgba(246, 244, 240, 0) 100%
-  ) no-repeat;
-  pointer-events: none;
+.home-page .site-header::after { display: none; }
+
+.home-page .nav-links > .nav-link:is(:hover, :focus-visible),
+.home-page .glp-nav-dropdown:is(:hover, :focus-within, .is-open) > :is(.glp-nav-link, .glp-nav-trigger) {
+  color: var(--home-prime-navy);
 }
 
-/* Scrolling divider between the hero and the treatment panels. */
+.home-page .site-header :is(.nav-actions .header-login, .mobile-nav-toggle) {
+  border-color: rgb(15 31 45 / .35);
+  background: rgb(246 244 240 / .65);
+  color: var(--home-prime-navy);
+  box-shadow: none;
+}
+
+.home-page .site-header :is(.nav-actions .header-login, .mobile-nav-toggle):is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: var(--home-prime-navy);
+  background: var(--home-warm-ivory);
+}
+
 .home-hero-ticker {
+  z-index: 1;
   display: flex;
   align-items: center;
   min-width: 0;
-  border-block: 1px solid rgb(15 31 45 / .12);
-  background: #fff;
+  background: rgb(246 244 240 / .65);
   color: var(--home-prime-navy);
 }
 
@@ -193,59 +185,6 @@
   .home-hero-ticker-track { width: 100%; }
   .home-hero-ticker-group { flex: 1; flex-wrap: wrap; justify-content: center; gap: 12px 24px; min-width: 0; padding: 10px 0; }
   .home-hero-ticker-group[aria-hidden="true"] { display: none; }
-}
-
-.home-hero-scroll-cue {
-  position: fixed;
-  right: 50%;
-  bottom: clamp(22px, 3vh, 34px);
-  z-index: 4;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  color: var(--home-prime-gold);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(50%) translateY(10px);
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
-.home-hero-scroll-cue.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(50%) translateY(0);
-}
-
-.home-hero-scroll-cue span {
-  width: 20px;
-  height: 20px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  animation: home-scroll-cue 1.8s ease-in-out infinite;
-}
-
-.home-hero-scroll-cue:hover,
-.home-hero-scroll-cue:focus-visible {
-  color: var(--home-prime-navy);
-}
-
-@keyframes home-scroll-cue {
-  0%,
-  100% {
-    transform: translateY(-3px) rotate(45deg);
-  }
-
-  50% {
-    transform: translateY(5px) rotate(45deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-hero-scroll-cue span {
-    animation: none;
-  }
 }
 
 .home-hero-split-copy {
@@ -344,16 +283,22 @@
   justify-content: flex-start;
   gap: clamp(20px, 2vw, 28px);
   padding-top: clamp(56px, calc(var(--home-hero-height) * 0.1), 104px);
-  padding-bottom: var(--home-hero-copy-bottom);
+  padding-bottom: clamp(12px, 1.5vh, 18px);
 }
 
 .home-hero--centered-mark .home-hero-centered-lockup {
   --hero-orbit-size: clamp(220px, 28vw, 360px);
   position: relative;
+  top: -12px;
   display: grid;
   justify-items: center;
   width: 100%;
   padding-top: calc(var(--hero-orbit-size) * 0.32);
+}
+
+@media (max-height: 500px) {
+  .home-hero--centered-mark .home-hero-split-copy { padding-block: 12px; }
+  .home-hero--centered-mark .home-hero-centered-lockup { --hero-orbit-size: 34svh; top: 0; }
 }
 
 .home-hero--centered-mark .home-hero-brand-mark {
@@ -2304,10 +2249,6 @@ a.home-product-card:is(:active, .is-pressed) .home-product-image-wrap {
 @media (max-width: 560px) {
   .home-page {
     --pp-header-height: 78px;
-  }
-
-  .home-hero {
-    --home-hero-height: calc(100svh - var(--pp-header-height));
   }
 
   .home-hero-eyebrow {
@@ -4341,39 +4282,79 @@ body.home-page h2.home-feature-title {
   letter-spacing: -0.025em;
 }
 
-/* Full-width program photographs and their product lists. */
-.home-services:has(> .home-services-heading) {
+/* The photograph and product rail share one viewport-sized panel. */
+.home-treatment-panel {
+  --panel-inset: clamp(16px, 2.5vw, 48px);
   position: relative;
   isolation: isolate;
-  padding: var(--home-panel-gutter) var(--home-panel-gutter) 0;
-  background: #fff;
-}
-
-.home-services:has(> .home-services-heading)::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: var(--home-panel-gutter) var(--home-panel-gutter) 0;
-  border-radius: var(--home-panel-radius);
-  background: var(--home-services-sand);
-}
-
-/* Keep two intro heights below the heading for the portrait. */
-.home-services:has(> .home-services-portrait) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-rows: 1fr auto;
+  min-height: 96vh;
+  min-height: 96svh;
+  margin-inline: var(--home-panel-gutter);
+  overflow: hidden;
+  border-radius: var(--home-panel-radius);
+  color: var(--home-prime-navy);
 }
 
-.home-services-heading {
+.home-treatment-panel + .home-treatment-panel {
+  margin-block-start: clamp(32px, 4vw, 64px);
+}
+
+.home-explore {
   display: grid;
   justify-items: center;
-  gap: clamp(12px, 1.6vw, 24px);
-  padding: clamp(48px, 5vw, 76px) var(--pp-page-gutter);
+  gap: clamp(16px, 1.8vw, 28px);
+  padding: clamp(26px, 2.4vw, 40px) clamp(16px, 3vw, 48px);
+  background: var(--home-warm-ivory);
   color: var(--home-prime-navy);
   font-family: "Manrope", "Segoe UI", Arial, sans-serif;
   text-align: center;
 }
+
+.home-explore-label {
+  margin: 0;
+  padding: .48em 1em;
+  border: 1px solid rgb(15 31 45 / .17);
+  border-radius: 999px;
+  font-size: clamp(.94rem, 1.48vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.home-explore h2 {
+  margin: 0;
+  font: 400 clamp(2.4rem, 5.1vw, 4.9rem)/1.08 "Manrope", "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+
+.home-explore-description {
+  margin: 0;
+  font-size: clamp(1rem, 1.65vw, 1.55rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.home-treatment-title {
+  align-self: start;
+  margin: 0;
+  padding: clamp(20px, 3.4svh, 44px) var(--panel-inset) 0;
+  color: inherit;
+  font: 400 clamp(2.5rem, 7.8vw, 9rem)/1 "Manrope", "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.055em;
+}
+
+.home-weight-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  gap: 16px var(--panel-inset);
+  padding: 0 var(--panel-inset) clamp(12px, 2.4svh, 28px);
+}
+
+.home-weight-intro .home-treatment-title { grid-area: 1 / 1 / 2 / -1; padding-inline: 0; color: #fffdf7; }
 
 .home-online-care {
   padding: clamp(24px, 2.5vw, 48px) clamp(14px, 2.4vw, 42px) clamp(48px, 6vw, 104px);
@@ -4456,195 +4437,103 @@ body.home-page h2.home-feature-title {
   .home-online-care-features p { max-width: 44ch; }
 }
 
-.home-longevity-intro {
-  padding: 0 var(--home-panel-gutter) var(--home-panel-gutter);
-  background: #fff;
-}
-
-.home-longevity-photo {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(clamp(25rem, 72svh, 60rem), 1fr) auto;
+.home-metabolic-panel { background: #e8e5dd; }
+.home-weight-photo,
+.home-metabolic-photo,
+.home-peptide-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   width: 100%;
-  overflow: hidden;
-  border-radius: var(--home-panel-radius);
-  background: #fff;
-}
-
-.home-longevity-photo > img {
-  /* Extend the filtered pixels past the frame to keep its edges crisp. */
-  position: absolute;
-  top: -6px;
-  left: -6px;
-  display: block;
-  width: calc(100% + 12px);
-  max-width: none;
-  height: calc(100% + 12px);
+  height: 100%;
   object-fit: cover;
-  object-position: center top;
-  filter: blur(.6px) saturate(.75);
 }
 
-.home-longevity-caption {
-  z-index: 0;
-  grid-area: 1 / 1;
-  place-self: start center;
-  width: min(100%, 1700px);
-  margin-top: clamp(16px, 2vw, 32px);
-  padding: 0 clamp(14px, 2.4vw, 42px);
+.home-metabolic-photo {
+  object-position: 51% top;
+  filter: saturate(.75);
 }
 
-.home-longevity-tagline {
-  position: absolute;
-  /* The cyclist's head is 17% down the top-aligned, 4:3 cover photo. */
-  top: max(17%, 12.75vw);
-  inset-inline: 0;
-  transform: translateY(-50%);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(6.75rem, 16vw, 14rem);
-  text-align: start;
+.home-weight-photo {
+  object-position: 49% 30%;
+  transform: scale(1.05);
 }
 
-.home-longevity-tagline span:first-child { text-align: end; }
+.home-peptide-panel {
+  background: linear-gradient(110deg, #cebaa0, #efd8b7 65%, #f8e1c2);
+}
 
-@media (orientation: portrait) {
-  .home-longevity-photo > img { object-position: 51% top; }
+.home-peptide-photo {
+  left: auto;
+  width: min(51%, 100svh);
+  object-position: center bottom;
+  mask-image: linear-gradient(to right, transparent, #000 24%);
 }
 
 @media (max-width: 600px) {
-  .home-longevity-photo { grid-template-rows: minmax(clamp(23rem, 57svh, 35rem), 1fr) auto; }
-}
-
-.home-services-portrait {
-  position: relative;
-  grid-column: 1;
-  grid-row: 2 / span 2;
-  min-height: 0;
-}
-
-.home-services-weight-chart {
-  grid-column: 1;
-  grid-row: 2 / span 2;
-  align-self: start;
-  position: relative;
-  top: 47.5%;
-  margin-inline-start: 68.5%;
-  width: clamp(200px, 18.5vw, 286px);
-  height: auto;
-}
-
-@media (max-width: 900px) {
-  .home-services-weight-chart {
-    grid-row: 4;
-    position: static;
-    justify-self: center;
-    width: min(66%, 260px);
-    margin: 0 0 clamp(32px, 6vw, 56px);
+  .home-peptide-photo {
+    width: 100%;
+    height: min(100%, 150vw);
+    mask-image: linear-gradient(to bottom, #000 88%, transparent);
   }
 }
 
-.home-provider-message {
-  position: relative;
-  grid-area: 2 / 1 / span 2;
-  align-self: start;
+.home-services-weight-chart {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
   justify-self: end;
-  top: 18%;
-  width: min(310px, 27%);
-  margin-inline-end: 52%;
+  margin-bottom: 12px;
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  border-radius: 11px;
+  background: var(--home-services-sand);
+}
+
+.home-provider-message {
+  grid-area: 2 / 1;
+  max-width: 18rem;
+  margin-inline-start: clamp(16px, 4vw, 64px);
+  margin-bottom: clamp(12px, 3svh, 32px);
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 12px;
-  padding: 18px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  padding: clamp(10px, 1vw, 16px);
   border-radius: 12px;
-  background: linear-gradient(120deg, rgb(210 196 171 / .65), rgb(224 212 193 / .78));
+  background: #e3d8c6;
   color: var(--home-prime-navy);
   font: 400 .875rem/1.45 "Manrope", "Segoe UI", sans-serif;
 }
 
 .home-provider-message img {
-  width: 48px;
-  height: 48px;
+  width: clamp(30px, 3vw, 40px);
+  aspect-ratio: 1;
+  height: auto;
   object-fit: cover;
   border: 2px solid #fcfaf3;
   border-radius: 50%;
 }
 
-.home-provider-message p { margin: 6px 0 0; }
+.home-provider-message > p { grid-column: 1 / -1; margin: 0; }
 .home-provider-message .home-provider-message-label {
   margin: 0 0 2px;
   font-size: .75rem;
   color: #504b40;
 }
 
-.home-services-portrait img {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: auto;
-  height: auto;
-  max-width: 96%;
-  max-height: 94%;
-  transform: translateX(-50%);
-  clip-path: url(#home-portrait-outline);
-  /* Fade the cropped edges of the photo into the sand. */
-  mask-image: linear-gradient(to bottom, transparent, black 9%, black 84%, transparent),
-    linear-gradient(to left, transparent, black 13%);
-  mask-composite: intersect;
-}
-
-@media (max-width: 900px) {
-  .home-provider-message {
-    width: min(280px, 40%);
-    margin-inline-end: 51%;
-  }
-}
-
 @media (max-width: 600px) {
-  .home-services:has(> .home-services-portrait) {
-    grid-template-rows: auto auto min(128vw, 510px) auto auto;
+  .home-weight-intro {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 12px 8px;
   }
   .home-provider-message {
-    position: static;
-    grid-area: 2 / 1;
-    justify-self: center;
-    width: min(88%, 320px);
-    margin: 0 0 12px;
+    margin-inline-start: 6px;
+    margin-bottom: 12px;
+    gap: 4px 6px;
+    font-size: .8125rem;
   }
-  .home-services-portrait { grid-area: 3 / 1; }
-}
-
-.home-services-kicker {
-  margin: 0;
-  color: inherit;
-  font: 500 clamp(.95rem, 1.85vw, 1.5rem)/1.25 "Manrope", "Segoe UI", Arial, sans-serif;
-}
-
-.home-services-heading h2 {
-  margin: 0;
-  color: inherit;
-  font: inherit;
-  font-size: clamp(2.5rem, 7.2vw, 6rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -.05em;
-  text-wrap: balance;
-}
-
-.home-services-summary {
-  margin: 0;
-  color: inherit;
-  font-family: inherit;
-  font-size: clamp(1.0625rem, 2.1vw, 1.875rem);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -.025em;
-  text-wrap: pretty;
-}
-
-@media (min-width: 60rem) {
-  .home-services-summary span { display: block; }
+  .home-services-weight-chart { max-width: 10rem; }
 }
 
 .home-program-feature {
@@ -4760,7 +4649,6 @@ body.home-page h2.home-feature-title {
   object-fit: contain;
 }
 
-.home-program-product--portrait { width: auto; max-width: 100%; justify-self: center; border-radius: 6px; }
 .home-program-product text { fill: #102134; font: 700 54px Arial, sans-serif; letter-spacing: 3px; text-anchor: middle; }
 .home-program-blend text { font-size: 42px; letter-spacing: 1px; }
 .home-program-spray text { font-size: 40px; letter-spacing: 2px; }
@@ -4834,39 +4722,27 @@ body.home-page h2.home-feature-title {
 
 .home-product-catalog {
   --program-columns: 4;
-  grid-column: 1;
-  min-width: 0;
-  width: min(100%, 1700px);
-  margin-inline: auto;
-  padding: 0 clamp(14px, 2.4vw, 42px) clamp(48px, 6vw, 96px);
-}
-
-.home-longevity-catalog {
   position: relative;
-  grid-row: 2;
-  padding-bottom: clamp(16px, 2vw, 32px);
+  min-width: 0;
+  padding: 0 var(--home-panel-gutter) var(--home-panel-gutter);
 }
 
-.home-product-catalog-title {
-  margin: 0 0 clamp(14px, 1.25vw, 20px);
-  color: var(--home-prime-navy);
-  font: 400 clamp(1.75rem, 4vw, 3.75rem)/1.05 "Manrope", "Segoe UI", Arial, sans-serif;
-  letter-spacing: -.05em;
-  text-wrap: balance;
+.home-product-catalog .home-program-products {
+  --card-gap: var(--home-panel-gutter);
+  margin: 0;
 }
 
-.home-longevity-catalog .home-product-catalog-title {
-  text-shadow: 0 0 4px #fffdf7, 0 0 12px rgb(255 253 247 / .85);
+.home-product-catalog > .home-program-controls:first-child {
+  margin: 0 0 var(--home-panel-gutter);
 }
 
-.home-product-catalog .home-program-products { margin: 0; }
 .home-product-catalog .home-program-card {
   padding: clamp(14px, 1.5vw, 24px) 8px 8px;
   border: 1px solid rgb(118 99 74 / .13);
   background: #fffdf7;
 }
 
-.home-product-catalog .home-program-card h4 {
+.home-product-catalog .home-program-card h3 {
   margin: 0;
   padding-inline: 8px;
   font: 500 clamp(1.02rem, 1.35vw, 1.48rem)/1.2 "Manrope", "Segoe UI", sans-serif;
@@ -4900,6 +4776,10 @@ body.home-page h2.home-feature-title {
 }
 @media (max-width: 540px) {
   .home-product-catalog .home-program-products { grid-auto-columns: 87%; }
+  .home-product-catalog .home-program-product {
+    height: clamp(112px, 18svh, 160px);
+    margin-block: clamp(12px, 2svh, 20px);
+  }
 }
 
 /* Keep the shared care guide aligned with the homepage section headings. */

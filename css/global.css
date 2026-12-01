@@ -191,48 +191,6 @@ img {
   fill: #b99b50;
 }
 
-.pp-welcome-pause {
-  position: absolute;
-  inset: 0 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: #0b1928;
-  box-shadow: -8px 0 12px #0b1928;
-  color: #d0b56b;
-  cursor: pointer;
-}
-
-.pp-welcome-pause svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-
-.pp-welcome-play-icon,
-.pp-welcome-bar.is-paused .pp-welcome-pause-icon {
-  display: none;
-}
-
-.pp-welcome-bar.is-paused .pp-welcome-play-icon {
-  display: block;
-}
-
-.pp-welcome-pause:focus-visible {
-  outline: 1px solid #d0b56b;
-  outline-offset: -5px;
-}
-
-.pp-welcome-track:hover,
-.pp-welcome-bar.is-paused .pp-welcome-track {
-  animation-play-state: paused;
-}
-
 @keyframes pp-welcome-scroll {
   to { transform: translateX(-50%); }
 }
@@ -253,8 +211,7 @@ img {
     text-align: center;
   }
 
-  .pp-welcome-track,
-  .pp-welcome-pause { display: none; animation: none; }
+  .pp-welcome-track { display: none; animation: none; }
 
   .pp-welcome-copy {
     position: static;
@@ -364,7 +321,7 @@ img {
   min-height: 48px;
   color: var(--pp-prime-navy);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.936rem;
+  font-size: 1.03125rem;
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
@@ -944,7 +901,7 @@ img {
   }
 
   .nav-link {
-    font-size: 0.864rem;
+    font-size: 0.9375rem;
     letter-spacing: 0;
   }
 }
@@ -985,7 +942,7 @@ img {
 
   .nav-link {
     min-height: 44px;
-    font-size: clamp(0.67rem, 0.84vw, 0.79rem);
+    font-size: clamp(0.8125rem, 1vw, 0.9375rem);
   }
 
   .glp-nav-dropdown {
@@ -1173,7 +1130,7 @@ img {
     border-radius: 12px;
     background: transparent;
     color: var(--pp-prime-navy);
-    font: 500 1.0625rem/1.4 Inter, "Segoe UI", Arial, sans-serif;
+    font: 500 1.125rem/1.4 Inter, "Segoe UI", Arial, sans-serif;
     letter-spacing: -0.01em;
     text-align: left;
     text-decoration: none;
@@ -1342,7 +1299,7 @@ img {
 
   .mobile-nav-menu .mobile-nav-topic {
     min-height: 60px;
-    font-size: 1.3125rem;
+    font-size: 1.375rem;
     line-height: 1.4;
   }
 
