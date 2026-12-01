@@ -12,7 +12,10 @@
     if (!track || !controls || !previous || !next) return;
 
     const cards = [...track.children].filter(card => card.matches('li'));
+    const wheelEnabled = track.hasAttribute('data-collection-wheel');
     let frame = 0;
+    let glideFrame = 0;
+    let destination = null;
 
     const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
     const currentScroll = () => Math.max(0, Math.min(maxScroll(), track.scrollLeft));
@@ -63,34 +66,73 @@
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    const scrollTo = (left, behavior = motion.matches ? 'instant' : 'smooth') => {
-      track.scrollTo({
-        left: Math.max(0, Math.min(maxScroll(), left)),
-        behavior
-      });
-      scheduleUpdate();
+    const stopGlide = () => {
+      if (destination === null) return;
+      window.cancelAnimationFrame(glideFrame);
+      destination = null;
+      track.style.removeProperty('scroll-snap-type');
     };
 
-    const move = (direction, behavior) => {
+    const scrollTo = left => {
+      const target = Math.max(0, Math.min(maxScroll(), left));
+      const start = currentScroll();
+      if (!wheelEnabled || motion.matches || Math.abs(target - start) <= tolerance) {
+        stopGlide();
+        track.scrollTo({ left: target, behavior: motion.matches || wheelEnabled ? 'instant' : 'smooth' });
+        scheduleUpdate();
+        return;
+      }
+
+      window.cancelAnimationFrame(glideFrame);
+      destination = target;
+      // Allow intermediate positions during the glide, then restore native touch snapping.
+      track.style.scrollSnapType = 'none';
+      const startTime = performance.now();
+      const duration = 720;
+      const step = now => {
+        const progress = Math.min(1, Math.max(0, (now - startTime) / duration));
+        const eased = progress * progress * (3 - 2 * progress);
+        track.scrollTo({ left: start + (target - start) * eased, behavior: 'instant' });
+        if (progress < 1) glideFrame = window.requestAnimationFrame(step);
+        else stopGlide();
+      };
+      glideFrame = window.requestAnimationFrame(step);
+    };
+
+    const move = direction => {
       if (!cards.length) return;
       const first = cards[0].getBoundingClientRect();
       const stride = cards.length > 1
         ? Math.abs(cards[1].getBoundingClientRect().left - first.left)
         : first.width;
-      scrollTo(currentScroll() + direction * stride, behavior);
+      scrollTo((destination ?? currentScroll()) + direction * stride);
     };
 
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     track.addEventListener('scroll', scheduleUpdate, { passive: true });
-    if (track.hasAttribute('data-collection-wheel')) {
+    if (wheelEnabled) {
       let wheelDistance = 0;
       let lastWheelTime = 0;
+      track.addEventListener('pointerdown', stopGlide, { passive: true });
+      motion.addEventListener('change', () => {
+        if (motion.matches && destination !== null) scrollTo(destination);
+      });
       track.addEventListener('wheel', event => {
-        if (!event.cancelable || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-            Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+            Math.abs(event.deltaX) >= Math.abs(event.deltaY)) {
+          stopGlide();
+          return;
+        }
+        if (!event.cancelable) return;
         const forward = event.deltaY > 0;
-        const remaining = forward ? maxScroll() - currentScroll() : currentScroll();
+        const current = currentScroll();
+        if (destination !== null && (destination > current) === forward) {
+          event.preventDefault();
+          return; // One card per glide, even when a wheel sends a burst of events.
+        }
+        const origin = destination ?? current;
+        const remaining = forward ? maxScroll() - origin : origin;
         if (remaining <= tolerance) return; // Resume normal page scrolling at either end.
 
         event.preventDefault();
@@ -98,8 +140,8 @@
         lastWheelTime = event.timeStamp;
         const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientHeight : 1;
         wheelDistance += event.deltaY * unit;
-        if (Math.abs(wheelDistance) >= 40) {
-          move(Math.sign(wheelDistance), 'instant');
+        if (Math.abs(wheelDistance) >= 80) {
+          move(Math.sign(wheelDistance));
           wheelDistance = 0;
         }
       }, { passive: false });
