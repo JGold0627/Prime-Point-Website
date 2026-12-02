@@ -56,6 +56,7 @@ body .peptide-catalog-heading h2.pp-section-heading {
 }
 
 .peptide-product-card {
+  --peptide-inner-radius: 19px;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -74,7 +75,7 @@ body .peptide-catalog-heading h2.pp-section-heading {
   flex: 0 0 auto;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 19px;
+  border-radius: var(--peptide-inner-radius);
   background:
     radial-gradient(ellipse 42% 47% at 50% 57%, rgba(221, 234, 245, 0.72) 0%, rgba(231, 222, 203, 0.4) 48%, transparent 82%),
     #f6f5f1;
@@ -127,6 +128,17 @@ body .peptide-catalog-heading h2.pp-section-heading {
 
 .peptide-product-status:only-child {
   margin-left: auto;
+}
+
+.peptide-product-image-link {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.peptide-product-image-link:focus-visible {
+  outline: 2px solid var(--pp-prime-gold, #8f6927);
+  outline-offset: -3px;
 }
 
 .peptide-product-image {
@@ -213,7 +225,8 @@ body .peptide-catalog-heading h2.pp-section-heading {
   justify-content: center;
   gap: 10px;
   padding: 9px 17px;
-  border-radius: 999px;
+  /* The actions sit 10px farther inside the card than the product image. */
+  border-radius: calc(var(--peptide-inner-radius) - 10px);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
@@ -224,7 +237,7 @@ body .peptide-catalog-heading h2.pp-section-heading {
   border: 1px solid var(--pp-prime-navy, #0f1f2d);
   color: #fffdf9;
   background: var(--pp-prime-navy, #0f1f2d);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 160ms ease-out;
 }
 
 .peptide-product-cta > span {
@@ -236,6 +249,12 @@ body .peptide-catalog-heading h2.pp-section-heading {
   border-color: #294454;
   color: #fffdf9;
   background: #294454;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .peptide-product-cta:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .peptide-product-details {
@@ -386,14 +405,11 @@ body .peptide-catalog-heading h2.pp-section-heading {
   }
 
   .peptide-product-card {
+    --peptide-inner-radius: 16px;
     padding: 10px;
     border-radius: 24px;
     scroll-snap-align: center;
     scroll-margin-inline: 0;
-  }
-
-  .peptide-product-visual {
-    border-radius: 16px;
   }
 
   .peptide-product-content {

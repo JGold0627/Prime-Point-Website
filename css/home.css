@@ -4723,8 +4723,17 @@ body.home-page h2.home-feature-title {
 .home-program-primary { color: #fffdf8; background: var(--home-prime-navy); }
 .home-program-details { color: var(--home-prime-navy); background: #efede6; }
 .home-program-pending { color: #66635b; background: #eeeae1; }
-.home-program-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.home-program-details:hover { text-decoration: underline; text-underline-offset: .2em; }
 .home-program-actions a:focus-visible { outline: 2px solid var(--pp-dark-gold); outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-program-primary:hover { background-color: #233c50; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-program-primary { transition: transform 160ms ease-out, background-color 160ms ease-out; }
+    .home-program-primary:hover { transform: translateY(-2px); }
+  }
+}
 
 @media (max-width: 880px) {
   .home-program-feature { --program-columns: 2; }
