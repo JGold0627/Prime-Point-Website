@@ -459,6 +459,20 @@ main {
   box-shadow: 0 0 18px rgba(var(--pp-gold-rgb), 0.08);
 }
 
+.semaglutide-marquee--home-type .semaglutide-marquee-group span {
+  font-family: var(--pp-font-body, Inter, "Segoe UI", Arial, sans-serif);
+  font-size: clamp(0.625rem, 0.85vw, 0.75rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.semaglutide-marquee--home-type i {
+  line-height: 1;
+  letter-spacing: normal;
+}
+
 @keyframes semaglutide-marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
