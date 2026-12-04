@@ -64,8 +64,8 @@
               <div class="product-plan-select-wrap">
                 <select id="product-plan" name="plan" required>
                   <!-- Each formulation controls its heading and optional product-spec line. -->
-                  <option value="cream-monthly" data-form="cream" data-product-title="GHK-Cu Cream" data-checkout-url="https://start.joinprimepoint.com/ghk-cu-topical" data-price="$139" data-months="1" data-size="30 grams" selected>GHK-Cu Cream - $139 / Month (30 grams)</option>
-                  <option value="hair-monthly" data-form="hair" data-product-title="GHK-Cu Hair Foam" data-product-spec="Contains Finasteride and latanoprost" data-checkout-url="https://start.joinprimepoint.com/ghk-cu-finasteride-latanoprost-hair-foam" data-price="$139" data-months="1">GHK-Cu Hair Treatment - $139 / Month</option>
+                  <option value="cream-monthly" data-form="cream" data-product-title="GHK-Cu Cream" data-price="$139" data-months="1" data-size="30 grams" selected>GHK-Cu Cream - $139 / Month (30 grams)</option>
+                  <option value="hair-monthly" data-form="hair" data-product-title="GHK-Cu Hair Foam" data-product-spec="Contains Finasteride and latanoprost" data-price="$139" data-months="1">GHK-Cu Hair Treatment - $139 / Month</option>
                   <option value="injectable-monthly" data-form="injectable" data-product-title="GHK-Cu" data-price="$179" data-months="1" data-size="30 mg">GHK-Cu Injectable - $179 / Month (30 mg)</option>
                 </select>
               </div>
@@ -76,9 +76,8 @@
               <img src="assets/payment-providers/afterpay.svg" alt="Afterpay" width="395" height="136" />
             </div>
             <div data-ghk-product-action>
-              <a class="wellness-product-cta product-plan-continue" href="https://start.joinprimepoint.com/ghk-cu-topical" aria-label="Get started with GHK-Cu Cream"><span>Get Started</span><span aria-hidden="true">&rarr;</span></a>
+              <a class="wellness-product-cta product-plan-continue" href="https://begin.joinprimepoint.com/start-online-visit/peptides" aria-label="Start Now with GHK-Cu Cream"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
             </div>
-            <p class="peptide-coming-soon" hidden><em>Coming Soon</em></p>
           </div>
           <p class="wellness-product-review-note">Prescription only when clinically appropriate. Eligibility and results vary. Cancel anytime.</p>
           <ul class="wellness-product-features"><li>Licensed-provider review</li><li>Personalized care, 100% online</li><li>Independent third-party testing</li></ul>
@@ -140,7 +139,7 @@
             </dl>
             <div class="bpc-overview-action">
               <div data-ghk-product-action>
-                <a class="wellness-product-cta" href="https://start.joinprimepoint.com/ghk-cu-topical" aria-label="Get started with GHK-Cu Cream"><span>Get Started</span><span aria-hidden="true">&rarr;</span></a>
+                <a class="wellness-product-cta" href="https://begin.joinprimepoint.com/start-online-visit/peptides" aria-label="Start Now with GHK-Cu Cream"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
               </div>
               <p>Prescription only when clinically appropriate. Eligibility and results vary.</p>
             </div>
@@ -451,7 +450,7 @@
         </div>
       </section>
       <div class="wellness-product-end-cta" data-ghk-product-action>
-        <a class="wellness-product-cta" href="https://start.joinprimepoint.com/ghk-cu-topical" aria-label="Get started with GHK-Cu Cream"><span>Get Started</span><span aria-hidden="true">&rarr;</span></a>
+        <a class="wellness-product-cta" href="https://begin.joinprimepoint.com/start-online-visit/peptides" aria-label="Start Now with GHK-Cu Cream"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
       </div>
     </main>
     <footer class="pp-footer" id="site-footer">
@@ -507,7 +506,6 @@
         injectable: { src: 'assets/products/ghk-cu-limestone.webp', alt: 'Prime Point Health GHK-Cu injectable vial on limestone', name: 'GHK-Cu Injectable' }
       };
       const productActions = document.querySelectorAll('[data-ghk-product-action]');
-      const comingSoon = document.querySelector('.peptide-coming-soon');
 
       function updateGhkPlan() {
         const option = planSelect.selectedOptions[0];
@@ -528,24 +526,9 @@
           image.alt = photo.alt;
         }
 
-        const isOffered = form === 'cream' || form === 'hair';
-        const checkoutUrl = isOffered ? option.dataset.checkoutUrl : '';
-        comingSoon.hidden = isOffered;
         for (const productAction of productActions) {
           const productCta = productAction.querySelector('a');
-          productAction.hidden = !isOffered;
-          productCta.setAttribute('aria-label', `Get started with ${option.text}`);
-          if (checkoutUrl) {
-            productCta.setAttribute('href', checkoutUrl);
-            productCta.removeAttribute('aria-disabled');
-            productCta.removeAttribute('tabindex');
-            productCta.removeAttribute('role');
-          } else {
-            productCta.removeAttribute('href');
-            productCta.setAttribute('aria-disabled', 'true');
-            productCta.setAttribute('tabindex', '-1');
-            productCta.setAttribute('role', 'link');
-          }
+          productCta.setAttribute('aria-label', `Start Now with ${option.text}`);
         }
       }
       planSelect.addEventListener('change', () => {

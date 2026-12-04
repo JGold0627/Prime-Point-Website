@@ -72,8 +72,7 @@
               <img src="assets/payment-providers/klarna.svg" alt="Klarna" width="1448" height="609" />
               <img src="assets/payment-providers/afterpay.svg" alt="Afterpay" width="395" height="136" />
             </div>
-            <!-- Paused product CTA; original markup retained for restoration: <button type="button" disabled class="wellness-product-cta product-plan-continue" aria-label="Get started with Semax Nasal"><span>Get Started</span><span aria-hidden="true">&rarr;</span></button> -->
-            <p class="peptide-coming-soon"><em>Coming Soon</em></p>
+            <a class="wellness-product-cta product-plan-continue" aria-label="Start Now with Semax Nasal" href="https://begin.joinprimepoint.com/start-online-visit/peptides"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="wellness-product-review-note">Prescription only when clinically appropriate. Eligibility and results vary. Cancel anytime.</p>
           <ul class="wellness-product-features"><li>Licensed-provider review</li><li>Personalized care, 100% online</li><li>Independent third-party testing</li></ul>
@@ -134,7 +133,7 @@
               </div>
             </dl>
             <div class="bpc-overview-action">
-              <!-- Paused product CTA; original markup retained for restoration: <button type="button" disabled class="wellness-product-cta" aria-label="Get started with Semax Nasal"><span>Get Started</span><span aria-hidden="true">&rarr;</span></button> -->
+              <a class="wellness-product-cta" aria-label="Start Now with Semax Nasal" href="https://begin.joinprimepoint.com/start-online-visit/peptides"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
               <p>Prescription only when clinically appropriate. Eligibility and results vary.</p>
             </div>
           </article>
@@ -445,7 +444,7 @@
           </details>
         </div>
       </section>
-          <!-- Paused product CTA; original markup retained for restoration: <div class="wellness-product-end-cta"><button type="button" disabled class="wellness-product-cta"><span>Get Started</span><span aria-hidden="true">&rarr;</span></button></div> -->
+          <div class="wellness-product-end-cta"><a class="wellness-product-cta" href="https://begin.joinprimepoint.com/start-online-visit/peptides"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a></div>
     </main>
     <footer class="pp-footer" id="site-footer">
       <div class="pp-footer-wordmark">
@@ -502,7 +501,7 @@
           style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
         }).format(Number(selected.dataset.monthlyPrice));
         bpcPlanPrice.textContent = price;
-        bpcPlanAction?.setAttribute('aria-label', `Get started with ${name}, ${price} per Month`);
+        bpcPlanAction?.setAttribute('aria-label', `Start Now with ${name}, ${price} per Month`);
       };
       bpcPlanSelect.addEventListener('change', updateBpcPlan);
       window.addEventListener('pageshow', updateBpcPlan);
