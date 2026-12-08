@@ -7,7 +7,7 @@
 }
 
 .peptides-hero {
-  --peptides-scene-height: max(640px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height)));
+  --peptides-scene-height: max(640px, calc(100svh - var(--pp-header-height)));
   --peptides-card-space: 160px;
   position: relative;
   isolation: isolate;
@@ -49,10 +49,10 @@
   width: min(calc(100% - var(--pp-page-gutter) * 2), 1200px);
   min-height: calc(var(--peptides-scene-height) - var(--peptides-card-space));
   margin-inline: auto;
-  padding: clamp(76px, 14svh, 126px) 0 0;
+  padding-block: clamp(32px, 5svh, 56px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   text-align: center;
 }
@@ -65,13 +65,11 @@
 
 .peptides-hero-support {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   width: 100%;
   min-width: 0;
-  padding-block: 32px;
+  margin-top: clamp(24px, 4svh, 36px);
 }
 
 .peptides-hero-eyebrow,
@@ -138,6 +136,16 @@
   line-height: 1.45;
   letter-spacing: 0;
   text-wrap: balance;
+}
+
+.peptides-hero-lede strong {
+  display: block;
+  margin-bottom: .4em;
+  font-weight: 600;
+}
+
+@media (min-width: 601px) {
+  .peptides-hero-lede span { display: block; }
 }
 
 .peptides-hero-cta,
@@ -2955,11 +2963,9 @@ body.pp-dark-spotlight-canvas > main {
 
 @media (max-width: 600px) {
   .peptides-hero {
-    --peptides-scene-height: max(740px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height)));
+    --peptides-scene-height: max(740px, calc(100svh - var(--pp-header-height)));
     --peptides-card-space: 272px;
   }
-  .peptides-hero-content { padding: 40px 0 0; }
-  .peptides-hero-support { padding-block: 40px; }
   .peptides-hero-title { font-size: clamp(1.85rem, 6.5vw, 2.55rem); }
   .peptides-hero-lede {
     max-width: 380px;
@@ -2978,12 +2984,10 @@ body.pp-dark-spotlight-canvas > main {
 
 @media (max-width: 600px) and (max-height: 700px) {
   .peptides-hero { --peptides-scene-height: 700px; }
-  .peptides-hero-content { padding: 32px 0 0; }
 }
 
 @media (min-width: 1001px) and (max-height: 760px) {
-  .peptides-hero { --peptides-scene-height: max(580px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height))); }
-  .peptides-hero-content { padding: 56px 0 0; }
+  .peptides-hero { --peptides-scene-height: max(580px, calc(100svh - var(--pp-header-height))); }
   .peptides-hero-cta { margin-top: 24px; }
 }
 

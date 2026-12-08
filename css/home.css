@@ -21,7 +21,7 @@
 */
 
 .home-hero {
-  --home-hero-height: calc(100svh - var(--pp-header-height) - var(--pp-offer-offset, var(--pp-offer-height)) - var(--home-panel-gutter));
+  --home-hero-height: calc(100svh - var(--pp-header-height) - var(--home-panel-gutter));
   --home-hero-copy-bottom: clamp(24px, 5vh, 64px);
   position: relative;
   z-index: 1;

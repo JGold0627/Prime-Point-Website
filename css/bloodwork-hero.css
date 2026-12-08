@@ -47,7 +47,7 @@ body.blood-work-page .site-header :is(.brand, .nav-link, .glp-nav-trigger, .head
 }
 
 .bw-reference {
-  --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height)));
+  --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height)));
   --bw-heading-gap: clamp(64px, 8.8svh, 84px);
   position: relative;
   isolation: isolate;
@@ -236,7 +236,7 @@ body.blood-work-page .site-header :is(.brand, .nav-link, .glp-nav-trigger, .head
 
 @media (max-width: 600px) {
   .bw-reference {
-    --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height)));
+    --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height)));
     --bw-heading-gap: clamp(40px, 8svh, 64px);
   }
   .bw-reference-main { padding: 40px 0 clamp(72px, 10svh, 92px); }
@@ -258,7 +258,7 @@ body.blood-work-page .site-header :is(.brand, .nav-link, .glp-nav-trigger, .head
 }
 
 @media (min-width: 1001px) and (max-height: 760px) {
-  .bw-reference { --bw-scene-height: max(580px, calc(100svh - var(--pp-header-height) - var(--pp-offer-height))); }
+  .bw-reference { --bw-scene-height: max(580px, calc(100svh - var(--pp-header-height))); }
   .bw-reference-main { padding-top: 56px; }
   .bw-reference-primary { margin-top: 24px; }
 }

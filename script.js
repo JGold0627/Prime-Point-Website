@@ -32,23 +32,7 @@ const headerCurrentState = (section) => activeHeaderSection === section ? ' aria
 const isMemberHome = currentPage === "member-home.html";
 const isMemberSession = isMemberHome;
 
-const welcomeOfferSequence = `
-  <span class="pp-welcome-rule"></span>
-  <span>WELCOME TO PRIME POINT</span>
-  <svg class="pp-welcome-star" viewBox="0 0 24 24" focusable="false"><path d="M12 0C13.4 7.1 16.9 10.6 24 12C16.9 13.4 13.4 16.9 12 24C10.6 16.9 7.1 13.4 0 12C7.1 10.6 10.6 7.1 12 0Z" /></svg>
-  <span>10% OFF YOUR FIRST ORDER</span>
-  <svg class="pp-welcome-star" viewBox="0 0 24 24" focusable="false"><path d="M12 0C13.4 7.1 16.9 10.6 24 12C16.9 13.4 13.4 16.9 12 24C10.6 16.9 7.1 13.4 0 12C7.1 10.6 10.6 7.1 12 0Z" /></svg>
-  <span>USE CODE: &quot;FIRSTTIME&quot;</span>
-`;
-
 const globalHeaderMarkup = `
-  <div class="pp-welcome-bar" role="region" aria-label="Welcome offer" data-pp-reveal="off">
-    <p class="pp-welcome-copy">WELCOME TO PRIME POINT. 10% OFF YOUR FIRST ORDER. USE CODE: &quot;FIRSTTIME&quot;</p>
-    <div class="pp-welcome-track" aria-hidden="true">
-      <div class="pp-welcome-group">${welcomeOfferSequence.repeat(2)}</div>
-      <div class="pp-welcome-group">${welcomeOfferSequence.repeat(2)}</div>
-    </div>
-  </div>
   <header class="site-header" data-site-header="global" aria-label="Primary navigation">
     <div class="nav-shell">
       <a class="brand" href="index.html" aria-label="Prime Point Health home">
@@ -347,14 +331,6 @@ if (pageHeader) {
   pageHeader.outerHTML = globalHeaderMarkup;
 } else {
   document.body.insertAdjacentHTML("afterbegin", globalHeaderMarkup);
-}
-
-const welcomeOfferBar = document.querySelector(".pp-welcome-bar");
-if (welcomeOfferBar && "ResizeObserver" in window) {
-  // The static reduced-motion version can wrap; keep dropdowns clear of its actual height.
-  new ResizeObserver(() => {
-    document.documentElement.style.setProperty("--pp-offer-offset", `${welcomeOfferBar.offsetHeight}px`);
-  }).observe(welcomeOfferBar);
 }
 
 // Keep these destinations available on every page, including account pages.
