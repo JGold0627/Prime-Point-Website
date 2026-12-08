@@ -77,8 +77,8 @@ body .peptide-catalog-heading h2.pp-section-heading {
   isolation: isolate;
   border-radius: var(--peptide-inner-radius);
   background:
-    radial-gradient(ellipse 42% 47% at 50% 57%, rgba(221, 234, 245, 0.72) 0%, rgba(231, 222, 203, 0.4) 48%, transparent 82%),
-    #f6f5f1;
+    radial-gradient(ellipse 70% 84% at 42% 38%, #fffaf0 0%, rgba(252, 243, 223, 0.76) 36%, transparent 89%),
+    linear-gradient(145deg, #e5e6e0, #d4dfe1 60%, #bfced3);
 }
 
 .peptide-product-badges {
@@ -151,7 +151,7 @@ body .peptide-catalog-heading h2.pp-section-heading {
   margin: 0;
   object-fit: contain;
   object-position: center;
-  filter: drop-shadow(0 10px 9px rgba(15, 31, 45, 0.1));
+  filter: drop-shadow(2px 8px 7px rgba(15, 31, 45, 0.16));
   transform: scale(var(--peptide-product-scale, 1));
   transform-origin: center;
 }
