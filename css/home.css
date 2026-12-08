@@ -4722,7 +4722,7 @@ body.home-page h2.home-feature-title {
 
 .home-program-primary { color: #fffdf8; background: var(--home-prime-navy); }
 .home-program-details { color: var(--home-prime-navy); background: #efede6; }
-.home-program-pending { color: #66635b; background: #eeeae1; }
+.home-program-actions > :only-child { grid-column: 1 / -1; }
 .home-program-details:hover { text-decoration: underline; text-underline-offset: .2em; }
 .home-program-actions a:focus-visible { outline: 2px solid var(--pp-dark-gold); outline-offset: 2px; }
 

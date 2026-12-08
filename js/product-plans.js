@@ -19,7 +19,7 @@
     'nad-plus-nasal': { name: 'NAD+ Nasal', monthlyOptionLabels: true, singlePurchase: true, spec: '300 mg/mL · 15 mL', rates: { '1': 14900, '3': 13500 } },
     'bpc-157': { name: 'BPC-157', rates: { 'bpc-157': 24900, 'bpc-157-tb4': 34900 } },
     'mots-c': { name: 'MOTS-c', rates: { 'mots-c': 22900 } },
-    'kpv': { name: 'KPV', rates: {}, priceLabel: 'Coming Soon' },
+    'kpv': { name: 'KPV', rates: {} },
     'semax': { name: 'Semax Nasal', rates: { 'semax': 24900 } },
     'epitalon': { name: 'Epitalon', rates: { 'epitalon': 39900 } },
     // Only the face cream has checkout enabled; pending options must not lower its badge.
@@ -56,7 +56,7 @@
       amount.textContent = money(Math.min(...rates));
       return;
     }
-    badge.textContent = rates.length ? `Starting from ${money(Math.min(...rates))}` : product.priceLabel || 'View pricing';
+    badge.textContent = rates.length ? `Starting from ${money(Math.min(...rates))}` : 'View pricing';
   });
   // Product cards can show one formulation's monthly rate (including the
   // combined BPC-157 / TB-500 vial), or the lowest offered formulation.
@@ -68,7 +68,7 @@
     const rates = plans.map(key => product.rates[key]).filter(Number.isFinite);
     badge.textContent = rates.length
       ? `${plan ? '' : 'From '}${money(Math.min(...rates))} / month`
-      : product.priceLabel || 'View pricing';
+      : 'View pricing';
   });
   // Peptide pages keep their own formulation, photo, and availability controls.
   // Hydrate their option prices before their inline selection scripts run.
