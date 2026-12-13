@@ -1,4 +1,4 @@
-/* Centered bloodwork FAQ, matching the ivory cards on the peptides page. */
+/* Bloodwork FAQ */
 .bw-faq {
   padding: 0 var(--pp-page-gutter) clamp(80px, 8vw, 120px);
   background: #f7f4ed;
@@ -7,13 +7,18 @@
 }
 
 .bw-faq-inner {
-  width: min(1120px, 100%);
+  --faq-gap: clamp(12px, 1.4vw, 18px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(32px, 3.5vw, 48px);
+  width: min(1280px, 100%);
   margin-inline: auto;
 }
 
 .bw-faq-heading {
-  max-width: 960px;
-  margin: 0 auto clamp(42px, 5vw, 66px);
+  display: grid;
+  justify-items: center;
+  gap: clamp(22px, 2.8vw, 40px);
   text-align: center;
 }
 
@@ -27,9 +32,35 @@
   text-wrap: balance;
 }
 
+.bw-faq-heading h2 span {
+  display: block;
+  color: inherit;
+}
+
+.bw-faq-photo {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 4;
+  object-fit: cover;
+  object-position: 50% 47%;
+  border: 1px solid rgba(154, 120, 58, .24);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffefa, #f5efe4);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 42px -16px rgba(28, 22, 12, .15);
+}
+
+.bw-faq-inner > .bw-guide-tiers {
+  --bw-guide-gold: var(--pp-prime-gold);
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 0;
+}
+
 .bw-faq-list {
   display: grid;
-  gap: clamp(12px, 1.4vw, 18px);
+  gap: var(--faq-gap);
 }
 
 .bw-faq-item {
@@ -118,7 +149,39 @@ details.bw-faq-item:hover .bw-faq-icon,
   text-align: center;
 }
 .bw-faq-answer p { margin: 0; font-size: clamp(.94rem, 1vw, 1.04rem); line-height: 1.7; }
-.bw-faq-actions { text-align: center; }
+
+/* Match the photo to the five closed questions so opening an answer leaves it in place. */
+@media (min-width: 961px) {
+  .bw-faq-inner {
+    --faq-row-height: clamp(72px, 36px + 4vw, 84px);
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    align-items: start;
+    column-gap: clamp(36px, 5vw, 76px);
+  }
+
+  .bw-faq-heading {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(5 * var(--faq-row-height) + 4 * var(--faq-gap));
+  }
+
+  .bw-faq-heading .pp-section-heading {
+    font-size: clamp(2.5rem, 4.45vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -.04em;
+  }
+
+  .bw-faq-photo { height: 100%; aspect-ratio: auto; }
+  .bw-faq-item { min-height: var(--faq-row-height); }
+
+  .bw-faq-question {
+    min-height: calc(var(--faq-row-height) - 2px);
+    padding-block: 14px;
+  }
+}
+
+@media (max-width: 960px) {
+  .bw-faq-inner { max-width: 680px; }
+}
 
 @media (max-width: 700px) {
   .bw-faq-question { gap: 18px; }

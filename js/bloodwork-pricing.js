@@ -6,6 +6,7 @@
   const browser = stage.querySelector('.bw-browser');
   const lineup = browser.querySelector('.bw-lineup');
   const learn = browser.querySelector('.bw-learn');
+  const comingSoon = browser.querySelector('.bw-coming-soon');
   const status = browser.querySelector('.bw-selection');
   const details = stage.querySelector('.bw-details');
   const back = details.querySelector('.bw-back');
@@ -128,13 +129,11 @@
       }
       const selected = key === current;
       box.dataset.position = selected ? 'center' : key === next ? 'right' : 'left';
-      const label = box.disabled ? 'Coming Soon' : 'Learn more';
-      const action = box.disabled ? label + ': ' + name : label + ' about ' + name;
+      const action = box.disabled ? comingSoon.textContent + ': ' + name : 'Learn more about ' + name;
       box.setAttribute('aria-label', selected ? action : 'Focus ' + name);
       if (selected) {
-        learn.disabled = box.disabled;
-        learn.querySelector('[data-bw-learn-label]').textContent = label;
-        learn.querySelector('[aria-hidden]').hidden = box.disabled;
+        learn.hidden = box.disabled;
+        comingSoon.hidden = !box.disabled;
         learn.setAttribute('aria-label', action);
         status.textContent = box.disabled ? action : name;
       }
@@ -158,7 +157,7 @@
   // The case remains in place while its hinged lid rises. Expand the exposed
   // tray to the measured details frame without stretching its contents.
   function openBox(animate = true) {
-    if (!details.hidden || learn.disabled) return;
+    if (!details.hidden || learn.hidden) return;
     const selected = stage.dataset.panel;
     offers.forEach((offer, key) => { offer.hidden = key !== selected; });
     if (selected !== 'tasso') {

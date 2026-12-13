@@ -1941,10 +1941,10 @@
   </style>
   <link rel="stylesheet" href="blood-work-buttons.css">
   <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261211-tier-button">
-  <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261212-inline-comparison">
+  <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261213-copy-width">
   <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261212-tier-links">
-  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261212-panel-pages">
-  <link rel="stylesheet" href="css/bloodwork-faq.css?v=20261129-peptide-type">
+  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261213-tasso-serif">
+  <link rel="stylesheet" href="css/bloodwork-faq.css?v=20261213-pexels4">
   <link rel="stylesheet" href="css/section-headings.css?v=2" />
 </head>
   <body class="blood-work-page">
@@ -2188,7 +2188,8 @@
                 <button class="bw-step" type="button" data-bw-step="-1" aria-label="Previous panel">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
                 </button>
-                <button class="bw-learn" type="button" aria-controls="bloodwork-details"><span data-bw-learn-label>Learn more</span> <span aria-hidden="true">+</span></button>
+                <button class="bw-learn" type="button" aria-controls="bloodwork-details">Learn more <span aria-hidden="true">+</span></button>
+                <em class="bw-coming-soon" hidden>Coming soon</em>
                 <button class="bw-step" type="button" data-bw-step="1" aria-label="Next panel">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
                 </button>
@@ -2397,8 +2398,8 @@
       <section class="bw-difference" id="why-were-different" aria-labelledby="bloodwork-difference-title">
         <div class="bw-difference-shell">
           <header class="bw-difference-heading" data-pp-reveal>
-            <h2 class="bw-difference-title" id="bloodwork-difference-title">Not Your <span>Average Checkup</span></h2>
-            <p>Start with the essentials or take a closer look at your heart health, hormones, and metabolism. Review your results with your provider to plan your next steps.</p>
+            <h2 class="bw-difference-title" id="bloodwork-difference-title">We&rsquo;re moving away from <span>Average</span></h2>
+            <p>We&rsquo;ve expanded routine bloodwork to include key biomarkers. Your results can help you and your clinician identify early signs of disease and track how your body responds to medication.</p>
             <a class="bw-difference-panels" href="#bloodwork-pricing">Explore panels
               <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
             </a>
@@ -2415,7 +2416,7 @@
                 </colgroup>
                 <thead>
                   <tr>
-                    <th scope="col"><span class="bw-difference-sr-only">Care and testing</span></th>
+                    <th scope="col">Care and testing</th>
                     <th scope="col"><span class="bw-difference-brand"><span class="bw-difference-brand-mark" aria-hidden="true"><img src="assets/brand/Logo V2.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span><span class="bw-difference-brand-name">Prime Point Health</span></span></th>
                     <th scope="col">Standard checkup</th>
                   </tr>
@@ -2481,7 +2482,10 @@
       <section class="bw-faq" id="bloodwork-faq" aria-labelledby="bloodwork-faq-title">
         <div class="bw-faq-inner">
           <header class="bw-faq-heading" data-pp-reveal>
-            <h2 class="pp-section-heading" id="bloodwork-faq-title">Frequently asked Questions</h2>
+            <h2 class="pp-section-heading" id="bloodwork-faq-title">Frequently asked <span>Questions</span></h2>
+            <img class="bw-faq-photo" src="assets/bloodwork/Pexels%204.jpg"
+              width="4016" height="6016" loading="lazy" decoding="async"
+              alt="A handwritten question mark on a crumpled sheet of paper.">
           </header>
           <!-- Questions without supplied answers remain static until their copy is added. -->
           <div class="bw-faq-list" data-pp-reveal="fade">
@@ -2519,6 +2523,9 @@
               </h3>
             </article>
           </div>
+          <a class="bw-guide-tiers" href="#bloodwork-pricing" data-pp-reveal>Explore Bloodwork Tiers
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+          </a>
           <!-- Native accordion pattern ready for the approved questions and answers. -->
           <template id="bloodwork-faq-item-template">
             <details class="bw-faq-item" name="bloodwork-faq">
@@ -2529,9 +2536,6 @@
               <div class="bw-faq-answer"><p data-bw-faq-answer></p></div>
             </details>
           </template>
-          <div class="bw-faq-actions" data-pp-reveal>
-            <a class="button bw-difference-cta" href="#bloodwork-pricing">Start now <span aria-hidden="true">&rarr;</span></a>
-          </div>
         </div>
       </section>
 
@@ -2583,7 +2587,7 @@
 
     <script src="script.js?v=20261130-site-reveal"></script>
     <script src="js/bloodwork-guide.js?v=20261212-compact-steps"></script>
-    <script src="js/bloodwork-pricing.js?v=20261212-panel-pages"></script>
+    <script src="js/bloodwork-pricing.js?v=20261213-tasso"></script>
   </body>
 </html>
 
