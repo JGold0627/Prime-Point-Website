@@ -1,6 +1,8 @@
 // Optional controls for the homepage's native, independently scrollable rails.
 (() => {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mouseHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const glideDuration = 720;
   const tolerance = 2;
 
   document.querySelectorAll('[data-home-collection]').forEach(section => {
@@ -85,12 +87,11 @@
 
       window.cancelAnimationFrame(glideFrame);
       destination = target;
-      // Allow intermediate positions during the glide, then restore native touch snapping.
+      // Allow intermediate positions during a button or wheel glide on snapping tracks.
       track.style.scrollSnapType = 'none';
       const startTime = performance.now();
-      const duration = 720;
       const step = now => {
-        const progress = Math.min(1, Math.max(0, (now - startTime) / duration));
+        const progress = Math.min(1, Math.max(0, (now - startTime) / glideDuration));
         const eased = progress * progress * (3 - 2 * progress);
         track.scrollTo({ left: start + (target - start) * eased, behavior: 'instant' });
         if (progress < 1) glideFrame = window.requestAnimationFrame(step);
@@ -99,18 +100,82 @@
       glideFrame = window.requestAnimationFrame(step);
     };
 
-    const move = direction => {
-      if (!cards.length) return;
+    const cardStride = () => {
+      if (!cards.length) return 0;
       const first = cards[0].getBoundingClientRect();
-      const stride = cards.length > 1
+      return cards.length > 1
         ? Math.abs(cards[1].getBoundingClientRect().left - first.left)
         : first.width;
-      scrollTo((destination ?? currentScroll()) + direction * stride);
+    };
+
+    const move = direction => {
+      // Measure one card plus its gap, even if the pointer stopped between cards.
+      scrollTo((destination ?? currentScroll()) + direction * cardStride());
     };
 
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     track.addEventListener('scroll', scheduleUpdate, { passive: true });
+
+    if (track.hasAttribute('data-collection-edge-scroll')) {
+      let direction = 0;
+      let timer;
+      let hoverFrame = 0;
+      const stopHover = () => {
+        if (!direction) return;
+        window.clearTimeout(timer);
+        window.cancelAnimationFrame(hoverFrame);
+        direction = 0;
+      };
+
+      const startHover = () => {
+        stopGlide();
+        const speed = Math.min(420, cardStride());
+        let left = currentScroll();
+        let lastTime = performance.now();
+        let velocity = 0;
+
+        // Keep fractional pixels across frames and ease up to speed only once.
+        const advance = now => {
+          const seconds = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
+          lastTime = now;
+          velocity += (speed - velocity) * (1 - Math.exp(-seconds * 14));
+          left += direction * velocity * seconds;
+          const maximum = maxScroll();
+          track.scrollTo({ left: Math.max(0, Math.min(maximum, left)), behavior: 'instant' });
+          if (direction > 0 ? left >= maximum : left <= 0) return stopHover();
+          hoverFrame = window.requestAnimationFrame(advance);
+        };
+        hoverFrame = window.requestAnimationFrame(advance);
+      };
+
+      // Include the narrow gutters outside the row, right up to the viewport edge.
+      document.addEventListener('pointermove', event => {
+        if (!mouseHover.matches || motion.matches || event.pointerType !== 'mouse' || event.buttons) return stopHover();
+        const width = document.documentElement.clientWidth;
+        const edge = Math.min(56, width * 0.04);
+        const side = event.clientX < edge ? -1 : event.clientX > width - edge ? 1 : 0;
+        if (!side || event.target.closest('a, button, .home-program-actions')) return stopHover();
+        const top = track.getBoundingClientRect().top;
+        if (event.clientY < top || event.clientY >= top + track.clientHeight) return stopHover();
+        if (side === direction) return;
+        stopHover();
+        direction = side;
+        timer = window.setTimeout(startHover, 160);
+      }, { passive: true });
+
+      document.documentElement.addEventListener('pointerleave', stopHover);
+      document.addEventListener('pointerdown', stopHover, { passive: true });
+      document.addEventListener('keydown', stopHover);
+      document.addEventListener('wheel', stopHover, { passive: true });
+      document.addEventListener('visibilitychange', stopHover);
+      window.addEventListener('scroll', stopHover, { passive: true });
+      window.addEventListener('resize', stopHover);
+      window.addEventListener('blur', stopHover);
+      mouseHover.addEventListener('change', stopHover);
+      motion.addEventListener('change', stopHover);
+    }
+
     if (wheelEnabled) {
       let wheelDistance = 0;
       let lastWheelTime = 0;

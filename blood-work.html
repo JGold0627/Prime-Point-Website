@@ -1940,10 +1940,10 @@
     }
   </style>
   <link rel="stylesheet" href="blood-work-buttons.css">
-  <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261128-video-outline">
-  <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261125-sun">
-  <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261130-site-reveal">
-  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261129-navy-selectors">
+  <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261211-tier-button">
+  <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261212-inline-comparison">
+  <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261212-tier-links">
+  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261212-tasso">
   <link rel="stylesheet" href="css/bloodwork-faq.css?v=20261129-peptide-type">
   <link rel="stylesheet" href="css/section-headings.css?v=2" />
 </head>
@@ -1954,62 +1954,254 @@
       <!-- Bloodwork uses the shared scroll reveal in script.js and global.css.
            Content fades in once; backgrounds and sticky cards keep their existing
            layout and remain visible while scrolling. -->
-      <section class="bw-intro bw-reference" id="top" aria-labelledby="bloodwork-hero-title">
-        <img class="bw-reference-media" src="assets/bloodwork/bloodwork-homepage-poster.jpg" width="1080" height="2048" alt="" aria-hidden="true" fetchpriority="high" decoding="async" draggable="false">
-        <video class="bw-reference-media bw-reference-video" id="bloodwork-hero-video" data-src="assets/bloodwork/Homepage%20Video.mp4" poster="assets/bloodwork/bloodwork-homepage-poster.jpg" width="2160" height="4096" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <section class="bw-intro" id="top" aria-labelledby="bloodwork-hero-title">
         <div class="bw-reference-main">
-          <div class="bw-reference-copy" data-pp-reveal="fade">
-            <h1 class="bw-reference-title" id="bloodwork-hero-title">Bloodwork</h1>
-            <p class="bw-reference-tagline">Your health, in focus</p>
+          <h1 class="bw-hero-title" id="bloodwork-hero-title" data-pp-reveal="fade">A clearer picture of your health starting at <span>$149</span></h1>
+          <div class="bw-hero-kit">
+            <img src="assets/bloodwork/bloodwork-womens-advanced-panel-holiday.webp" width="1254" height="1254"
+              alt="Prime Point Health Women’s Advanced Panel bloodwork kit" fetchpriority="high" />
           </div>
-          <div class="bw-reference-support" data-pp-reveal="fade">
-            <p class="bw-reference-description">Your health is more than just a number&mdash;get a clearer picture of what&rsquo;s happening within.</p>
-          </div>
-          <div class="bw-reference-actions" data-pp-reveal="fade">
-            <a class="bw-reference-primary" href="#bloodwork-pricing">Explore Different Tiers</a>
-            <p class="bw-reference-note">Biomarkers vary by Tier</p>
+          <div class="bw-reference-support">
+            <p class="bw-reference-description" data-pp-reveal="fade">Explore bloodwork panels and <br />Tasso at-home kits in one place.</p>
+            <div class="bw-reference-actions" data-pp-reveal="fade">
+              <a class="bw-reference-primary" href="#bloodwork-pricing" data-bw-start-basic>Explore Different Tiers</a>
+              <p class="bw-reference-note">Biomarkers vary by Tier</p>
+            </div>
           </div>
         </div>
       </section>
 
+      <section class="bw-guide" id="how-it-works" aria-labelledby="bloodwork-guide-title">
+        <div class="bw-guide-shell">
+          <header class="bw-guide-heading">
+            <div class="bw-ruled-title" data-pp-reveal>
+              <h2 class="bw-guide-title" id="bloodwork-guide-title">Your Step by Step <span>Guide</span></h2>
+            </div>
+            <div class="bw-guide-intro" data-pp-reveal>
+              <p>Understanding your health shouldn't be complicated, and we believe regular bloodwork is one of the most important steps you can take toward better health.</p>
+              <details class="bw-guide-disclosure">
+                <summary class="bw-guide-read-more">
+                  <span class="bw-guide-read-label">Read more</span>
+                  <span class="bw-guide-close-label">Read less</span>
+                  <span class="bw-guide-read-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="bw-guide-recommendations">
+                  <p>We encourage <strong>establishing a baseline</strong> before starting medication and checking in regularly, often every six months depending on <strong>your individual needs</strong>. It's not just about how you feel, but understanding what's happening inside your body and how your health or treatment may be affecting it.</p>
+                  <p>Being able to <strong>see your progress</strong>, recognize <strong>meaningful changes</strong>, and make <strong>informed decisions</strong> gives you the confidence to take control of your health. We're here to make that process simple, approachable, and worth looking forward to.</p>
+                </div>
+              </details>
+            </div>
+          </header>
+
+          <div class="bw-guide-navigation" role="group" aria-label="Bloodwork step navigation" data-pp-reveal="off" hidden>
+            <button type="button" data-bw-guide-prev aria-label="Previous step" aria-controls="bloodwork-guide-steps" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+            </button>
+            <span data-bw-guide-position aria-live="polite" aria-atomic="true">Step 1 of 3</span>
+            <button type="button" data-bw-guide-next aria-label="Next step" aria-controls="bloodwork-guide-steps">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </button>
+          </div>
+          <div class="bw-guide-stack" id="bloodwork-guide-steps" tabindex="0" role="region" aria-label="Bloodwork steps">
+            <article class="bw-guide-step" aria-labelledby="bloodwork-step-one-title">
+              <p class="bw-guide-step-label"><span>Step 1</span><i aria-hidden="true"></i><span>Schedule your tests</span></p>
+              <div class="bw-guide-step-copy" data-pp-reveal>
+                <h3 class="bw-guide-step-title" id="bloodwork-step-one-title">Start with your <span>baseline.</span></h3>
+                <p class="bw-guide-step-description">Choose the bloodwork panel that fits your needs. With options ranging from Basic to Comprehensive. Testing is available at Quest or at home, giving you the flexibility to select the setting that works best for you.</p>
+                <div class="bw-guide-panels">
+                  <details class="bw-guide-panel" name="bloodwork-panel-information">
+                    <summary><span>Basic Panel</span><span class="bw-guide-panel-icon" aria-hidden="true"></span></summary>
+                    <div class="bw-guide-panel-content">
+                      <p>Designed for routine health check-ins, with a focus on blood health, heart health, liver and kidney function, thyroid activity, blood sugar, and selected hormones.</p>
+                      <p>A starting point for establishing your baseline and tracking changes over time.</p>
+                    </div>
+                  </details>
+                  <details class="bw-guide-panel" name="bloodwork-panel-information">
+                    <summary><span class="bw-guide-panel-heading"><span>Advanced Panel</span><span class="bw-guide-panel-badge">Recommended</span></span><span class="bw-guide-panel-icon" aria-hidden="true"></span></summary>
+                    <div class="bw-guide-panel-content">
+                      <p>Includes everything in the Basic Panel, plus a deeper look at heart health, blood sugar regulation, hormone function, inflammation, and nutrient levels.</p>
+                      <p>Designed for those who want a more detailed understanding of how their body is functioning.</p>
+                    </div>
+                  </details>
+                  <details class="bw-guide-panel" name="bloodwork-panel-information">
+                    <summary><span>Comprehensive Panel</span><span class="bw-guide-panel-icon" aria-hidden="true"></span></summary>
+                    <div class="bw-guide-panel-content">
+                      <p>Our broadest blood work package yet, the Comprehensive Panel includes everything in the Advanced Panel, plus more detailed testing of liver and kidney function and nutritional balance.</p>
+                      <p>It offers a broader view of your body's key systems and how they are functioning.</p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <figure class="bw-guide-art bw-baseline-art" role="img" aria-label="A clearer starting point. 100+ biomarkers across our panel options. The beginning of your health journey." data-pp-reveal="off">
+                <div class="bw-guide-art-canvas" aria-hidden="true">
+                  <img class="bw-guide-track" src="assets/bloodwork/Pexels%201.jpg" alt="" width="3357" height="4476" loading="lazy" decoding="async" />
+                  <span class="bw-guide-art-label">A clearer starting point</span>
+                  <div class="bw-guide-stat">
+                    <span class="bw-guide-stat-number">100+</span>
+                    <span class="bw-guide-stat-name">Biomarkers</span>
+                    <span class="bw-guide-stat-detail">Across our panel options</span>
+                  </div>
+                  <div class="bw-guide-baseline">
+                    <span class="bw-guide-baseline-title">The beginning of your health journey</span>
+                  </div>
+                </div>
+              </figure>
+            </article>
+
+            <article class="bw-guide-step bw-guide-step--insights" id="get-insights" aria-labelledby="bloodwork-step-two-title">
+              <p class="bw-guide-step-label"><span>Step 2</span><i aria-hidden="true"></i><span>Get Insights</span></p>
+              <div class="bw-guide-step-copy" data-pp-reveal>
+                <h3 class="bw-guide-step-title" id="bloodwork-step-two-title">Review your <span>Results</span></h3>
+                <p class="bw-guide-step-description">Bring your results into focus. Explore the areas of your health covered by your panel, understand your starting point, and use your findings to guide a conversation with your provider.</p>
+                <ul class="bw-insights-benefits">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Review results across key areas of your health</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Prepare and review questions with your provider</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Discuss medication options based on your results.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Review current medications and whether dosage adjustments may be appropriate.</span></li>
+                </ul>
+                <a class="bw-guide-tiers" href="#bloodwork-pricing">Explore Bloodwork Tiers
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+                </a>
+              </div>
+
+              <figure class="bw-guide-art bw-insights-art" data-pp-reveal="fade">
+                <img class="bw-visit" src="assets/bloodwork/Pexels%202.jpg" width="3840" height="2160" alt="A clinician and patient reviewing bloodwork together on a video call." loading="lazy" />
+                <figcaption class="bw-callout">
+                  <label for="bw-marker">Sample results</label>
+                  <div class="bw-reading">
+                    <select id="bw-marker" aria-describedby="bw-reference-range" disabled>
+                      <option data-value="88" data-unit="mg/dL" data-low="70" data-high="99">Fasting glucose</option>
+                      <option data-value="108" data-unit="mg/dL" data-high="150">Triglycerides</option>
+                      <option data-value="7.2" data-unit="&micro;IU/mL" data-low="2.6" data-high="24.9">Insulin</option>
+                      <option data-value="2.1" data-unit="mIU/L" data-low="0.3" data-high="4.2">TSH</option>
+                      <option data-value="4.3" data-unit="g/dL" data-low="3.5" data-high="5.0">Albumin</option>
+                      <option data-value="560" data-unit="ng/L" data-low="180" data-high="914">Vitamin B12</option>
+                    </select>
+                    <output for="bw-marker"><span data-marker-value>88</span> <small data-marker-unit>mg/dL</small></output>
+                  </div>
+                  <div class="bw-range" aria-hidden="true"></div>
+                  <div class="bw-limits" id="bw-reference-range">Reference range <span data-marker-range>70&ndash;99</span></div>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article class="bw-guide-step bw-guide-step--progress" id="track-your-progress" aria-labelledby="bloodwork-step-three-title">
+              <p class="bw-guide-step-label"><span>Step 3</span><i aria-hidden="true"></i><span>Continuing Action</span></p>
+              <div class="bw-guide-step-copy" data-pp-reveal>
+                <h3 class="bw-guide-step-title" id="bloodwork-step-three-title">Track your <span>Progress</span></h3>
+                <p class="bw-guide-step-description">You're making progress! Repeat your bloodwork every six months to follow your body&rsquo;s changes, see trends over time, and track your achievements.</p>
+                <ul class="bw-insights-benefits">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Compare results with your baseline over time</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Reassess which medications remain appropriate as your health and goals evolve.</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Continue to take steps to feel your absolute best</span></li>
+                </ul>
+                <a class="bw-guide-tiers" href="#bloodwork-pricing">Explore Bloodwork Tiers
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+                </a>
+              </div>
+
+              <figure class="bw-guide-art bw-progress-art" data-pp-reveal="fade">
+                <img class="bw-progress-photo" src="assets/bloodwork/Pexels%203.jpg" width="2767" height="1533" alt="A person reviewing a glucose chart on their phone." loading="lazy" />
+                <figcaption class="bw-progress-canvas">
+                  <span class="bw-guide-art-label">A longer view of your health</span>
+                  <div class="bw-progress-timeline" role="radiogroup" aria-label="Illustrative check-in timeline">
+                    <label>
+                      <input type="radio" name="bw-check-in" value="baseline" />
+                      <span class="bw-progress-name">Baseline</span>
+                      <span class="bw-progress-stat">
+                        <span class="bw-progress-number">Day one</span>
+                        <span>Your first bloodwork results</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="radio" name="bw-check-in" value="month-6" checked />
+                      <span class="bw-progress-name">Month 6</span>
+                      <span class="bw-progress-stat">
+                        <span class="bw-progress-number">6 months</span>
+                        <span>Your next check-in</span>
+                      </span>
+                    </label>
+                    <label>
+                      <input type="radio" name="bw-check-in" value="ongoing" />
+                      <span class="bw-progress-name">Over time</span>
+                      <span class="bw-progress-stat">
+                        <span class="bw-progress-number">Every 6 months</span>
+                        <span>Compare results with your baseline</span>
+                      </span>
+                    </label>
+                  </div>
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section class="bw-pricing" id="bloodwork-pricing" aria-labelledby="bloodwork-pricing-title" data-bloodwork-pricing>
         <div class="bw-pricing-shell">
           <header class="bw-pricing-heading" data-pp-reveal>
-            <h2 class="bw-pricing-title" id="bloodwork-pricing-title">Panels and Pricing</h2>
+            <h2 class="bw-pricing-title bw-ruled-title" id="bloodwork-pricing-title">Panels and Pricing</h2>
             <p class="bw-pricing-intro">Explore bloodwork panels and Tasso at-home kits in one place.</p>
           </header>
-          <div class="bw-pricing-selector" data-pp-reveal="fade">
-            <div class="bw-pricing-mobile-field">
-              <label for="bloodwork-format-picker">Choose your preference</label>
-              <select class="bw-pricing-format-select" id="bloodwork-format-picker" data-bw-format-select aria-controls="bloodwork-pricing-lab bloodwork-pricing-tasso">
-                <option value="men">Men&rsquo;s Lab &amp; Mobile Panels</option>
-                <option value="women">Women&rsquo;s Lab &amp; Mobile Panels</option>
-                <option value="tasso">At-Home Bloodwork</option>
-              </select>
-            </div>
-            <div class="bw-pricing-formats" role="group" aria-label="Testing format">
-              <button class="bw-pricing-format" type="button" data-bw-format="men" aria-pressed="true" aria-controls="bloodwork-pricing-lab">Men&rsquo;s Lab &amp; Mobile Panels</button>
-              <button class="bw-pricing-format" type="button" data-bw-format="women" aria-pressed="false" aria-controls="bloodwork-pricing-lab">Women&rsquo;s Lab &amp; Mobile Panels</button>
-              <button class="bw-pricing-format" type="button" data-bw-format="tasso" aria-pressed="false" aria-controls="bloodwork-pricing-tasso">At-Home Bloodwork</button>
-            </div>
-            <div class="bw-pricing-studio" id="bloodwork-pricing-lab" data-bw-format-panel="lab" role="region" aria-label="Men&rsquo;s Lab &amp; Mobile Panels">
-              <div class="bw-pricing-mobile-field">
-                <label for="bloodwork-tier-picker">Choose your Tier</label>
-                <select id="bloodwork-tier-picker" data-bw-tier-select aria-controls="bloodwork-pricing-basic bloodwork-pricing-advanced bloodwork-pricing-comprehensive">
-                  <option value="basic">Basic</option>
-                  <option value="advanced" selected>Advanced &mdash; Recommended</option>
-                  <option value="comprehensive">Comprehensive</option>
-                </select>
+          <div class="bw-pricing-selector" data-pp-reveal="off">
+            <div class="bw-browser">
+              <div class="bw-pricing-formats" role="group" aria-label="Testing format">
+                <button type="button" data-bw-format="men" aria-pressed="true">Men&rsquo;s<span> Lab &amp; Mobile Panels</span></button>
+                <button type="button" data-bw-format="women" aria-pressed="false">Women&rsquo;s<span> Lab &amp; Mobile Panels</span></button>
+                <button type="button" data-bw-format="tasso" aria-pressed="false">At-Home<span> Bloodwork</span></button>
               </div>
-              <div class="bw-pricing-tiers" role="group" aria-label="Choose a bloodwork panel">
-                <button class="bw-pricing-tier" type="button" data-bw-tier="basic" aria-pressed="false" aria-controls="bloodwork-pricing-basic">Basic</button>
-                <button class="bw-pricing-tier" type="button" data-bw-tier="advanced" aria-pressed="true" aria-controls="bloodwork-pricing-advanced">Advanced<small>Recommended</small></button>
-                <button class="bw-pricing-tier" type="button" data-bw-tier="comprehensive" aria-pressed="false" aria-controls="bloodwork-pricing-comprehensive">Comprehensive</button>
+              <div class="bw-lineup" role="group" aria-label="Bloodwork kits">
+                <button type="button" class="bw-box" data-bw-tier="basic" data-position="left" aria-controls="bloodwork-details">
+                  <span class="bw-case">
+                    <span class="bw-lid">
+                      <img data-bw-kit="men" src="assets/bloodwork/bloodwork-mens-basic-panel.webp" alt="" width="1200" height="1200" loading="lazy" />
+                      <img data-bw-kit="women" src="assets/bloodwork/bloodwork-womens-basic-panel.webp" alt="" width="1200" height="1200" loading="lazy" hidden />
+                    </span>
+                  </span>
+                  <span class="bw-caption">From $149</span>
+                </button>
+                <button type="button" class="bw-box" data-bw-tier="advanced" data-position="center" aria-controls="bloodwork-details">
+                  <span class="bw-case">
+                    <span class="bw-lid">
+                      <img data-bw-kit="men" src="assets/bloodwork/bloodwork-mens-advanced-panel.webp" alt="" width="1200" height="1200" loading="lazy" />
+                      <img data-bw-kit="women" src="assets/bloodwork/bloodwork-womens-advanced-panel.webp" alt="" width="1200" height="1200" loading="lazy" hidden />
+                    </span>
+                  </span>
+                  <span class="bw-caption">From $299</span>
+                </button>
+                <button type="button" class="bw-box" data-bw-tier="comprehensive" data-position="right" aria-controls="bloodwork-details">
+                  <span class="bw-case">
+                    <span class="bw-lid">
+                      <img data-bw-kit="men" src="assets/bloodwork/bloodwork-mens-comprehensive-panel.webp" alt="" width="1200" height="1200" loading="lazy" />
+                      <img data-bw-kit="women" src="assets/bloodwork/bloodwork-womens-comprehensive-panel.webp" alt="" width="1200" height="1200" loading="lazy" hidden />
+                    </span>
+                  </span>
+                  <span class="bw-caption">From $379</span>
+                </button>
+                <button type="button" class="bw-box" data-bw-tier="tasso" data-position="center" aria-controls="bloodwork-details" disabled hidden>
+                  <span class="bw-case"><span class="bw-lid"><img src="assets/bloodwork/bloodwork-at-home-collection-kit.webp" alt="" width="1200" height="1200" loading="lazy" /></span></span>
+                  <span class="bw-caption">Tasso at-home kits</span>
+                </button>
               </div>
-              <div class="bw-pricing-card-nav" role="group" aria-label="Panel cards" data-bw-card-nav hidden>
-                <button type="button" data-bw-card="pricing" aria-pressed="true"><span aria-hidden="true">&larr;</span> Pricing</button>
-                <button type="button" data-bw-card="tests" aria-pressed="false">Included tests <span aria-hidden="true">&rarr;</span></button>
+              <div class="bw-box-actions">
+                <button class="bw-step" type="button" data-bw-step="-1" aria-label="Previous panel">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                </button>
+                <button class="bw-learn" type="button" aria-controls="bloodwork-details"><span data-bw-learn-label>Learn more</span> <span aria-hidden="true">+</span></button>
+                <button class="bw-step" type="button" data-bw-step="1" aria-label="Next panel">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </button>
+              </div>
+              <span class="bw-selection" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <div class="bw-details" id="bloodwork-details" hidden>
+              <div class="bw-details-bar">
+                <button type="button" class="bw-back">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                  Back to panels
+                </button>
+                <img src="assets/brand/commitment-monogram.svg" width="40" height="40" alt="" />
               </div>
               <article class="bw-pricing-offer" id="bloodwork-pricing-basic" aria-labelledby="bloodwork-basic-title" data-bw-offer="basic" data-name="Basic Panel" data-quest="149" data-women-quest="159" data-mobile="229" hidden>
                 <div class="bw-pricing-copy">
@@ -2056,9 +2248,10 @@
                     <li><span class="bw-pricing-check" aria-hidden="true">&check;</span><span><strong>Clear panel details:</strong> Explore the included tests and markers.</span></li>
                     <li><span class="bw-pricing-check" aria-hidden="true">&check;</span><span><strong>Informed next steps:</strong> Review your results and questions with your provider.</span></li>
                   </ul>
+                  <a class="bw-contact" href="contact.html" data-men-quest-url="https://start.joinprimepoint.com/prime-point-basic-men-s-panel-quest-online-visit" data-women-quest-url="https://start.joinprimepoint.com/prime-point-basic-women-s-panel-quest-online-visit">Start Now <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </article>
-              <article class="bw-pricing-offer" id="bloodwork-pricing-advanced" aria-labelledby="bloodwork-advanced-title" data-bw-offer="advanced" data-name="Advanced Panel" data-quest="299" data-mobile="389">
+              <article class="bw-pricing-offer" id="bloodwork-pricing-advanced" aria-labelledby="bloodwork-advanced-title" data-bw-offer="advanced" data-name="Advanced Panel" data-quest="299" data-mobile="389" hidden>
                 <div class="bw-pricing-copy">
                   <h3 id="bloodwork-advanced-title"><span data-bw-audience>Men&rsquo;s</span> Advanced <span>Panel</span></h3>
                   <p class="bw-pricing-description">Everything in Basic, plus a closer look at heart health, blood sugar regulation, hormones, inflammation, and nutrients.</p>
@@ -2115,6 +2308,7 @@
                     <li><span class="bw-pricing-check" aria-hidden="true">&check;</span><span><strong>Clear panel details:</strong> Explore the included tests and markers.</span></li>
                     <li><span class="bw-pricing-check" aria-hidden="true">&check;</span><span><strong>Informed next steps:</strong> Review your results and questions with your provider.</span></li>
                   </ul>
+                  <a class="bw-contact" href="contact.html" data-men-quest-url="https://start.joinprimepoint.com/prime-point-advanced-men-s-panel-quest-online-visit" data-women-quest-url="https://start.joinprimepoint.com/prime-point-advanced-women-s-panel-quest-online-visit">Start Now <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </article>
               <article class="bw-pricing-offer" id="bloodwork-pricing-comprehensive" aria-labelledby="bloodwork-comprehensive-title" data-bw-offer="comprehensive" data-name="Comprehensive Panel" data-quest="379" data-mobile="459" hidden>
@@ -2178,234 +2372,20 @@
                     <li><span class="bw-pricing-check" aria-hidden="true">&check;</span><span><strong>Clear panel details:</strong> Explore the included tests and markers.</span></li>
                     <li><span class="bw-pricing-check" aria-hidden="true">&check;</span><span><strong>Informed next steps:</strong> Review your results and questions with your provider.</span></li>
                   </ul>
+                  <a class="bw-contact" href="contact.html" data-men-quest-url="https://start.joinprimepoint.com/prime-point-comprehensive-longevity-men-s-panel-quest-online-visit" data-women-quest-url="https://start.joinprimepoint.com/prime-point-comprehensive-longevity-women-s-panel-quest-online-visit">Start Now <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </article>
-            </div>
-            <div class="bw-pricing-studio" id="bloodwork-pricing-tasso" data-bw-format-panel="tasso" hidden>
-              <div class="bw-pricing-kit">
+              <article class="bw-pricing-kit" id="bloodwork-pricing-tasso" data-bw-offer="tasso" data-name="Tasso at-home kits" aria-labelledby="bloodwork-tasso-title" hidden>
                 <div class="bw-pricing-copy">
-                  <h3>Tasso<br /><span>at-home kits</span></h3>
+                  <h3 id="bloodwork-tasso-title">Tasso <span>at-home kits</span></h3>
                   <p class="bw-pricing-description">Explore kit options and choose based on the tests included.</p>
                 </div>
                 <div class="bw-pricing-purchase bw-pricing-kit-details">
                   <h4>Explore at-home testing</h4>
                   <p><a href="contact.html">Contact us</a> about kit options, included tests, and pricing.</p>
                 </div>
-              </div>
+              </article>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="bw-guide" id="how-it-works" aria-labelledby="bloodwork-guide-title">
-        <div class="bw-guide-shell">
-          <header class="bw-guide-heading">
-            <div data-pp-reveal>
-              <h2 class="bw-guide-title" id="bloodwork-guide-title">Your Step by Step <span>Guide</span></h2>
-            </div>
-            <div class="bw-guide-intro" data-pp-reveal>
-              <p>Understanding your health shouldn't be complicated, and we believe regular bloodwork is one of the most important steps you can take toward better health.</p>
-              <details class="bw-guide-disclosure">
-                <summary class="bw-guide-read-more">
-                  <span class="bw-guide-read-label">Read more</span>
-                  <span class="bw-guide-close-label">Read less</span>
-                  <span class="bw-guide-read-icon" aria-hidden="true"></span>
-                </summary>
-                <div class="bw-guide-recommendations">
-                  <p>We encourage <strong>establishing a baseline</strong> before starting medication and checking in regularly, often every six months depending on <strong>your individual needs</strong>. It's not just about how you feel, but understanding what's happening inside your body and how your health or treatment may be affecting it.</p>
-                  <p>Being able to <strong>see your progress</strong>, recognize <strong>meaningful changes</strong>, and make <strong>informed decisions</strong> gives you the confidence to take control of your health. We're here to make that process simple, approachable, and worth looking forward to.</p>
-                </div>
-              </details>
-            </div>
-          </header>
-
-          <div class="bw-guide-navigation" role="group" aria-label="Bloodwork step navigation" data-pp-reveal="off" hidden>
-            <button type="button" data-bw-guide-prev aria-label="Previous step" aria-controls="bloodwork-guide-steps" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-            </button>
-            <span data-bw-guide-position aria-live="polite" aria-atomic="true">Step 1 of 3</span>
-            <button type="button" data-bw-guide-next aria-label="Next step" aria-controls="bloodwork-guide-steps">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-            </button>
-          </div>
-          <div class="bw-guide-stack" id="bloodwork-guide-steps" tabindex="0" role="region" aria-label="Bloodwork steps">
-            <article class="bw-guide-step" aria-labelledby="bloodwork-step-one-title">
-              <p class="bw-guide-step-label"><span>Step 1</span><i aria-hidden="true"></i><span>Schedule your tests</span></p>
-              <div class="bw-guide-step-copy" data-pp-reveal>
-                <h3 class="bw-guide-step-title" id="bloodwork-step-one-title">Start with your <span>baseline.</span></h3>
-                <p class="bw-guide-step-description">Choose the bloodwork panel that fits your needs. With options ranging from Basic to Comprehensive. Testing is available at Quest or at home, giving you the flexibility to select the setting that works best for you.</p>
-                <div class="bw-guide-panels">
-                  <details class="bw-guide-panel" name="bloodwork-panel-information">
-                    <summary><span>Basic Panel</span><span class="bw-guide-panel-icon" aria-hidden="true"></span></summary>
-                    <div class="bw-guide-panel-content">
-                      <p>Designed for routine health check-ins, with a focus on blood health, heart health, liver and kidney function, thyroid activity, blood sugar, and selected hormones. A starting point for establishing your baseline and tracking changes over time.</p>
-                    </div>
-                  </details>
-                  <details class="bw-guide-panel" name="bloodwork-panel-information">
-                    <summary><span class="bw-guide-panel-heading"><span>Advanced Panel</span><span class="bw-guide-panel-badge">Recommended</span></span><span class="bw-guide-panel-icon" aria-hidden="true"></span></summary>
-                    <div class="bw-guide-panel-content">
-                      <p>Includes everything in the Basic Panel, plus a deeper look at heart health, blood sugar regulation, hormone function, inflammation, and nutrient levels. Designed for those who want a more detailed understanding of how their body is functioning.</p>
-                    </div>
-                  </details>
-                  <details class="bw-guide-panel" name="bloodwork-panel-information">
-                    <summary><span>Comprehensive Panel</span><span class="bw-guide-panel-icon" aria-hidden="true"></span></summary>
-                    <div class="bw-guide-panel-content">
-                      <p>Our broadest blood work package yet, the Comprehensive Panel includes everything in the Advanced Panel, plus more detailed testing of liver and kidney function and nutritional balance. It offers a broader view of your body's key systems and how they are functioning.</p>
-                    </div>
-                  </details>
-                </div>
-              </div>
-
-              <figure class="bw-guide-art" role="img" aria-label="100+ biomarkers available across panel options. Your baseline: a starting point for understanding changes over time." data-pp-reveal="fade">
-                <div class="bw-guide-art-canvas" aria-hidden="true">
-                  <svg class="bw-guide-art-waves" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" fill="none">
-                    <g stroke="#c4a46a" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round">
-                      <path d="M402 105C530 128 568 9 738 24"/>
-                      <path d="M419 129C552 149 587 34 742 50"/>
-                      <path d="M-24 402C39 532 151 568 306 608"/>
-                      <path d="M-28 431C35 552 141 592 271 624"/>
-                    </g>
-                  </svg>
-                  <span class="bw-guide-art-label">A clearer starting point</span>
-                  <div class="bw-guide-stat">
-                    <span class="bw-guide-stat-number">100+</span>
-                    <span class="bw-guide-stat-name">Biomarkers</span>
-                    <span class="bw-guide-stat-detail">Across our panel options</span>
-                  </div>
-                  <div class="bw-guide-baseline">
-                    <span class="bw-guide-baseline-line"></span>
-                    <span class="bw-guide-baseline-point"></span>
-                    <span class="bw-guide-baseline-title">Your baseline</span>
-                    <span class="bw-guide-baseline-caption">The beginning of your health story</span>
-                  </div>
-                </div>
-              </figure>
-              <a class="button bw-guide-cta" href="#bloodwork-pricing">
-                Start Now <span class="bw-guide-cta-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </article>
-
-            <article class="bw-guide-step bw-guide-step--insights" id="get-insights" aria-labelledby="bloodwork-step-two-title">
-              <p class="bw-guide-step-label"><span>Step 2</span><i aria-hidden="true"></i><span>Get Insights</span></p>
-              <div class="bw-guide-step-copy" data-pp-reveal>
-                <h3 class="bw-guide-step-title" id="bloodwork-step-two-title">Review your <span>Results</span></h3>
-                <p class="bw-guide-step-description">Bring your results into focus. Explore the areas of your health covered by your panel, understand your starting point, and use your findings to guide a conversation with your provider.</p>
-                <ul class="bw-insights-benefits">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Review results across key areas of your health</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Prepare and review questions with your provider</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Discuss medication options based on your results.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Review current medications and whether dosage adjustments may be appropriate.</span></li>
-                </ul>
-              </div>
-
-              <figure class="bw-guide-art bw-insights-art" role="img" aria-label="Illustrative biomarker report with an overview of heart health, metabolic health, hormones, thyroid, liver and kidneys, and nutrient status." data-pp-reveal="fade">
-                <div class="bw-insights-canvas" aria-hidden="true">
-                  <svg class="bw-insights-waves" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" fill="none">
-                    <g stroke="#c4a46a" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round">
-                      <path d="M402 105C530 128 568 9 738 24"/>
-                      <path d="M419 129C552 149 587 34 742 50"/>
-                      <path d="M-24 402C39 532 151 568 306 608"/>
-                      <path d="M-28 431C35 552 141 592 271 624"/>
-                    </g>
-                  </svg>
-                  <span class="bw-insights-art-label">Your health, in focus</span>
-                  <div class="bw-insights-report">
-                    <span class="bw-insights-report-title">Health overview</span>
-                    <div class="bw-insights-report-rows">
-                      <div class="bw-insights-report-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-                        <span>Heart health</span>
-                        <span class="bw-insights-report-line"></span>
-                      </div>
-                      <div class="bw-insights-report-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-8 12h6l-1 8 9-12h-6l1-8Z"/></svg>
-                        <span>Metabolic health</span>
-                        <span class="bw-insights-report-line"></span>
-                      </div>
-                      <div class="bw-insights-report-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3m4 4 3 3m0-10-3 3m-4 4-3 3"/></svg>
-                        <span>Hormones</span>
-                        <span class="bw-insights-report-line"></span>
-                      </div>
-                      <div class="bw-insights-report-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C7 2 3 6 4 12c1 6 5 8 8 3 3 5 7 3 8-3 1-6-3-10-8-4Z"/><path d="M12 8v7"/></svg>
-                        <span>Thyroid</span>
-                        <span class="bw-insights-report-line"></span>
-                      </div>
-                      <div class="bw-insights-report-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C8 2 3 5 3 11s5 10 9 5V7Zm0 0c4-5 9-2 9 4s-5 10-9 5"/></svg>
-                        <span>Liver &amp; kidneys</span>
-                        <span class="bw-insights-report-line"></span>
-                      </div>
-                      <div class="bw-insights-report-row">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3C9 2 3 7 4 14c1 7 11 7 14 1 2-4 2-8 2-12Z"/><path d="M3 22 16 8"/></svg>
-                        <span>Nutrient status</span>
-                        <span class="bw-insights-report-line"></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="bw-insights-results">
-                    <span class="bw-insights-results-label">Biomarkers</span>
-                    <div class="bw-insights-ring">
-                      <svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="87" stroke="#e8dcc5" stroke-width="5"/><path d="M56.5 175.34a87 87 0 1 1 108.15-17.1" stroke="#b08a43" stroke-width="6" stroke-linecap="round"/></svg>
-                      <span>Your<br>results</span>
-                    </div>
-                    <span class="bw-insights-results-caption">A clearer picture</span>
-                    <span class="bw-insights-results-rule"></span>
-                  </div>
-                  <span class="bw-insights-art-note">Illustrative report</span>
-                </div>
-              </figure>
-              <a class="button bw-guide-cta" href="#bloodwork-pricing">
-                Start Now <span class="bw-guide-cta-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </article>
-
-            <article class="bw-guide-step bw-guide-step--progress" id="track-your-progress" aria-labelledby="bloodwork-step-three-title">
-              <p class="bw-guide-step-label"><span>Step 3</span><i aria-hidden="true"></i><span>Continuing Action</span></p>
-              <div class="bw-guide-step-copy" data-pp-reveal>
-                <h3 class="bw-guide-step-title" id="bloodwork-step-three-title">Track your <span>Progress</span></h3>
-                <p class="bw-guide-step-description">You're making progress! Repeat your bloodwork every six months to follow your body&rsquo;s changes, see trends over time, and track your achievements.</p>
-                <ul class="bw-insights-benefits">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Compare results with your baseline over time</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Reassess which medications remain appropriate as your health and goals evolve.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Continue to take steps to feel your absolute best</span></li>
-                </ul>
-              </div>
-
-              <figure class="bw-guide-art bw-progress-art" role="img" aria-label="An illustrative progress timeline from your baseline to a six-month check-in and ongoing tracking." data-pp-reveal="fade">
-                <div class="bw-progress-canvas" aria-hidden="true">
-                  <svg class="bw-progress-waves" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" fill="none">
-                    <g stroke="#c4a46a" stroke-opacity="0.42" stroke-width="1.2" stroke-linecap="round">
-                      <path d="M402 105C530 128 568 9 738 24"/>
-                      <path d="M419 129C552 149 587 34 742 50"/>
-                      <path d="M-24 402C39 532 151 568 306 608"/>
-                      <path d="M-28 431C35 552 141 592 271 624"/>
-                    </g>
-                    <path d="M80 382C190 270 270 410 360 334S540 342 640 212" stroke="#ac8b4b" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
-                    <g fill="#b89550" fill-opacity="0.08" stroke="#b89550" stroke-opacity="0.45">
-                      <circle cx="80" cy="382" r="18"/><circle cx="640" cy="212" r="18"/>
-                    </g>
-                    <g fill="#a17a36"><circle cx="80" cy="382" r="6"/><circle cx="640" cy="212" r="6"/></g>
-                  </svg>
-                  <span class="bw-progress-art-label">A longer view of your health</span>
-                  <div class="bw-progress-stat">
-                    <span class="bw-progress-number">6</span>
-                    <span class="bw-progress-unit">Months</span>
-                    <span class="bw-progress-detail">Your next check-in</span>
-                  </div>
-                  <div class="bw-progress-timeline">
-                    <span>Baseline</span>
-                    <span class="bw-progress-current">Month 6</span>
-                    <span>Over time</span>
-                  </div>
-                  <span class="bw-progress-art-note">Illustrative timeline</span>
-                </div>
-              </figure>
-              <a class="button bw-guide-cta" href="#bloodwork-pricing">
-                Start Now <span class="bw-guide-cta-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </article>
           </div>
         </div>
       </section>
@@ -2414,78 +2394,84 @@
       <section class="bw-difference" id="why-were-different" aria-labelledby="bloodwork-difference-title">
         <div class="bw-difference-shell">
           <header class="bw-difference-heading" data-pp-reveal>
-            <h2 class="bw-difference-title" id="bloodwork-difference-title">Not Your Average <span>Checkup</span></h2>
+            <h2 class="bw-difference-title" id="bloodwork-difference-title">Not Your <span>Average Checkup</span></h2>
+            <p>Start with the essentials or take a closer look at your heart health, hormones, and metabolism. Review your results with your provider to plan your next steps.</p>
+            <a class="bw-difference-panels" href="#bloodwork-pricing">Explore panels
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+            </a>
           </header>
-          <div class="bw-difference-comparison" data-pp-reveal="fade">
-            <table class="bw-difference-table" aria-describedby="bloodwork-difference-note">
-              <caption class="bw-difference-sr-only">Prime Point Health bloodwork and standard checkup testing options</caption>
-              <colgroup>
-                <col class="bw-difference-feature-col">
-                <col class="bw-difference-provider-col">
-                <col class="bw-difference-provider-col">
-              </colgroup>
-              <thead>
-                <tr>
-                  <th scope="col"><span class="bw-difference-sr-only">Care and testing</span></th>
-                  <th scope="col"><span class="bw-difference-brand"><span class="bw-difference-brand-mark" aria-hidden="true"><img src="assets/brand/Logo V2.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span><span class="bw-difference-brand-name">Prime Point Health</span></span></th>
-                  <th scope="col">Standard checkup</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Lab testing on your schedule</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by provider</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Personalized action plan</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by provider</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Upload past results</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by practice</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">No insurance needed</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by practice</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Hormones &amp; fertility testing</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Heavy metal &amp; toxin testing</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Metabolic &amp; pancreatic testing</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Heart testing beyond cholesterol</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Nutrient/<wbr>electrolyte testing</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Thyroid testing</th>
-                  <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
-                  <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
-                </tr>
-              </tbody>
-            </table>
+
+          <div id="bloodwork-comparison" data-pp-reveal="fade">
+            <div class="bw-difference-comparison">
+              <table class="bw-difference-table">
+                <caption class="bw-difference-sr-only">Prime Point Health bloodwork and standard checkup testing options</caption>
+                <colgroup>
+                  <col class="bw-difference-feature-col">
+                  <col class="bw-difference-provider-col">
+                  <col class="bw-difference-provider-col">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="bw-difference-sr-only">Care and testing</span></th>
+                    <th scope="col"><span class="bw-difference-brand"><span class="bw-difference-brand-mark" aria-hidden="true"><img src="assets/brand/Logo V2.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span><span class="bw-difference-brand-name">Prime Point Health</span></span></th>
+                    <th scope="col">Standard checkup</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Lab testing on your schedule</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by provider</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Personalized action plan</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by provider</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Upload past results</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by practice</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">No insurance needed</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by practice</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hormones &amp; fertility testing</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Heavy metal &amp; toxin testing</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Metabolic &amp; pancreatic testing</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Heart testing beyond cholesterol</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nutrient/<wbr>electrolyte testing</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Thyroid testing</th>
+                    <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
+                    <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <p class="bw-difference-note" data-pp-reveal id="bloodwork-difference-note">Testing varies by panel. Standard checkup services depend on your provider and individual needs.</p>
         </div>
       </section>
 
@@ -2593,9 +2579,8 @@
 
 
     <script src="script.js?v=20261130-site-reveal"></script>
-    <script src="js/bloodwork-hero.js?v=2"></script>
-    <script src="js/bloodwork-guide.js?v=6"></script>
-    <script src="js/bloodwork-pricing.js?v=20261130-panel-links"></script>
+    <script src="js/bloodwork-guide.js?v=20261212-compact-steps"></script>
+    <script src="js/bloodwork-pricing.js?v=20261212-tier-links"></script>
   </body>
 </html>
 

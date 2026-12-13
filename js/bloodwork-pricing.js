@@ -2,175 +2,200 @@
   const root = document.querySelector('[data-bloodwork-pricing]');
   if (!root) return;
 
-  const formatButtons = [...root.querySelectorAll('[data-bw-format]')];
-  const formatSelect = root.querySelector('[data-bw-format-select]');
-  const formatPanels = [...root.querySelectorAll('[data-bw-format-panel]')];
-  const tierButtons = [...root.querySelectorAll('[data-bw-tier]')];
-  const tierSelect = root.querySelector('[data-bw-tier-select]');
-  const offers = [...root.querySelectorAll('[data-bw-offer]')];
-  const cardNav = root.querySelector('[data-bw-card-nav]');
-  const cardButtons = [...root.querySelectorAll('[data-bw-card]')];
-  const compactCards = window.matchMedia('(max-width: 900px)');
+  const stage = root.querySelector('.bw-pricing-selector');
+  const browser = stage.querySelector('.bw-browser');
+  const lineup = browser.querySelector('.bw-lineup');
+  const learn = browser.querySelector('.bw-learn');
+  const status = browser.querySelector('.bw-selection');
+  const details = stage.querySelector('.bw-details');
+  const back = details.querySelector('.bw-back');
+  const formats = browser.querySelectorAll('[data-bw-format]');
+  const steps = browser.querySelectorAll('[data-bw-step]');
+  const boxes = [...lineup.querySelectorAll('[data-bw-tier]')];
+  const offers = new Map([...details.querySelectorAll('[data-bw-offer]')].map(offer => [offer.dataset.bwOffer, offer]));
+  const tiers = boxes.map(box => box.dataset.bwTier).filter(tier => tier !== 'tasso');
+  const photos = lineup.querySelectorAll('[data-bw-kit]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const audiences = { men: 'Men\u2019s', women: 'Women\u2019s' };
-  let currentAudience = 'men';
-  const labels = { quest: 'Quest', mobile: 'Mobile Phlebotomy' };
-  const notes = {
-    quest: 'Collection at a Quest location.',
-    mobile: 'Blood collection by a mobile phlebotomist.'
-  };
-  const money = amount => new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD', maximumFractionDigits: 0
-  }).format(amount);
+  const audiences = { men: 'Men’s', women: 'Women’s' };
+  const notes = { quest: 'Collection at a Quest location.', mobile: 'Blood collection by a mobile phlebotomist.' };
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  let format = 'men';
+  let tier = 'advanced';
+  let opening = [];
 
-  const activeOffer = () => offers.find(offer => !offer.hidden);
-
-  function updateCardView(offer = activeOffer()) {
-    if (!offer || !compactCards.matches || !offer.clientWidth) return;
-    const maxScroll = offer.scrollWidth - offer.clientWidth;
-    const showingTests = maxScroll > 0 && offer.scrollLeft > maxScroll / 2;
-    const purchase = offer.querySelector('.bw-pricing-purchase');
-    // Keep both cards level with pricing; long marker lists scroll inside the details card.
-    const trackStyle = getComputedStyle(offer);
-    const height = purchase.offsetHeight +
-      parseFloat(trackStyle.paddingTop) + parseFloat(trackStyle.paddingBottom);
-    offer.style.setProperty('--bw-card-height', `${purchase.offsetHeight}px`);
-    offer.style.setProperty('--bw-card-track-height', `${Math.ceil(height)}px`);
-    offer.querySelector('.bw-pricing-marker-list').setAttribute('tabindex', showingTests ? '0' : '-1');
-    cardButtons.forEach(button => {
-      const testsButton = button.dataset.bwCard === 'tests';
-      button.setAttribute('aria-pressed', String(testsButton === showingTests));
-      button.setAttribute('aria-controls', `${offer.id}-${testsButton ? 'tests' : 'pricing'}`);
-    });
-  }
-
-  function resetCardView() {
-    const offer = activeOffer();
-    if (!offer) return;
-    offer.scrollLeft = 0;
-    offer.querySelector('.bw-pricing-marker-list').scrollTop = 0;
-    requestAnimationFrame(() => updateCardView(offer));
-  }
-
-  function goToCard(tests) {
-    const offer = activeOffer();
-    if (!offer || !compactCards.matches) return;
-    offer.scrollTo({
-      left: tests ? offer.scrollWidth - offer.clientWidth : 0,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth'
-    });
-  }
-
-  function setCardLayout() {
-    if (cardNav) cardNav.hidden = !compactCards.matches;
-    offers.forEach(offer => {
-      const markers = offer.querySelector('.bw-pricing-marker-list');
-      if (compactCards.matches) {
-        offer.setAttribute('tabindex', '0');
-        markers.setAttribute('tabindex', '-1');
-      }
-      else {
-        offer.removeAttribute('tabindex');
-        markers.removeAttribute('tabindex');
-        offer.style.removeProperty('--bw-card-height');
-        offer.style.removeProperty('--bw-card-track-height');
-      }
-    });
-    resetCardView();
-  }
-
-  function showFormat(format) {
-    if (!formatButtons.some(button => button.dataset.bwFormat === format)) return;
-    if (formatSelect) formatSelect.value = format;
-    const target = format === 'tasso' ? 'tasso' : 'lab';
-    if (Object.hasOwn(audiences, format)) currentAudience = format;
-    formatButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bwFormat === format)));
-    formatPanels.forEach(panel => {
-      panel.hidden = panel.dataset.bwFormatPanel !== target;
-      if (panel.dataset.bwFormatPanel === 'lab') {
-        panel.setAttribute('aria-label', `${audiences[currentAudience]} Lab & Mobile Panels`);
-      }
-    });
-    offers.forEach(updateOffer);
-    resetCardView();
-  }
-
-  function showTier(tier) {
-    if (!offers.some(offer => offer.dataset.bwOffer === tier)) return;
-    if (tierSelect) tierSelect.value = tier;
-    tierButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bwTier === tier)));
-    offers.forEach(offer => { offer.hidden = offer.dataset.bwOffer !== tier; });
-    resetCardView();
+  function price(offer, method) {
+    const value = offer.getAttribute(`data-${format}-${method}`) ?? offer.dataset[method];
+    return money.format(Number(value));
   }
 
   function updateOffer(offer) {
     const method = offer.querySelector('[data-bw-collection]').value;
-    const amount = Number(offer.getAttribute(`data-${currentAudience}-${method}`) ?? offer.dataset[method]);
-    if (!Object.hasOwn(labels, method) || !Number.isFinite(amount)) return;
-    offer.querySelector('[data-bw-price]').textContent = money(amount);
+    const startLink = offer.querySelector('.bw-contact');
+    startLink.href = startLink.getAttribute(`data-${format}-${method}-url`) || 'contact.html';
+    offer.querySelector('[data-bw-price]').textContent = price(offer, method);
     offer.querySelector('[data-bw-method-note]').textContent = notes[method];
-    const audience = audiences[currentAudience];
-    offer.querySelector('[data-bw-audience]').textContent = audience;
+    offer.querySelector('[data-bw-audience]').textContent = audiences[format];
     offer.querySelectorAll('[data-bw-marker-audience]').forEach(marker => {
-      marker.hidden = marker.dataset.bwMarkerAudience !== currentAudience;
+      marker.hidden = marker.dataset.bwMarkerAudience !== format;
     });
-    const name = `${audience} ${offer.dataset.name}`;
-    offer.querySelector('[data-bw-choose]')?.setAttribute('aria-label', `Choose ${name}, ${labels[method]}, ${money(amount)}`);
   }
 
-  formatButtons.forEach(button => button.addEventListener('click', () => showFormat(button.dataset.bwFormat)));
-  formatSelect?.addEventListener('change', () => showFormat(formatSelect.value));
-  tierButtons.forEach(button => button.addEventListener('click', () => showTier(button.dataset.bwTier)));
-  tierSelect?.addEventListener('change', () => showTier(tierSelect.value));
+  function render() {
+    const home = format === 'tasso';
+    const current = home ? 'tasso' : tier;
+    const next = tiers[(tiers.indexOf(tier) + 1) % tiers.length];
+    stage.dataset.panel = current;
+    formats.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bwFormat === format)));
+    photos.forEach(img => { img.hidden = img.dataset.bwKit !== format; });
+    steps.forEach(button => { button.hidden = home; });
 
-  document.querySelectorAll('[data-bw-start-basic]').forEach(link => {
-    link.addEventListener('click', () => {
-      const basic = offers.find(offer => offer.dataset.bwOffer === 'basic');
-      if (!basic) return;
-      // Show the collection option and panel advertised by the $149 hero CTA.
-      basic.querySelector('[data-bw-collection]').value = 'quest';
-      showFormat('men');
-      showTier('basic');
+    boxes.forEach(box => {
+      const key = box.dataset.bwTier;
+      const offer = offers.get(key);
+      box.hidden = (key === 'tasso') !== home;
+      if (box.hidden) return;
+      let name = offer.dataset.name;
+      if (!home) {
+        const caption = 'From ' + price(offer, 'quest');
+        box.querySelector('.bw-caption').textContent = caption;
+        name = `${audiences[format]} ${name}, ${caption}`;
+      }
+      const selected = key === current;
+      box.dataset.position = selected ? 'center' : key === next ? 'right' : 'left';
+      const label = box.disabled ? 'Coming Soon' : 'Learn more';
+      const action = box.disabled ? label + ': ' + name : label + ' about ' + name;
+      box.setAttribute('aria-label', selected ? action : 'Focus ' + name);
+      if (selected) {
+        learn.disabled = box.disabled;
+        learn.querySelector('[data-bw-learn-label]').textContent = label;
+        learn.querySelector('[aria-hidden]').hidden = box.disabled;
+        learn.setAttribute('aria-label', action);
+        status.textContent = box.disabled ? action : name;
+      }
     });
-  });
-
-  offers.forEach(offer => {
-    offer.querySelector('.bw-pricing-purchase').id = `${offer.id}-pricing`;
-    offer.querySelector('.bw-pricing-copy').id = `${offer.id}-tests`;
-    let scrollFrame = 0;
-    offer.addEventListener('scroll', () => {
-      if (scrollFrame) return;
-      scrollFrame = requestAnimationFrame(() => {
-        scrollFrame = 0;
-        updateCardView(offer);
-      });
-    }, { passive: true });
-    offer.addEventListener('keydown', event => {
-      // Leave native collection-select arrow keys alone.
-      if (event.target !== offer || !compactCards.matches) return;
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      event.preventDefault();
-      goToCard(event.key === 'ArrowRight');
-    });
-    offer.querySelector('[data-bw-collection]').addEventListener('change', () => updateOffer(offer));
-    updateOffer(offer);
-  });
-  cardButtons.forEach(button => button.addEventListener('click', () => goToCard(button.dataset.bwCard === 'tests')));
-  if ('ResizeObserver' in window) {
-    const cardResize = new ResizeObserver(() => updateCardView());
-    offers.forEach(offer => cardResize.observe(offer.querySelector('.bw-pricing-purchase')));
-  } else {
-    window.addEventListener('resize', () => updateCardView());
   }
-  compactCards.addEventListener('change', setCardLayout);
-  setCardLayout();
-  const requestedPanel = new URLSearchParams(window.location.search).get('panel');
-  if (requestedPanel === 'tasso') showFormat('tasso');
-  else if (requestedPanel) showTier(requestedPanel);
-  window.addEventListener('pageshow', () => {
-    const selected = formatButtons.find(button => button.getAttribute('aria-pressed') === 'true');
-    showFormat(selected?.dataset.bwFormat ?? 'men');
-    const selectedTier = tierButtons.find(button => button.getAttribute('aria-pressed') === 'true');
-    showTier(selectedTier?.dataset.bwTier ?? 'advanced');
+
+  function step(direction) {
+    if (format === 'tasso') return;
+    tier = tiers[(tiers.indexOf(tier) + direction + tiers.length) % tiers.length];
+    render();
+  }
+
+  function finishOpening() {
+    opening.forEach(animation => animation.cancel());
+    opening = [];
+    browser.hidden = true;
+    browser.inert = false;
+    details.inert = false;
+  }
+
+  // The case remains in place while its hinged lid rises. Expand the exposed
+  // tray to the measured details frame without stretching its contents.
+  function openBox(animate = true) {
+    if (!details.hidden || learn.disabled) return;
+    const selected = stage.dataset.panel;
+    offers.forEach((offer, key) => { offer.hidden = key !== selected; });
+    if (selected !== 'tasso') updateOffer(offers.get(selected));
+    const box = lineup.querySelector('[data-position="center"]:not([hidden])');
+    const lid = box.querySelector('.bw-lid');
+    browser.inert = true;
+    details.hidden = false;
+    const frame = details.getBoundingClientRect();
+    if (animate && (frame.top < 0 || (frame.top > 32 && frame.bottom > innerHeight))) {
+      details.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+    if (reducedMotion.matches || !animate || !lid.animate) {
+      finishOpening();
+      if (animate) back.focus({ preventScroll: true });
+      return;
+    }
+
+    details.inert = true;
+    const tray = box.querySelector('.bw-case').getBoundingClientRect();
+    const inset = [tray.top - frame.top, frame.right - tray.right, Math.max(0, frame.bottom - tray.bottom), tray.left - frame.left];
+    const expand = details.animate([
+      { clipPath: `inset(${inset.map(n => n + 'px').join(' ')} round 5px)`, opacity: 0 },
+      { opacity: 1, offset: .25 },
+      { clipPath: 'inset(0px 0px 0px 0px round 20px)', opacity: 1 }
+    ], { delay: 710, duration: 570, easing: 'cubic-bezier(.25,.75,.2,1)', fill: 'backwards' });
+    opening = [
+      lid.animate([{ transform: getComputedStyle(lid).transform }, { transform: 'rotateX(109deg)' }],
+        { delay: 130, duration: 740, easing: 'cubic-bezier(.45,0,.18,1)', fill: 'both' }),
+      browser.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 780, duration: 260, fill: 'forwards' }),
+      details.querySelector('.bw-details-bar').animate([{ opacity: 0 }, { opacity: 1 }],
+        { delay: 940, duration: 260, fill: 'backwards' }),
+      offers.get(selected).animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+        { delay: 900, duration: 380, easing: 'ease-out', fill: 'backwards' }),
+      expand
+    ];
+    expand.onfinish = () => {
+      if (!opening.includes(expand)) return;
+      finishOpening();
+      if (document.activeElement === document.body) back.focus({ preventScroll: true });
+    };
+  }
+
+  function closeBox(restoreFocus = true) {
+    if (details.hidden) return;
+    finishOpening();
+    details.hidden = true;
+    browser.hidden = false;
+    if (!restoreFocus) return;
+    learn.focus({ preventScroll: true });
+    root.querySelector('.bw-pricing-heading').scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    if (!reducedMotion.matches && browser.animate) {
+      browser.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+    }
+  }
+
+  function selectFormat(value) {
+    closeBox(false);
+    format = value;
+    render();
+  }
+
+  formats.forEach(button => button.addEventListener('click', () => selectFormat(button.dataset.bwFormat)));
+  steps.forEach(button => button.addEventListener('click', () => step(Number(button.dataset.bwStep))));
+  boxes.forEach(box => box.addEventListener('click', () => {
+    if (box.dataset.position === 'center') return openBox();
+    tier = box.dataset.bwTier;
+    render();
+  }));
+  learn.addEventListener('click', () => openBox());
+  back.addEventListener('click', () => closeBox());
+  browser.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    step(event.key === 'ArrowLeft' ? -1 : 1);
+    if (lineup.contains(event.target)) lineup.querySelector('[data-position="center"]:not([hidden])').focus({ preventScroll: true });
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !details.hidden && !event.defaultPrevented &&
+      (details.contains(event.target) || opening.length)) closeBox();
+  });
+  let start;
+  lineup.addEventListener('touchstart', event => { start = event.touches[0]; }, { passive: true });
+  lineup.addEventListener('touchend', event => {
+    if (!start || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(42, Math.abs(dy))) step(dx < 0 ? 1 : -1);
+    start = null;
+  }, { passive: true });
+
+  details.querySelectorAll('[data-bw-collection]').forEach(select => {
+    select.addEventListener('change', () => updateOffer(select.closest('[data-bw-offer]')));
+  });
+  document.querySelectorAll('.bw-guide-tiers').forEach(link => link.addEventListener('click', () => closeBox(false)));
+  document.querySelectorAll('[data-bw-start-basic]').forEach(link => link.addEventListener('click', () => {
+    tier = 'basic';
+    offers.get(tier).querySelector('[data-bw-collection]').value = 'quest';
+    selectFormat('men');
+  }));
+
+  const requested = new URLSearchParams(location.search).get('panel');
+  if (requested === 'tasso') format = requested;
+  else if (tiers.includes(requested)) tier = requested;
+  render();
+  if (offers.has(requested)) openBox(false);
 })();

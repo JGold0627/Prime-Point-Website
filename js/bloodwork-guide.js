@@ -15,6 +15,8 @@
   const previous = navigation?.querySelector('[data-bw-guide-prev]');
   const next = navigation?.querySelector('[data-bw-guide-next]');
   const position = navigation?.querySelector('[data-bw-guide-position]');
+  const baselineArt = stack.querySelector('.bw-baseline-art');
+  const baselineCopy = baselineArt?.closest('.bw-guide-step').querySelector('.bw-guide-step-copy');
   let frame = 0;
 
   const currentStep = () => {
@@ -75,13 +77,9 @@
       const label = labels[index];
       const gap = parseFloat(style.rowGap);
       const strip = inset + label.getBoundingClientRect().height + gap;
-      const copy = step.querySelector(':scope > .bw-guide-step-copy');
-      const art = step.querySelector(':scope > .bw-guide-art');
-      const cta = step.querySelector(':scope > .bw-guide-cta');
-      // The artwork spans the copy and action rows. Both columns must fit before stacking.
-      const leftHeight = (copy?.getBoundingClientRect().height ?? 0)
-        + (cta ? gap + cta.getBoundingClientRect().height : 0);
-      const body = Math.max(leftHeight, art?.getBoundingClientRect().height ?? 0);
+      const copy = step.querySelector('.bw-guide-step-copy');
+      const art = step.querySelector('.bw-guide-art');
+      const body = Math.max(copy.getBoundingClientRect().height, art.getBoundingClientRect().height);
       return {
         strip: Math.floor(strip),
         natural: Math.ceil(strip + body + parseFloat(style.paddingBottom) + parseFloat(style.borderBottomWidth)),
@@ -98,23 +96,17 @@
       return;
     }
 
-    // A shared bottom edge makes all cards leave the sticky area together,
-    // preserving their vertical separation even as the footer enters.
+    // Reserve the shared sticky depth outside each card so its border hugs the content.
+    const readingGap = Math.ceil(window.innerHeight - top - depth + window.innerHeight * 0.2);
+    stack.style.setProperty('--bw-stack-reading-gap', `${readingGap}px`);
+    let bottom = 0;
     steps.forEach((step, index) => {
       const offset = offsets[index];
+      // On narrower screens, a shorter card must still cover the preceding card.
+      bottom = Math.max(bottom, offset + sizes[index].natural);
       step.style.setProperty('--bw-stack-top', `${top + offset}px`);
-      step.style.setProperty('--bw-stack-height', `${depth - offset}px`);
-      if (index) {
-        const previousExtra = depth - offsets[index - 1] - sizes[index - 1].natural;
-        step.style.setProperty('--bw-stack-underlap', `${previousExtra}px`);
-        // Keep the next step below the viewport while the previous one settles.
-        // An open panel gets extra reading room before the overlap begins.
-        const previousBottom = top + offsets[index - 1] + sizes[index - 1].natural;
-        const panelOpen = steps[index - 1].querySelector('.bw-guide-panel[open]');
-        const readingHold = window.innerHeight * (panelOpen ? 0.35 : 0.2);
-        const readingGap = Math.ceil(Math.max(0, window.innerHeight - previousBottom) + readingHold);
-        step.style.setProperty('--bw-stack-reading-gap', `${readingGap}px`);
-      }
+      step.style.setProperty('--bw-stack-height', `${bottom - offset}px`);
+      step.style.setProperty('--bw-stack-tail', `${depth - bottom}px`);
       step.style.setProperty('--bw-stack-order', index + 1);
     });
     stack.classList.add('is-stacking');
@@ -124,6 +116,51 @@
     if (!frame) frame = requestAnimationFrame(update);
   };
 
+  // Capture each closed row in its natural position, even when a mobile label wraps.
+  const panels = baselineCopy?.querySelector('.bw-guide-panels');
+  const sizePanels = () => {
+    if (!panels || !('name' in HTMLDetailsElement.prototype)) return;
+    const closed = panels.cloneNode(true);
+    closed.classList.remove('is-layered');
+    closed.style.cssText = 'position: absolute; visibility: hidden;';
+    closed.style.width = `${panels.getBoundingClientRect().width}px`;
+    closed.querySelectorAll('details').forEach(panel => {
+      panel.removeAttribute('name');
+      panel.open = false;
+    });
+    panels.after(closed);
+    const group = closed.getBoundingClientRect();
+    const rows = Array.from(closed.children, row => row.getBoundingClientRect());
+    closed.remove();
+
+    panels.style.setProperty('--bw-closed-height', `${group.height}px`);
+    rows.forEach((row, i) => {
+      panels.children[i].style.setProperty('--row-top', `${row.top - group.top}px`);
+      panels.children[i].style.setProperty('--row-height', `${row.height}px`);
+    });
+    panels.classList.add('is-layered');
+  };
+
+  panels?.addEventListener('toggle', ({ target }) => {
+    if (target.open) target.querySelector('.bw-guide-panel-content').scrollTop = 0;
+  }, true);
+
+  panels?.addEventListener('keydown', event => {
+    const active = panels.querySelector('details[open]');
+    if (event.key !== 'Escape' || !active) return;
+    active.open = false;
+    active.querySelector('summary').focus({ preventScroll: true });
+  });
+
+  const refreshLayout = () => {
+    sizePanels();
+    if (desktop.matches && baselineCopy) {
+      const height = baselineCopy.getBoundingClientRect().height;
+      baselineArt.style.setProperty('--bw-baseline-height', `${height}px`);
+    }
+    scheduleUpdate();
+  };
+
   // Restore a card's natural starting point for deep links or covered keyboard focus.
   const showStep = (step) => {
     if (!stack.classList.contains('is-stacking')) return;
@@ -131,7 +168,8 @@
     if (index < 0) return;
     let top = window.scrollY + stack.getBoundingClientRect().top;
     for (let i = 0; i < index; i += 1) {
-      top += steps[i].offsetHeight + parseFloat(getComputedStyle(steps[i + 1]).marginTop);
+      top += steps[i].getBoundingClientRect().height + parseFloat(getComputedStyle(steps[i]).marginBottom)
+        + parseFloat(getComputedStyle(steps[i + 1]).marginTop);
     }
     window.scrollTo({
       top: top - parseFloat(step.style.getPropertyValue('--bw-stack-top')),
@@ -158,12 +196,34 @@
   observer.observe(stack);
   steps.forEach((step) => [...step.children].forEach((child) => observer.observe(child)));
   if (header) observer.observe(header);
-  stack.addEventListener('toggle', scheduleUpdate, true);
-  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('resize', refreshLayout);
   window.addEventListener('hashchange', revealHash);
-  desktop.addEventListener('change', scheduleUpdate);
+  desktop.addEventListener('change', refreshLayout);
   reducedMotion.addEventListener('change', scheduleUpdate);
-  if (document.fonts) document.fonts.ready.then(scheduleUpdate);
-  update();
+  if (document.fonts) document.fonts.ready.then(refreshLayout);
+  refreshLayout();
   requestAnimationFrame(revealHash);
 })();
+
+// Show one sample result at a time in the speech bubble above the laptop.
+const sampleMarker = document.getElementById('bw-marker');
+if (sampleMarker) {
+  const bubble = sampleMarker.closest('.bw-callout');
+  const showResult = () => {
+    const { value, unit, low, high } = sampleMarker.selectedOptions[0].dataset;
+    bubble.querySelector('[data-marker-value]').textContent = value;
+    bubble.querySelector('[data-marker-unit]').textContent = unit;
+    bubble.querySelector('[data-marker-range]').textContent = low ? `${low}\u2013${high}` : `<${high}`;
+
+    // One-sided ranges begin at zero. The upper limit sits at 85% of the bar.
+    const start = low ? 15 : 0;
+    const min = Number(low ?? 0);
+    const fraction = (Number(value) - min) / (Number(high) - min);
+    bubble.style.setProperty('--band-start', `${start}%`);
+    bubble.style.setProperty('--reading', `${start + fraction * (85 - start)}%`);
+  };
+
+  sampleMarker.disabled = false;
+  sampleMarker.addEventListener('change', showResult);
+  showResult();
+}

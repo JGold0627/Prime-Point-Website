@@ -1,9 +1,9 @@
 /* Focused bloodwork selector, on the shared ivory and gold canvas. */
 #bloodwork-pricing {
   --bw-price-gold: var(--pp-prime-gold);
-  --bw-price-outline: #b58b3d;
   --bw-price-line: #d9c8ac;
-  padding: clamp(72px, 8vw, 120px) 0;
+  padding: clamp(36px, 4vw, 64px) 0 clamp(72px, 8vw, 120px);
+  overflow-x: clip;
   background: #f7f4ed;
   color: var(--pp-prime-navy);
   scroll-margin-top: 24px;
@@ -14,32 +14,22 @@
   width: min(calc(100% - 2 * var(--pp-page-gutter)), 1120px);
   margin-inline: auto;
 }
-#bloodwork-pricing .bw-pricing-heading { text-align: center; }
-#bloodwork-pricing .bw-pricing-kicker {
+#bloodwork-pricing .bw-pricing-heading { text-align: center; scroll-margin-top: 32px; }
+.bw-ruled-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  margin: 0 0 clamp(20px, 2.2vw, 30px);
-  color: var(--bw-price-gold);
-  font-size: clamp(.75rem, .85vw, .9rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  gap: clamp(8px, 2vw, 28px);
 }
-#bloodwork-pricing .bw-pricing-kicker::before,
-#bloodwork-pricing .bw-pricing-kicker::after {
+.bw-ruled-title::before,
+.bw-ruled-title::after {
   content: '';
-  flex: 0 0 clamp(28px, 3.6vw, 58px);
+  flex: 0 0 clamp(20px, 5vw, 72px);
   height: 1px;
-  background: currentColor;
+  background: linear-gradient(90deg, rgba(185, 153, 101, .18), #b99b64);
 }
+.bw-ruled-title::after { transform: rotate(180deg); }
 #bloodwork-pricing .bw-pricing-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 28px);
   margin: 0;
   color: var(--pp-prime-navy);
   font-family: Georgia, 'Times New Roman', serif;
@@ -49,15 +39,6 @@
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-#bloodwork-pricing .bw-pricing-title::before,
-#bloodwork-pricing .bw-pricing-title::after {
-  content: '';
-  flex: 0 0 clamp(20px, 5vw, 72px);
-  height: 1px;
-  background: linear-gradient(90deg, rgba(185, 153, 101, .18), #b99b64);
-}
-#bloodwork-pricing .bw-pricing-title::after { transform: rotate(180deg); }
-#bloodwork-pricing .bw-pricing-title span { color: var(--bw-price-gold); }
 #bloodwork-pricing .bw-pricing-intro {
   max-width: 650px;
   margin: 24px auto 0;
@@ -68,214 +49,309 @@
 }
 #bloodwork-pricing button,
 #bloodwork-pricing select { font-family: inherit; cursor: pointer; }
+#bloodwork-pricing button:disabled { cursor: default; }
 #bloodwork-pricing :is(button, select):focus-visible {
   outline: 2px solid #8f6927;
   outline-offset: 4px;
 }
-#bloodwork-pricing .bw-pricing-selector { margin-top: clamp(32px, 4vw, 48px); }
-#bloodwork-pricing .bw-pricing-mobile-field { display: none; }
-#bloodwork-pricing .bw-pricing-card-nav { display: none; }
-#bloodwork-pricing .bw-pricing-formats {
+/* The picker and the open kit share one surface. */
+.bw-pricing-selector {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(28px, 3vw, 40px);
+  --kit-tint: #ccded9;
+}
+.bw-pricing-selector[data-panel="basic"] { --kit-tint: #d7e5ef; }
+.bw-pricing-selector[data-panel="comprehensive"] { --kit-tint: #bdcfdc; }
+.bw-pricing-selector[data-panel="tasso"] { --kit-tint: #ead9c1; }
+.bw-browser {
+  position: relative;
+  text-align: center;
+}
+.bw-browser::before {
+  content: "";
+  position: absolute;
+  inset: 4% -4% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, var(--kit-tint), transparent);
+  opacity: .76;
+}
+.bw-pricing-formats {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--bw-price-line);
+  border-radius: 14px;
+  background: #fffdf8;
+}
+.bw-pricing-formats button {
+  padding: 12px clamp(12px, 2vw, 28px);
+  border: 0;
+  border-radius: 10px;
+  color: var(--pp-prime-navy);
+  background: transparent;
+  font-size: .94rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.bw-pricing-formats button:hover { background: #f3ecdf; }
+.bw-pricing-formats button[aria-pressed="true"] {
+  color: #fffdf8;
+  background: var(--pp-prime-navy);
+}
+.bw-lineup {
+  display: grid;
+  justify-items: center;
+  margin: clamp(42px, 4vw, 60px) auto 22px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.bw-box {
+  grid-area: 1 / 1;
+  width: 37%;
+  min-width: 0;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  transform: perspective(1200px) translateX(var(--slide, 0%)) rotateY(var(--angle, 0deg)) scale(var(--scale, 1));
+  transition: transform 550ms cubic-bezier(.2,.75,.22,1), opacity 300ms;
+}
+.bw-box[data-position="center"] { z-index: 2; }
+.bw-box:not([data-position="center"]) {
+  --scale: .69;
+  --angle: -17deg;
+  --slide: 95%;
+  opacity: .72;
+}
+.bw-box[data-position="left"] { --slide: -95%; --angle: 17deg; }
+.bw-box:not([data-position="center"]):is(:hover, :focus-visible) { opacity: 1; --scale: .73; }
+.bw-case {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1060 / 718;
+  perspective: 1100px;
+  perspective-origin: center top;
+  border-radius: 1.4% / 2%;
+  background: linear-gradient(100deg, #e2d7c8, #b39d85 86%, #8b7761);
+  box-shadow: 0 4px 6px #45332230, 0 21px 27px -10px #41302454;
+}
+.bw-case::before, .bw-lid {
+  position: absolute;
+  inset: 0 0 6%;
+  border-radius: 1% / 1.5%;
+}
+.bw-case::before {
+  content: "";
+  background: center / 16% no-repeat url("../assets/brand/commitment-monogram.svg"),
+    linear-gradient(115deg, #fffcf5 25%, var(--kit-tint));
+  border: 6px solid #e9decc;
+  box-shadow: inset 0 3px 15px #62462f44, 0 2px 1px #fff8eb;
+}
+/* The printed top rotates on the back seam. The front wall stays on the tray. */
+.bw-lid {
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  transition: transform 350ms ease;
+}
+.bw-lid img {
+  position: absolute;
+  width: 113.2%;
+  height: auto;
+  max-width: none;
+  top: -34.65%;
+  left: -6.6%;
+  clip-path: inset(19.5% 5.85% 24.25% 5.85% round 1%);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.bw-lid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  transform: rotateX(180deg);
+  background: linear-gradient(175deg, #fff9ed, #eadcca 80%, #c2ad94);
+  border: 5px solid #e4d7c5;
+  box-shadow: inset 0 0 0 1px #bd995b, inset 0 0 20px #84654135;
+}
+.bw-caption {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  margin: 29px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.bw-box:not([data-position="center"]) .bw-caption { font-size: 1.35rem; }
+.bw-box[data-bw-tier="advanced"][data-position="center"] .bw-caption::before {
+  content: "Recommended";
+  color: #77521e;
+  border-right: 1px solid #bcab8f;
+  padding-right: 10px;
+  margin-right: 2px;
+  font-size: .91rem;
+}
+.bw-box-actions, .bw-step, .bw-learn, .bw-back, .bw-contact {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 28px;
 }
-#bloodwork-pricing .bw-pricing-format {
+.bw-box-actions { gap: 18px; }
+.bw-step, .bw-back {
+  border: 1px solid var(--bw-price-line);
+  color: var(--pp-prime-navy);
+  background: #fffdf8;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+}
+.bw-step svg, .bw-back svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.bw-learn, .bw-contact {
   min-height: 50px;
-  padding: 13px 24px;
-  border: 1px solid var(--pp-prime-navy);
-  border-radius: 14px;
-  background: #fbf8f2;
-  color: var(--pp-prime-navy);
-  font-size: .95rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-#bloodwork-pricing .bw-pricing-format[aria-pressed='true'] {
-  background: #eee4d0;
-  color: #654a20;
-}
-#bloodwork-pricing .bw-pricing-studio {
-  padding: clamp(24px, 3.5vw, 44px);
-  border: 1px solid var(--pp-prime-navy);
-  border-radius: 28px;
-  background: #fbf8f2;
-  box-shadow: 0 16px 42px rgba(15, 31, 45, .045);
-}
-#bloodwork-pricing .bw-pricing-tiers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 32px;
-}
-#bloodwork-pricing .bw-pricing-tier {
-  min-height: 76px;
-  padding: 14px 12px;
-  border: 1px solid var(--pp-prime-navy);
-  border-radius: 14px;
-  background: #f7f4ed;
-  color: var(--pp-prime-navy);
-  font-size: 1.05rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-#bloodwork-pricing .bw-pricing-tier small {
-  display: block;
-  margin-top: 4px;
-  color: #78551e;
-  font-size: .75rem;
-  font-weight: 500;
-}
-#bloodwork-pricing .bw-pricing-tier[aria-pressed='true'] {
-  border-color: var(--pp-prime-navy);
-  background: #f1e8d7;
-}
-#bloodwork-pricing .bw-pricing-format:hover { border-color: var(--pp-prime-navy); }
-#bloodwork-pricing .bw-pricing-tier:hover { border-color: var(--pp-prime-navy); }
-#bloodwork-pricing .bw-pricing-offer,
-#bloodwork-pricing .bw-pricing-kit {
-  display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  align-items: stretch;
-  gap: clamp(28px, 4vw, 52px);
-}
-#bloodwork-pricing .bw-pricing-offer {
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(24px, 3vw, 38px);
-}
-#bloodwork-pricing .bw-pricing-copy {
-  min-width: 0;
-  min-height: 350px;
-  padding: clamp(26px, 3vw, 38px);
-  border: 1px solid #dfcba8;
-  border-radius: 22px;
-  background: #f3ecdf;
-}
-#bloodwork-pricing .bw-pricing-eyebrow {
-  margin: 0;
-  color: #906b32;
-  font-size: .75rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
-#bloodwork-pricing .bw-pricing-copy h3 {
-  margin: 26px 0 22px;
-  color: var(--pp-prime-navy);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2rem, 3.4vw, 3.4rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -.035em;
-  overflow-wrap: break-word;
-}
-#bloodwork-pricing .bw-pricing-copy h3 span:last-child { color: var(--bw-price-gold); }
-#bloodwork-pricing .bw-pricing-description {
-  margin: 0;
-  color: var(--pp-prime-navy);
+  border-radius: var(--pp-cta-radius);
+  padding: 12px 24px;
+  background: var(--pp-prime-navy);
+  border: none;
+  color: white;
+  gap: 14px;
+  text-decoration: none;
   font-size: 1rem;
-  line-height: 1.7;
+  font-weight: 500;
 }
-#bloodwork-pricing .bw-pricing-offer .bw-pricing-copy {
-  min-height: 0;
-  padding: clamp(24px, 2.6vw, 34px);
-  background: #f6f0e5;
+.bw-learn { min-width: 208px; }
+.bw-learn [aria-hidden], .bw-contact span { font-size: 1.3rem; line-height: 1; }
+.bw-learn:enabled:hover, .bw-contact:hover { background: #233c50; }
+.bw-back:hover, .bw-step:hover { background: #f1e8d7; }
+.bw-selection {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-#bloodwork-pricing .bw-pricing-offer .bw-pricing-copy h3 {
-  margin: 18px 0;
-  font-size: clamp(2rem, 3.1vw, 2.75rem);
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .bw-browser:not([inert]) .bw-box[data-position="center"]:enabled:hover .bw-lid { transform: rotateX(13deg); }
+}
+
+/* The open tray expands from the same position as the chosen box. */
+.bw-browser[inert] {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.bw-browser[inert] .bw-box[data-position="center"] { transition: none; }
+.bw-browser[inert] :is(.bw-pricing-formats, .bw-box-actions, .bw-caption, .bw-box:not([data-position="center"])) {
+  opacity: 0;
+  transition: opacity 180ms;
+}
+.bw-details {
+  position: relative;
+  z-index: 3;
+  scroll-margin-top: 22px;
+  padding: 0 clamp(16px, 2.1vw, 28px) clamp(16px, 2.1vw, 28px);
+  border: 1px solid #d3c3ab;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fbf7ef 25%, #fffdf9 60%, var(--kit-tint));
+  box-shadow: inset 0 0 0 5px #fffaf07a, 0 5px 0 #ddcfb9, 0 24px 44px -24px #543a203b;
+}
+.bw-details-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 78px;
+}
+.bw-details-bar img { position: absolute; left: 50%; transform: translateX(-50%); }
+.bw-back {
+  gap: 8px;
+  font-size: .9rem;
+  width: auto;
+  padding-inline: 16px;
+  border-radius: var(--pp-cta-radius);
+  height: 42px;
+}
+.bw-pricing-offer, .bw-pricing-kit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 44px);
+}
+.bw-pricing-copy { padding: 14px 0 10px clamp(0px, 1vw, 16px); }
+.bw-pricing-copy h3, .bw-pricing-purchase h4 {
+  margin: 0;
+  font: 400 clamp(1.9rem, 2.75vw, 2.6rem)/1.12 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
-#bloodwork-pricing .bw-pricing-offer .bw-pricing-description {
-  font-size: .95rem;
-  line-height: 1.65;
+.bw-pricing-copy h3 span:last-child, .bw-pricing-purchase h4 span { color: var(--bw-price-gold); }
+.bw-pricing-description, .bw-pricing-purchase-intro, .bw-pricing-kit-details p {
+  margin: 15px 0 0;
+  font-size: .97rem;
+  line-height: 1.6;
 }
-#bloodwork-pricing .bw-pricing-included {
-  margin-top: 28px;
-  padding-top: 22px;
-  border-top: 1px solid #dcc8a5;
+.bw-pricing-included {
+  margin-top: 24px;
+  padding-top: 19px;
+  border-top: 1px solid var(--bw-price-line);
 }
-#bloodwork-pricing .bw-pricing-included h4 {
-  margin: 0 0 14px;
-  color: #805c27;
-  font-family: inherit;
-  font-size: .75rem;
+.bw-pricing-included h4 {
+  margin: 0 0 12px;
+  color: #77521e;
+  font-size: .78rem;
   font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: .09em;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
-#bloodwork-pricing .bw-pricing-marker-list {
+.bw-pricing-marker-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 22px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-#bloodwork-pricing .bw-pricing-marker-list li {
+.bw-pricing-marker-list li {
   display: flex;
   align-items: baseline;
-  gap: 9px;
-  min-width: 0;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(var(--pp-gold-rgb), .15);
-  color: var(--pp-prime-navy);
-  font-size: .875rem;
-  font-weight: 400;
-  line-height: 1.5;
+  gap: 8px;
+  padding-block: 7px;
+  border-bottom: 1px solid #8f69271f;
+  font-size: .885rem;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
-#bloodwork-pricing .bw-pricing-marker-list li::before {
-  content: '\2713';
-  flex: 0 0 12px;
-  color: #967035;
-  font-size: .875rem;
+.bw-pricing-marker-list li::before { content: "✓"; color: #906a2e; }
+.bw-pricing-purchase {
+  padding: clamp(20px, 2.2vw, 32px);
+  border: 1px solid #ded3bf;
+  border-radius: 14px;
+  background: #fffdf8eb;
+  box-shadow: 0 8px 20px #543a2008;
 }
-#bloodwork-pricing .bw-pricing-purchase {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  padding: 12px 0;
+.bw-pricing-purchase h4 {
+  font-size: clamp(1.75rem, 2.4vw, 2.2rem);
 }
-#bloodwork-pricing .bw-pricing-offer > .bw-pricing-purchase {
-  position: sticky;
-  top: 24px;
-  align-self: start;
-  padding: clamp(24px, 2.8vw, 36px) clamp(20px, 2.5vw, 32px);
-  border: 1px solid var(--bw-price-line);
-  border-radius: 22px;
-  background: linear-gradient(145deg, #fffdf8 15%, #edf2f4 100%);
-  box-shadow: 0 12px 28px rgba(15, 31, 45, .035);
-}
-#bloodwork-pricing .bw-pricing-purchase-title {
-  margin: 14px 0 16px;
-  color: var(--pp-prime-navy);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.9rem, 2.7vw, 2.35rem);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -.025em;
-}
-#bloodwork-pricing .bw-pricing-purchase-title span { color: var(--bw-price-gold); }
-#bloodwork-pricing .bw-pricing-purchase-intro {
-  margin: 0;
-  color: var(--pp-prime-navy);
-  font-size: .94rem;
-  line-height: 1.65;
-}
+.bw-pricing-purchase-intro { font-size: .93rem; }
+.bw-pricing-kit-details a { color: var(--pp-prime-navy); }
+.bw-pricing-kit { padding-bottom: 4px; }
+.bw-contact { font-size: .94rem; text-align: center; }
 #bloodwork-pricing .bw-pricing-payment-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 18px 16px;
-  margin: 28px 0;
+  margin: 22px 0;
 }
 #bloodwork-pricing .bw-pricing-payments { flex: 1 0 158px; max-width: 205px; }
 #bloodwork-pricing .bw-pricing-payment-label {
@@ -340,10 +416,10 @@
   appearance: none;
   width: 100%;
   min-width: 0;
-  min-height: 56px;
-  padding: 15px 46px 15px 18px;
+  min-height: 50px;
+  padding: 12px 42px 12px 16px;
   border: 1px solid rgba(15, 31, 45, .24);
-  border-radius: 14px;
+  border-radius: var(--pp-cta-radius);
   background: #e8eff3;
   color: var(--pp-prime-navy);
   font-size: 1rem;
@@ -359,8 +435,8 @@
 }
 #bloodwork-pricing .bw-pricing-purchase-benefits {
   display: grid;
-  gap: 15px;
-  margin: 0 0 28px;
+  gap: 12px;
+  margin: 0 0 22px;
   padding: 0;
   list-style: none;
 }
@@ -381,249 +457,38 @@
   font-size: 1.15rem;
   line-height: 1;
 }
-body.blood-work-page main .bw-coming-soon {
-  margin: 0;
-  padding: 10px 0;
-  color: var(--pp-prime-navy);
-  font: italic 400 clamp(1.5rem, 2.2vw, 2rem)/1.3 Georgia, "Times New Roman", serif;
-  text-align: center;
-}
-body.blood-work-page main .bw-coming-soon--difference {
-  margin: clamp(32px, 4vw, 48px) auto 0;
-}
 
-#bloodwork-pricing .bw-pricing-cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  width: 100%;
-  min-height: 62px;
-  padding: 15px 22px;
-  border: 1px solid var(--pp-prime-gold);
-  border-radius: 8px;
-  background: var(--bw-navy);
-  color: var(--pp-warm-ivory);
-  font-size: .92rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: .035em;
-  box-shadow: 0 10px 22px rgba(var(--pp-gold-rgb), .12);
-  transition: border-color 160ms ease;
+@media (max-width: 900px) {
+  .bw-pricing-formats button { padding-inline: 14px; }
+  .bw-pricing-formats button span { display: none; }
+  .bw-box { width: 39%; }
+  .bw-box:not([data-position="center"]) { --scale: .64; --slide: 89%; }
+  .bw-box[data-position="left"] { --slide: -89%; }
+  .bw-pricing-offer, .bw-pricing-kit { grid-template-columns: 1fr; gap: 0; }
+  .bw-pricing-copy { display: contents; }
+  .bw-pricing-included { order: 1; margin-top: 22px; }
+  .bw-pricing-description { margin: 12px 0 20px; }
+  .bw-details-bar { min-height: 70px; }
+  .bw-details-bar img { left: auto; right: 0; transform: none; width: 34px; height: auto; }
 }
-#bloodwork-pricing .bw-pricing-cta:enabled:hover { border-color: #d9bd86; }
-#bloodwork-pricing .bw-pricing-cta:disabled { cursor: default; }
-#bloodwork-pricing .bw-pricing-cta > span:last-child {
-  display: grid;
-  place-items: center;
-  flex: 0 0 30px;
-  height: 30px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1;
-}
-#bloodwork-pricing .bw-pricing-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid #e1d6c4;
-}
-#bloodwork-pricing .bw-pricing-footer p { margin: 0; color: #536879; font-size: .9rem; }
-#bloodwork-pricing .bw-pricing-kit-details h4 {
-  margin: 24px 0 12px;
-  color: var(--pp-prime-navy);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.8rem;
-  font-weight: 400;
-  line-height: 1.2;
-}
-#bloodwork-pricing .bw-pricing-kit-details p { margin: 0; color: #536879; font-size: 1rem; line-height: 1.7; }
-#bloodwork-pricing .bw-pricing-coming-soon {
-  display: inline-block;
-  padding: 5px 13px;
-  border: 1px solid #d4b783;
-  border-radius: 999px;
-  background: #f1e8d7;
-  color: #78551e;
-  font-size: .8rem;
-}
-@media (max-width: 760px) {
-  #bloodwork-pricing .bw-pricing-shell { width: calc(100% - 36px); }
-  #bloodwork-pricing .bw-pricing-studio { padding: 22px; border-radius: 22px; }
-  #bloodwork-pricing .bw-pricing-offer,
-  #bloodwork-pricing .bw-pricing-kit { grid-template-columns: 1fr; gap: 24px; }
-  #bloodwork-pricing .bw-pricing-copy { min-height: 0; padding: 26px; }
-  #bloodwork-pricing .bw-pricing-copy h3 { margin: 20px 0; font-size: clamp(2.1rem, 6vw, 3rem); }
-  #bloodwork-pricing .bw-pricing-purchase { padding: 0; }
-  #bloodwork-pricing .bw-pricing-offer > .bw-pricing-purchase {
-    position: static;
-    order: -1;
-    padding: 24px;
-  }
-  #bloodwork-pricing .bw-pricing-tier { font-size: .95rem; }
-  #bloodwork-pricing .bw-pricing-method-note { min-height: 0; }
-}
-@media (max-width: 560px) {
-  #bloodwork-pricing .bw-pricing-tiers { grid-template-columns: 1fr; gap: 9px; margin-bottom: 24px; }
-  #bloodwork-pricing .bw-pricing-tier { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 13px 16px; text-align: left; }
-  #bloodwork-pricing .bw-pricing-tier small { margin: 0; }
-  #bloodwork-pricing .bw-pricing-studio { padding: 18px; }
-  #bloodwork-pricing .bw-pricing-copy { padding: 24px 20px; }
-  #bloodwork-pricing .bw-pricing-copy h3 { font-size: 2rem; }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-copy { padding: 24px 20px; }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-copy h3 { font-size: 2rem; }
-  #bloodwork-pricing .bw-pricing-marker-list { grid-template-columns: 1fr; }
-  #bloodwork-pricing .bw-pricing-offer > .bw-pricing-purchase { padding: 24px 18px; }
-  #bloodwork-pricing .bw-pricing-field select { padding-left: 13px; padding-right: 38px; }
-  #bloodwork-pricing .bw-pricing-cta { padding-inline: 16px; }
-}
-/* Pricing leads on small screens, with the next card peeking out to swipe. */
-@media screen and (max-width: 900px) {
-  #bloodwork-pricing .bw-pricing-formats,
-  #bloodwork-pricing .bw-pricing-tiers { display: none; }
-  #bloodwork-pricing .bw-pricing-mobile-field {
-    display: grid;
-    gap: 10px;
-    min-width: 0;
-    margin-bottom: 24px;
-  }
-  #bloodwork-pricing .bw-pricing-mobile-field label {
-    color: var(--pp-prime-navy);
-    font-size: .95rem;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  #bloodwork-pricing .bw-pricing-mobile-field select {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    min-height: 54px;
-    margin: 0;
-    padding: 14px;
-    border: 1px solid var(--pp-prime-navy);
-    border-radius: 14px;
-    background-color: #fbf8f2;
-    color: var(--pp-prime-navy);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  #bloodwork-pricing .bw-pricing-card-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin: -8px 4px 12px;
-  }
-  #bloodwork-pricing .bw-pricing-card-nav button {
-    min-height: 44px;
-    padding: 8px 0;
-    border: 0;
-    border-bottom: 1px solid transparent;
-    border-radius: 0;
-    background: transparent;
-    color: #62615b;
-    font-size: .85rem;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  #bloodwork-pricing .bw-pricing-card-nav button[aria-pressed='true'] {
-    border-bottom-color: var(--bw-price-outline);
-    color: var(--pp-prime-navy);
-  }
-  #bloodwork-pricing .bw-pricing-card-nav button[aria-pressed='true'] span { visibility: hidden; }
-  #bloodwork-pricing .bw-pricing-offer {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    min-width: 0;
-    height: var(--bw-card-track-height, auto);
-    padding: 8px 4px 24px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  #bloodwork-pricing .bw-pricing-offer::-webkit-scrollbar { display: none; }
-  #bloodwork-pricing .bw-pricing-offer:focus-visible {
-    outline: 2px solid #8f6927;
-    outline-offset: 4px;
-    border-radius: 22px;
-  }
-  #bloodwork-pricing .bw-pricing-offer > :is(.bw-pricing-copy, .bw-pricing-purchase) {
-    flex: 0 0 calc(100% - 36px);
-    min-width: 0;
-    position: static;
-    scroll-snap-align: start;
-    box-shadow: 0 8px 18px rgba(83, 66, 38, .06);
-  }
-  #bloodwork-pricing .bw-pricing-offer > .bw-pricing-purchase { order: -1; }
-  #bloodwork-pricing .bw-pricing-offer > .bw-pricing-copy {
-    display: flex;
-    flex-direction: column;
-    height: var(--bw-card-height, auto);
-    margin-top: 0;
-    scroll-snap-align: end;
-  }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-copy > :is(h3, .bw-pricing-description) {
-    flex: 0 0 auto;
-  }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-included {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-height: 0;
-  }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-included h4 { flex: 0 0 auto; }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list {
-    flex: 1 1 auto;
-    min-height: 0;
-    align-content: start;
-    padding-right: 8px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #b99b64 #eee5d6;
-    scrollbar-gutter: stable;
-  }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list::-webkit-scrollbar { width: 5px; }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list::-webkit-scrollbar-track {
-    border-radius: 4px;
-    background: #eee5d6;
-  }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list::-webkit-scrollbar-thumb {
-    border-radius: 4px;
-    background: #b99b64;
-  }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-marker-list:focus-visible {
-    outline: 2px solid #8f6927;
-    outline-offset: 3px;
-  }
-}
-@media screen and (max-width: 560px) {
-  #bloodwork-pricing .bw-pricing-shell { width: calc(100% - 24px); }
-  #bloodwork-pricing #bloodwork-pricing-lab { padding: 18px 12px 8px; }
-  #bloodwork-pricing .bw-pricing-offer > :is(.bw-pricing-copy, .bw-pricing-purchase) {
-    flex-basis: calc(100% - 32px);
-    padding: 24px 18px;
-  }
-  #bloodwork-pricing .bw-pricing-offer .bw-pricing-copy h3 { font-size: clamp(1.6rem, 6.5vw, 2rem); }
-}
-/* Let the taller purchase card scroll naturally on compact screens. */
-@media (min-width: 761px) and (max-height: 900px), (min-width: 761px) and (max-width: 1060px) {
-  #bloodwork-pricing .bw-pricing-offer > .bw-pricing-purchase { position: static; }
-}
-@media print {
-  #bloodwork-pricing .bw-pricing-offer > .bw-pricing-purchase { position: static; }
+@media (max-width: 700px) {
+  #bloodwork-pricing .bw-pricing-shell { width: calc(100% - 28px); }
+  #bloodwork-pricing .bw-pricing-title { font-size: clamp(1.7rem, 8vw, 2.5rem); }
+  .bw-browser::before { inset-inline: 0; }
+  .bw-box { width: min(86%, 380px); }
+  .bw-box:not([data-position="center"]) { visibility: hidden; --slide: 0%; opacity: 0; }
+  .bw-pricing-formats button { font-size: .875rem; padding-inline: clamp(9px,3vw,20px); }
+  .bw-box-actions { gap: clamp(6px,3vw,18px); }
+  .bw-learn { min-width: 0; width: min(56%, 208px); padding-inline: 12px; }
+  .bw-lineup { margin-top: 36px; }
+  .bw-pricing-marker-list { grid-template-columns: 1fr; }
+  .bw-pricing-copy h3 { font-size: clamp(1.55rem, 7.2vw, 2.1rem); }
+  .bw-pricing-purchase { padding: 18px 14px; }
+  .bw-contact { padding-inline: 10px; font-size: .9rem; }
+  #bloodwork-pricing .bw-pricing-payment-row { gap: 14px; }
+  #bloodwork-pricing .bw-pricing-payments { flex: 1 0 130px; }
+  #bloodwork-pricing .bw-pricing-price strong { font-size: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #bloodwork-pricing .bw-pricing-cta { transition: none; }
+  .bw-box, .bw-lid { transition: none; }
 }

@@ -1,4 +1,3 @@
-/* An open comparison on the site's ivory canvas, with a soft gold feature column. */
 .bw-difference {
   --bw-difference-gold: var(--pp-prime-gold);
   padding: clamp(72px, 8vw, 120px) 0;
@@ -7,58 +6,79 @@
 }
 
 .bw-difference-shell {
-  width: min(calc(100% - 2 * var(--pp-page-gutter)), 1120px);
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+  width: min(calc(100% - 2 * var(--pp-page-gutter)), 1280px);
   margin-inline: auto;
+  text-align: left;
 }
 
 .bw-difference-heading {
   text-align: center;
 }
 
-body.blood-work-page main .bw-difference-kicker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin: 0 0 clamp(20px, 2.2vw, 30px);
-  color: var(--bw-difference-gold);
-  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.bw-difference-kicker::before,
-.bw-difference-kicker::after {
-  content: '';
-  flex: 0 0 clamp(28px, 3.6vw, 58px);
-  height: 1px;
-  background: currentColor;
-}
-
 body.blood-work-page main .bw-difference-title {
   margin: 0;
   color: var(--pp-prime-navy);
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.5rem, 4vw, 4.6rem);
+  font-size: clamp(2.5rem, 4.45vw, 4.25rem);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  line-height: 1.06;
+  letter-spacing: -.04em;
 }
 
 .bw-difference-title span {
-  color: var(--bw-difference-gold);
+  display: block;
+  color: inherit;
+  font-style: normal;
+}
+
+body.blood-work-page main .bw-difference-heading p {
+  margin: clamp(20px, 1.9vw, 28px) auto 0;
+  max-width: 46ch;
+  color: var(--pp-prime-navy);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.bw-difference-panels {
+  margin-top: clamp(24px, 2.5vw, 36px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--pp-prime-navy);
+  color: #fff;
+  font: inherit;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bw-difference-panels:hover {
+  background: #203d52;
+  color: #fff;
+}
+
+.bw-difference-panels:focus-visible {
+  outline: 2px solid var(--bw-difference-gold);
+  outline-offset: 4px;
 }
 
 .bw-difference-comparison {
-  --bw-feature-width: 44%;
-  --bw-provider-width: 28%;
-  --bw-table-head-height: 104px;
+  --bw-feature-width: 46%;
+  --bw-provider-width: 27%;
+  --bw-table-head-height: 96px;
   position: relative;
   isolation: isolate;
-  margin-top: clamp(38px, 4.6vw, 64px);
   background: transparent;
 }
 
@@ -84,7 +104,7 @@ body.blood-work-page main .bw-difference-title {
   border-spacing: 0;
   color: var(--pp-prime-navy);
   font-family: inherit;
-  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+  font-size: clamp(0.9375rem, 1.15vw, 1rem);
   line-height: 1.45;
 }
 
@@ -106,7 +126,7 @@ body.blood-work-page main .bw-difference-title {
 
 .bw-difference-table thead th {
   height: var(--bw-table-head-height);
-  padding: 24px;
+  padding: 12px 8px;
   font-size: 1rem;
   font-weight: 500;
 }
@@ -114,7 +134,7 @@ body.blood-work-page main .bw-difference-title {
 .bw-difference-table thead th:last-child {
   color: #59656e;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
   font-weight: 400;
 }
 
@@ -130,12 +150,12 @@ body.blood-work-page main .bw-difference-title {
 
 .bw-difference-table tbody th,
 .bw-difference-table tbody td {
-  height: 66px;
-  padding: 17px 24px;
+  height: 50px;
+  padding: 8px 10px;
 }
 
 .bw-difference-table tbody th {
-  padding-left: clamp(24px, 2.8vw, 36px);
+  padding-left: 0;
   font-weight: 400;
   text-align: left;
 }
@@ -166,15 +186,16 @@ body.blood-work-page main .bw-difference-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .bw-difference-brand-mark {
   position: relative;
   display: block;
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   overflow: hidden;
   border-radius: 50%;
 }
@@ -193,10 +214,10 @@ body.blood-work-page main .bw-difference-title {
 .bw-difference-brand-name {
   display: block;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1rem, 1.55vw, 1.375rem);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
   font-weight: 400;
   line-height: 1.1;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .bw-difference-check,
@@ -226,16 +247,6 @@ body.blood-work-page main .bw-difference-title {
 .bw-difference-standard {
   color: #586874;
   font-size: clamp(0.875rem, 1.12vw, 1rem);
-}
-
-body.blood-work-page main .bw-difference-note {
-  max-width: 740px;
-  margin: 24px auto 0;
-  color: #61707a;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  text-align: center;
-  text-wrap: balance;
 }
 
 .bw-difference-cta {
@@ -274,37 +285,31 @@ body.blood-work-page main .bw-difference-note {
   border: 0;
 }
 
-@media (max-width: 1000px) {
-  .bw-difference-table thead th:nth-child(2) {
-    padding-inline: 12px;
+@media (max-width: 960px) {
+  .bw-difference-shell {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
   }
 
-  .bw-difference-brand {
-    flex-direction: column;
-    gap: 7px;
+  body.blood-work-page main .bw-difference-title {
+    font-size: clamp(2.1rem, 9.7vw, 3.5rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .bw-difference {
+    padding-block: 56px;
   }
 
-  .bw-difference-brand-mark {
-    width: 36px;
-    height: 36px;
+  .bw-difference-panels {
+    min-height: 46px;
+    padding-inline: 14px;
+    font-size: .875rem;
+    gap: 6px;
   }
 }
 
 @media (max-width: 640px) {
-  .bw-difference {
-    padding-block: 72px;
-  }
-
-  body.blood-work-page main .bw-difference-kicker {
-    gap: 12px;
-    font-size: 0.6875rem;
-    letter-spacing: 0.15em;
-  }
-
-  body.blood-work-page main .bw-difference-title {
-    font-size: clamp(2.15rem, 7.5vw, 3rem);
-  }
-
   .bw-difference-comparison {
     --bw-feature-width: 40%;
     --bw-provider-width: 30%;
@@ -342,18 +347,18 @@ body.blood-work-page main .bw-difference-note {
   }
 
   .bw-difference-brand-name {
-    font-size: clamp(0.5625rem, 2.8vw, 1rem);
+    font-size: clamp(0.875rem, 3.2vw, 1rem);
   }
 
   .bw-difference-table tbody th,
   .bw-difference-table tbody td {
-    height: 66px;
-    padding: 15px 10px;
+    height: 54px;
+    padding: 10px 6px;
   }
 
   .bw-difference-table tbody th {
-    padding-left: 14px;
-    padding-right: 12px;
+    padding-left: 0;
+    padding-right: 10px;
   }
 
   .bw-difference-table thead th::after,
@@ -391,7 +396,8 @@ body.blood-work-page main .bw-difference-note {
     font-size: 0.75rem;
   }
 
-  .bw-difference-table tbody th {
-    padding-inline: 10px;
+  .bw-difference-table thead th:last-child {
+    padding-inline: 3px;
+    font-size: .875rem;
   }
 }

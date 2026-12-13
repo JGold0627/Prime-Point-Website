@@ -1464,9 +1464,13 @@
 }
 
 .peptide-basics {
+  --basics-art: url("../assets/Peptides/peptide-basics-membrane.webp");
   padding: clamp(60px, 7vw, 108px) var(--pp-page-gutter);
   scroll-margin-top: var(--pp-header-height);
   color: var(--pp-prime-navy);
+  background:
+    linear-gradient(180deg, var(--pp-warm-ivory), rgba(246, 244, 240, .21) 29%, rgba(246, 244, 240, .31) 72%, var(--pp-warm-ivory)),
+    var(--basics-art) center / 106% 100% no-repeat var(--pp-warm-ivory);
 }
 
 .peptide-basics-inner {
@@ -1528,6 +1532,14 @@ body.peptides-page .peptides-sources { --pp-reveal-delay: 180ms; }
 }
 
 @media (max-width: 820px) {
+  /* Frame the stacked copy and diagram with opposite corners of the artwork. */
+  .peptide-basics {
+    background:
+      linear-gradient(180deg, var(--pp-warm-ivory), rgba(246, 244, 240, .28) 12%, var(--pp-warm-ivory) 39% 61%, rgba(246, 244, 240, .32) 86%, var(--pp-warm-ivory)),
+      var(--basics-art) right top / 170% 44% no-repeat,
+      var(--basics-art) left bottom / 170% 44% no-repeat var(--pp-warm-ivory);
+  }
+
   .peptide-basics-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .peptide-basics-diagram { max-width: 570px; }
 }
@@ -2787,7 +2799,7 @@ body.peptides-page .peptides-sources { --pp-reveal-delay: 180ms; }
   }
 }
 body > main,
-body > main > section:not(.peptides-hero) {
+body > main > section:not(.peptides-hero, .peptide-basics) {
   background: transparent !important;
 }
 

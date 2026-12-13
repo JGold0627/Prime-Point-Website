@@ -1,280 +1,165 @@
-/* The bloodwork film continues behind this page's shared navigation. */
-body.blood-work-page .site-header {
-  background: transparent;
-  color: #fffdf8;
-}
-
-body.blood-work-page .site-header::after { content: none; }
-
-body.blood-work-page .site-header .nav-links > .nav-link,
-body.blood-work-page .site-header .nav-links > .glp-nav-dropdown > :is(.glp-nav-link, .glp-nav-trigger) {
-  color: #fffdf8;
-  text-shadow: 0 1px 8px rgba(15, 31, 45, .3);
-}
-
-body.blood-work-page .site-header .nav-links > .nav-link:is(:hover, :focus-visible, .nav-link-active),
-body.blood-work-page .site-header .nav-links > .glp-nav-dropdown:is(:hover, :focus-within, .is-open) > :is(.glp-nav-link, .glp-nav-trigger),
-body.blood-work-page .site-header .nav-links > .glp-nav-dropdown > .nav-link-active {
-  color: #e5d2ad;
-}
-
-body.blood-work-page .site-header .nav-link::after {
-  background: linear-gradient(90deg, transparent, #e5d2ad, transparent);
-}
-
-body.blood-work-page .site-header .nav-actions .header-login,
-body.blood-work-page .site-header .mobile-nav-toggle,
-body.blood-work-page .site-header .header-member-settings {
-  border-color: rgba(255, 253, 248, .55);
-  background: rgba(15, 31, 45, .24);
-  color: #fffdf8;
-  box-shadow: none;
-}
-
-body.blood-work-page .site-header .nav-actions .header-login:is(:hover, :focus-visible),
-body.blood-work-page .site-header .mobile-nav-toggle:is(:hover, [aria-expanded="true"]),
-body.blood-work-page .site-header .header-member-settings:is(:hover, [aria-expanded="true"]) {
-  border-color: #e5d2ad;
-  background: rgba(15, 31, 45, .55);
-}
-
-body.blood-work-page .site-header .header-member-greeting strong { color: #fffdf8; }
-body.blood-work-page .site-header .header-member-greeting small { color: #e5d2ad; }
-
-body.blood-work-page .site-header :is(.brand, .nav-link, .glp-nav-trigger, .header-login, .mobile-nav-toggle, .header-member-settings):focus-visible {
-  outline: 2px solid #e5d2ad;
-  outline-offset: 4px;
-}
-
-.bw-reference {
-  --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height)));
-  --bw-heading-gap: clamp(64px, 8.8svh, 84px);
-  position: relative;
-  isolation: isolate;
-  min-height: var(--bw-scene-height);
-  width: 100%;
-  background-color: #f7f4ed;
-  color: #0f1f2d;
-  overflow: visible;
-}
-
-/* Poster and video share the same crop to prevent a jump when playback starts. */
-.bw-reference-media {
-  position: absolute;
-  inset: calc(0px - var(--pp-header-height)) 0 auto;
-  z-index: -3;
-  width: 100%;
-  height: calc(100% + var(--pp-header-height));
-  object-fit: cover;
-  object-position: 50% 62%;
-  filter: saturate(.76);
-  pointer-events: none;
-}
-
-.bw-reference-video {
-  z-index: -2;
-  opacity: 0;
-}
-
-.bw-reference-video.has-frame { opacity: 1; }
-
-.bw-reference::before {
-  content: "";
-  position: absolute;
-  inset: calc(0px - var(--pp-header-height)) 0 auto;
-  height: calc(100% + var(--pp-header-height));
-  z-index: -1;
+.bw-intro {
+  overflow: clip;
   background:
-    linear-gradient(180deg, rgba(15, 31, 45, .22), transparent 30%),
-    radial-gradient(ellipse 62% 66% at 50% 34%, rgba(15, 31, 45, .4) 0%, rgba(15, 31, 45, .28) 48%, transparent 100%),
-    linear-gradient(180deg, rgba(15, 31, 45, .4), rgba(15, 31, 45, .34));
-  pointer-events: none;
+    linear-gradient(180deg, var(--pp-warm-ivory), transparent 18%, transparent var(--bw-fade-start, 76%), #f7f4ed),
+    url("../assets/bloodwork/bloodwork-hero-light.webp") center / 100% 100% no-repeat;
 }
 
 .bw-reference-main {
-  position: relative;
-  z-index: 1;
-  width: min(calc(100% - var(--pp-page-gutter) * 2), 1200px);
-  min-height: var(--bw-scene-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 3vw, 48px);
+  align-content: center;
+  width: min(calc(100% - var(--pp-page-gutter) * 2), var(--pp-shell-max));
+  min-height: calc(100vh - var(--pp-header-height) - 24px);
+  min-height: calc(100svh - var(--pp-header-height) - 24px);
   margin-inline: auto;
-  padding: clamp(76px, 14svh, 126px) 0 clamp(88px, 11svh, 112px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  text-align: center;
+  padding-block: clamp(60px, 9svh, 112px);
+  color: var(--pp-prime-navy);
 }
 
-.bw-reference-copy {
+.bw-hero-title {
+  align-self: end;
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(2.25rem, 4.2vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.bw-hero-title span {
+  color: #226461;
+  white-space: nowrap;
+}
+
+.bw-hero-kit {
+  grid-area: 1 / 2 / 4 / 3;
+  place-self: center;
   width: 100%;
-  min-width: 0;
-  flex: 0 0 auto;
-  margin-top: calc(var(--bw-heading-gap) - 24px);
+  aspect-ratio: 1.45;
+  position: relative;
+  transform: rotate(-7deg);
+  filter: drop-shadow(2px 5px 4px rgb(44 49 43 / 14%)) drop-shadow(14px 24px 19px rgb(39 60 57 / 22%));
+}
+
+.bw-hero-kit::before {
+  content: "";
+  position: absolute;
+  inset: -18% -6%;
+  background:
+    radial-gradient(circle at 29% 10%, #fff 1px, transparent 3px),
+    radial-gradient(circle at 42% 19%, #fffe 2px, transparent 6px),
+    radial-gradient(circle at 56% 7%, #fff 1px, transparent 2.5px),
+    radial-gradient(circle at 61% 16%, #fffe 1.5px, transparent 3px),
+    radial-gradient(circle at 92% 10%, #fffb 2px, transparent 4px),
+    radial-gradient(circle at 96% 53%, #fff 1px, transparent 3px),
+    radial-gradient(circle at 91% 69%, #fffc 2px, transparent 6px),
+    radial-gradient(circle at 96% 82%, #fffe 1px, transparent 3px),
+    radial-gradient(circle at 13% 88%, #fffc 2px, transparent 5px),
+    radial-gradient(circle at 4% 62%, #fff 1px, transparent 3px),
+    radial-gradient(circle at 2% 35%, #fffd 1px, transparent 4px);
+}
+
+/* Center the box itself within the transparent holiday artwork. */
+.bw-hero-kit img {
+  position: absolute;
+  inset: 50% 0 auto;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
 }
 
 .bw-reference-support {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  padding: 24px 0 40px;
-}
-
-.bw-reference-actions {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  width: fit-content;
   max-width: 100%;
-}
-
-.bw-reference-actions .bw-reference-primary {
-  margin-top: 0;
-}
-
-.bw-reference-tagline {
-  color: var(--pp-prime-navy);
-  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
-  letter-spacing: .32em;
-  padding-inline-start: .32em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-.bw-reference-tagline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 1.2vw, 16px);
-  margin: clamp(8px, .6vw, 10px) 0 0;
-  font-size: clamp(.625rem, 1vw, .875rem);
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.bw-reference-tagline::before,
-.bw-reference-tagline::after {
-  content: "";
-  flex: 0 0 clamp(18px, 4vw, 56px);
-  height: 1px;
-  background: var(--pp-prime-gold);
-  opacity: .7;
-}
-
-.bw-reference-title {
-  margin: 0;
-  color: #0f1f2d;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: calc(clamp(1.375rem, 4vw, 3.25rem) * 1.05);
-  font-weight: 400;
-  letter-spacing: .025em;
-  word-spacing: .22em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  text-shadow: none;
-  text-wrap: balance;
-}
-
-.bw-reference-title::after {
-  content: none;
 }
 
 .bw-reference-description {
-  max-width: 710px;
-  margin: 0 auto;
-  color: #0f1f2d;
-  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: 0;
+  align-self: center;
+  padding: 22px 0 30px;
+  margin: 0;
+  color: #2d4151;
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  line-height: 1.5;
   text-wrap: balance;
 }
 
-.bw-reference-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  min-height: 64px;
-  padding: 18px clamp(28px, 3.8vw, 56px);
-  border: 1px solid rgba(255, 253, 248, .55);
-  border-radius: var(--pp-cta-radius);
-  background: rgba(15, 31, 45, .24);
-  color: #fffdf8;
-  font-size: .95rem;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: none;
-  transition: background-color 180ms ease, border-color 180ms ease;
+.bw-reference-actions {
+  text-align: center;
 }
 
-.bw-reference-primary { margin-top: 30px; }
+.bw-reference-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: var(--pp-cta-radius);
+  background: var(--pp-prime-navy);
+  color: var(--pp-warm-ivory);
+  font: 500 1rem/1.3 "Manrope", "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
 
 .bw-reference-primary:is(:hover, :focus-visible) {
-  border-color: #e5d2ad;
-  background: rgba(15, 31, 45, .55);
+  background: #233c50;
 }
 
 .bw-reference-primary:focus-visible {
-  outline: 2px solid #e5d2ad;
+  outline: 2px solid var(--pp-prime-gold);
   outline-offset: 4px;
 }
 
 .bw-reference-note {
-  margin: 13px 0 0;
+  margin: 12px auto 0;
   color: #344654;
-  font-size: clamp(.82rem, 1vw, .95rem);
+  font-size: clamp(.8rem, 1vw, .9rem);
   font-style: italic;
   line-height: 1.5;
 }
 
-@media (max-width: 600px) {
-  .bw-reference {
-    --bw-scene-height: max(640px, calc(100svh - var(--pp-header-height)));
-    --bw-heading-gap: clamp(40px, 8svh, 64px);
+@media (max-width: 820px) {
+  .bw-intro {
+    --bw-fade-start: 52%;
+    background-size: 100% 100%, auto 100%;
+    background-position: center, right center;
   }
-  .bw-reference-main { padding: 40px 0 clamp(72px, 10svh, 92px); }
-  .bw-reference-support { padding: 24px 0 32px; }
-  .bw-reference-title { font-size: clamp(1.85rem, 6.5vw, 2.55rem); }
+
+  .bw-reference-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-block: clamp(32px, 5svh, 64px);
+    text-align: center;
+  }
+
+  .bw-hero-title {
+    max-width: 13em;
+    font-size: clamp(2rem, 8.6vw, 3.15rem);
+  }
+
+  .bw-hero-kit {
+    grid-area: 2 / 1;
+    width: min(100%, 480px, 48svh);
+    margin-block: clamp(46px, 8svh, 80px) 4px;
+  }
+
   .bw-reference-description {
-    max-width: 380px;
+    padding-block: 20px 24px;
     font-size: 1rem;
-    line-height: 1.55;
   }
-
-  .bw-reference-primary { min-height: 56px; margin-top: 26px; padding: 16px 28px; }
-  .bw-reference-note { max-width: 290px; font-size: .8rem; }
 }
 
-@media (max-width: 600px) and (max-height: 700px) {
-  .bw-reference { --bw-scene-height: 600px; }
-  .bw-reference-main { padding-top: 32px; }
-}
-
-@media (min-width: 1001px) and (max-height: 760px) {
-  .bw-reference { --bw-scene-height: max(580px, calc(100svh - var(--pp-header-height))); }
-  .bw-reference-main { padding-top: 56px; }
-  .bw-reference-primary { margin-top: 24px; }
-}
-
-/* Keep the peptide hero's type scale and spacing, with light type over the film. */
-body.blood-work-page main :is(.bw-reference-title, .bw-reference-tagline, .bw-reference-description, .bw-reference-note) {
-  color: #fffdf8;
-  text-shadow: 0 2px 18px rgba(15, 31, 45, .28);
-}
-
-body.blood-work-page main .bw-reference-tagline { text-shadow: none; }
-
-.bw-reference-tagline::before,
-.bw-reference-tagline::after {
-  background: #d8c5a1;
-  opacity: 1;
+@media (max-width: 820px) and (max-height: 700px) {
+  .bw-reference-main { padding-block: 20px; }
+  .bw-hero-title { font-size: clamp(1.65rem, 8.4vw, 2.5rem); }
+  .bw-hero-kit { width: min(100%, 41svh); margin-block: 7svh 0; }
+  .bw-reference-description { padding-block: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
