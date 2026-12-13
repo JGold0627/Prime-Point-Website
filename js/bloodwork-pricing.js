@@ -16,6 +16,7 @@
   const tiers = boxes.map(box => box.dataset.bwTier).filter(tier => tier !== 'tasso');
   const photos = lineup.querySelectorAll('[data-bw-kit]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = window.matchMedia('(max-width: 700px)');
   const audiences = { men: 'Men’s', women: 'Women’s' };
   const notes = { quest: 'Collection at a Quest location.', mobile: 'Blood collection by a mobile phlebotomist.' };
   const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -39,6 +40,71 @@
       marker.hidden = marker.dataset.bwMarkerAudience !== format;
     });
   }
+
+  // The same checkout and test list are side by side on larger screens.
+  function showPage(offer, markers) {
+    const toggle = offer.querySelector('.bw-page-toggle');
+    const checkout = offer.querySelector('.bw-pricing-purchase');
+    const included = offer.querySelector('.bw-pricing-included');
+    offer.classList.remove('is-dragging');
+    offer.style.removeProperty('--turn');
+    offer.classList.toggle('is-markers', markers);
+    toggle.textContent = markers ? 'Back to checkout' : 'Scroll to see Markers';
+    toggle.setAttribute('aria-expanded', String(markers));
+    checkout.inert = phone.matches && markers;
+    included.inert = phone.matches && !markers;
+  }
+
+  tiers.forEach(key => {
+    const offer = offers.get(key);
+    const toggle = offer.querySelector('.bw-page-toggle');
+    const onMarkers = () => offer.classList.contains('is-markers');
+    let swipe;
+
+    toggle.addEventListener('click', () => showPage(offer, !onMarkers()));
+    toggle.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      showPage(offer, event.key === 'ArrowRight');
+    });
+    offer.addEventListener('pointerdown', event => {
+      if (!phone.matches || !event.isPrimary || event.button !== 0 || event.target.closest('select, label, a, button')) return;
+      const page = offer.querySelector(onMarkers() ? '.bw-pricing-included' : '.bw-pricing-purchase');
+      const rect = page.getBoundingClientRect();
+      if (event.clientY < rect.top) return;
+      if (event.pointerType === 'mouse') event.preventDefault();
+      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, width: rect.width,
+        edge: event.clientX < rect.left || event.clientX > rect.right };
+      offer.setPointerCapture(event.pointerId);
+    });
+    offer.addEventListener('pointermove', event => {
+      if (swipe?.id !== event.pointerId) return;
+      const dx = swipe.x - event.clientX;
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(swipe.y - event.clientY)) return;
+      offer.classList.add('is-dragging');
+      if (reducedMotion.matches) return;
+      const progress = (onMarkers() ? 1 : 0) + dx / swipe.width;
+      offer.style.setProperty('--turn', Math.max(0, Math.min(1, progress)));
+    });
+    offer.addEventListener('pointerup', event => {
+      if (swipe?.id !== event.pointerId) return;
+      const dx = swipe.x - event.clientX;
+      const dy = swipe.y - event.clientY;
+      const turn = Math.abs(dx) > Math.max(38, Math.abs(dy));
+      const tapEdge = swipe.edge && Math.hypot(dx, dy) < 8;
+      showPage(offer, turn ? dx > 0 : tapEdge ? !onMarkers() : onMarkers());
+      swipe = null;
+    });
+    offer.addEventListener('lostpointercapture', event => {
+      if (swipe?.id !== event.pointerId) return;
+      swipe = null;
+      showPage(offer, onMarkers());
+    });
+    phone.addEventListener('change', () => {
+      swipe = null;
+      showPage(offer, false);
+    });
+  });
 
   function render() {
     const home = format === 'tasso';
@@ -95,11 +161,16 @@
     if (!details.hidden || learn.disabled) return;
     const selected = stage.dataset.panel;
     offers.forEach((offer, key) => { offer.hidden = key !== selected; });
-    if (selected !== 'tasso') updateOffer(offers.get(selected));
+    if (selected !== 'tasso') {
+      const offer = offers.get(selected);
+      updateOffer(offer);
+      showPage(offer, false);
+    }
     const box = lineup.querySelector('[data-position="center"]:not([hidden])');
     const lid = box.querySelector('.bw-lid');
     browser.inert = true;
     details.hidden = false;
+    if (selected !== 'tasso') offers.get(selected).querySelector('.bw-pricing-marker-list').scrollTop = 0;
     const frame = details.getBoundingClientRect();
     if (animate && (frame.top < 0 || (frame.top > 32 && frame.bottom > innerHeight))) {
       details.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
