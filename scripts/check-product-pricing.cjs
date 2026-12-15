@@ -255,5 +255,5 @@ for (const value of ['hair-monthly', 'cream-monthly', 'injectable-monthly', 'hai
     assert.equal(link.tabindex, option.dataset.checkoutUrl ? undefined : '-1');
   }
 }
-assert.equal(ghk.options.find(option => option.dataset.form === 'injectable').dataset.checkoutUrl, 'https://begin.joinprimepoint.com/start-online-visit/peptides');
+assert.equal(ghk.options.find(option => option.dataset.form === 'injectable').dataset.checkoutUrl, 'https://start.joinprimepoint.com/ghk-cu-injection');
 console.log('PASS: 21 cards, 16 product pages, price-change propagation, supply selection, CTA availability, and paused one-time plans.');
