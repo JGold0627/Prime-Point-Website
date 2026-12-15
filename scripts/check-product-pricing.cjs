@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const source = read('js/product-plans.js');
+const bpcVisit = 'https://start.joinprimepoint.com/bpc-157-injection';
 const attributes = text => Object.fromEntries([...text.matchAll(/([\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
 const dataset = attrs => Object.fromEntries(Object.entries(attrs).filter(([key]) => key.startsWith('data-')).map(([key, value]) => [key.slice(5).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]));
 const amount = text => Number(text.match(/\$([\d,.]+)/)?.[1].replaceAll(',', ''));
@@ -157,7 +158,7 @@ function verify(script, checkFallbacks = false) {
     assert.equal(combo.price.textContent, price);
     assert.equal(combo.period.textContent, months === '2' ? '/ 2 Months' : '/ Month');
     assert(combo.cta['aria-label'].includes(`${months} Month Supply, ${price}`));
-    assert.equal(combo.cta.href, 'https://begin.joinprimepoint.com/start-online-visit/peptides');
+    assert.equal(combo.cta.href, bpcVisit);
   }
   for (const id of ['glutathione', 'glutathione-nasal', 'nad-plus', 'nad-plus-nasal', 'mic-b12']) {
     const product = page(`${id}.html`, script, '?plan=single&price=1');
@@ -168,14 +169,17 @@ function verify(script, checkFallbacks = false) {
 }
 
 const original = verify(source, true);
-for (const [id, one, two] of [
-  ['bpc-157', 249, 489],
-  ['bpc-157-tb4', 349, 689],
-  ['mots-c', 229, 449],
-  ['semax', 249, 489],
-  ['epitalon', 399, 789]
+for (const [id, one, two, visit] of [
+  ['bpc-157', 249, 489, bpcVisit],
+  ['bpc-157-tb4', 349, 689, bpcVisit],
+  ['mots-c', 229, 449, 'https://start.joinprimepoint.com/mots-c-injection'],
+  ['semax', 249, 489, 'https://start.joinprimepoint.com/semax-nasal-spray'],
+  ['epitalon', 399, 789, 'https://start.joinprimepoint.com/epithalon-injection']
 ]) {
   const product = page(`${id}.html`);
+  assert.equal(product.cta.href, visit, id);
+  const links = [...product.html.matchAll(/<a\b[^>]*>\s*<span>Start Now<\/span>/gi)];
+  assert.deepEqual(links.map(([tag]) => attributes(tag).href), [visit, visit, visit], id);
   assert.equal(product.select.value, '1', id);
   assert.equal(product.price.textContent, money(one), id);
   assert.deepEqual(product.options.map(option => option.textContent), [
@@ -184,7 +188,7 @@ for (const [id, one, two] of [
   const extended = page(`${id}.html`, source, '?plan=2&price=1');
   assert.equal(extended.price.textContent, money(two), id);
   assert.equal(extended.period.textContent, '/ 2 Months', id);
-  assert.equal(extended.cta.href, 'https://begin.joinprimepoint.com/start-online-visit/peptides', id);
+  assert.equal(extended.cta.href, visit, id);
 }
 // Direct plan links select a duration and cannot override its total.
 const semaglutide = page('semaglutide.html', source, '?plan=3&price=1');
@@ -230,6 +234,12 @@ for (let i = 0; i < original.catalog.badges.length; i++) {
 verify(source.replace(/'injectable-monthly': \d+/, "'injectable-monthly': 100"));
 // Switching formulations must always use that option's checkout URL.
 const ghk = page('ghk-cu.html');
+const creamVisit = 'https://start.joinprimepoint.com/ghk-cu-topical';
+assert.deepEqual(
+  ghk.options.filter(option => option.dataset.checkoutUrl === creamVisit).map(option => option.dataset.form),
+  ['cream'],
+  'Only GHK-Cu Cream should use the topical intake'
+);
 const hair = ghk.options.find(option => option.dataset.form === 'hair');
 hair.dataset.checkoutUrl = 'https://example.test/hair-checkout';
 for (const value of ['hair-monthly', 'cream-monthly', 'injectable-monthly', 'hair-monthly', 'cream-monthly']) {
