@@ -202,7 +202,21 @@ footer{border-top:1px solid var(--hairline);background:var(--ivory)}
   <header class="site-header" data-site-header-mount aria-label="Primary navigation"></header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-picture" data-pp-reveal="off"><img class="hero-photo" src="assets/standards/prime-point-research-vials-transparent.png?v=1" width="1254" height="1254" alt="Illustrative Prime Point Health BPC-157/TB-500 medication vial beside an unbranded blue-capped BPC-157 and TB-500 research vial labeled Research Use Only at the bottom" fetchpriority="high" decoding="async">
+      <div class="hero-picture" data-pp-reveal="off">
+        <svg class="hero-photo" viewBox="0 0 1254 1254" display="block" role="img" aria-label="Illustrative Prime Point Health BPC-157/TB-4 medication vial beside a blue-capped BPC-157 and TB-4 vial labeled Research Use Only">
+          <image id="comparison-vials" href="assets/standards/prime-point-research-vials-transparent.png?v=1" width="1254" height="1254"/>
+          <!-- Use the blank strip on each vial as the background for its editable product name. -->
+          <svg x="200" y="728" width="350" height="45" viewBox="200 708 350 14" preserveAspectRatio="none" overflow="hidden">
+            <use href="#comparison-vials"/>
+          </svg>
+          <svg x="697" y="626" width="263" height="66" viewBox="697 693 263 10" preserveAspectRatio="none" overflow="hidden">
+            <use href="#comparison-vials"/>
+          </svg>
+          <g font-family="Arial, sans-serif" font-weight="700" fill="#0b1c36" aria-hidden="true">
+            <text x="373" y="764" text-anchor="middle" font-size="39" letter-spacing="2">BPC-157/TB-4</text>
+            <text x="702" y="684" font-size="73" fill="#070e2b">TB-4</text>
+          </g>
+        </svg>
         <p class="hero-image-caption">Photo illustration only; not an exact replica.</p></div>
       <div class="shell hero-inner">
         <div class="hero-content" data-pp-reveal="fade">
