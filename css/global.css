@@ -1689,6 +1689,8 @@ img {
 .pp-footer-intro > p { margin-bottom: 20px; }
 .pp-footer-intro > a { display: block; width: fit-content; font-size: .87rem; line-height: 1.5; }
 .pp-footer-intro > a + a { margin-top: 14px; }
+.pp-footer-intro > a.pp-footer-seal { margin-top: 24px; padding: 0; }
+.pp-footer-seal img { display: block; }
 .pp-footer-compact { padding-block: clamp(28px, 4vw, 48px); }
 .pp-footer-medications a { display: block; width: fit-content; margin-top: 14px; font-size: .9rem; line-height: 1.5; }
 .pp-footer-follow > p { font-size: .9rem; line-height: 1.5; }

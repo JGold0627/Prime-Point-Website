@@ -58,15 +58,15 @@
             <p aria-live="polite" aria-atomic="true"><strong>$139</strong><span>/ Month</span></p>
           </div>
           <p class="wellness-product-intro">GHK-Cu is a naturally occurring copper-binding peptide found in the body. Researchers study its role in maintaining and repairing the tissue that gives skin its strength and structure.</p>
-          <div class="product-plan-options" id="product-plan-options" data-product-option-prices="ghk-cu">
+          <div class="product-plan-options product-plan-options--purchase" id="product-plan-options" data-product-option-prices="ghk-cu">
             <div class="product-plan-field">
               <label for="product-plan">Pick your option</label>
               <div class="product-plan-select-wrap">
                 <select id="product-plan" name="plan" required>
                   <!-- Each formulation controls its heading, product details and Start Now destination. -->
-                  <option value="cream-monthly" data-form="cream" data-product-title="GHK-Cu Cream" data-checkout-url="https://start.joinprimepoint.com/ghk-cu-topical" data-price="$139" data-months="1" data-size="30 grams" selected>GHK-Cu Cream - $139 / Month (30 grams)</option>
-                  <option value="hair-monthly" data-form="hair" data-product-title="GHK-Cu Hair Foam" data-product-spec="Contains Finasteride and latanoprost" data-checkout-url="https://start.joinprimepoint.com/ghk-cu-finasteride-latanoprost-hair-foam" data-price="$139" data-months="1">GHK-Cu Hair Treatment - $139 / Month</option>
-                  <option value="injectable-monthly" data-form="injectable" data-product-title="GHK-Cu" data-checkout-url="https://begin.joinprimepoint.com/start-online-visit/peptides" data-price="$179" data-months="1" data-size="30 mg">GHK-Cu Injectable - $179 / Month (30 mg)</option>
+                  <option value="cream-monthly" data-form="cream" data-product-title="GHK-Cu Cream" data-checkout-url="https://start.joinprimepoint.com/ghk-cu-topical" data-price="$139" data-months="1" data-size="30 grams" selected>Cream · 1 Month Supply - $139</option>
+                  <option value="hair-monthly" data-form="hair" data-product-title="GHK-Cu Hair Foam" data-product-spec="Contains Finasteride and latanoprost" data-checkout-url="https://start.joinprimepoint.com/ghk-cu-finasteride-latanoprost-hair-foam" data-price="$139" data-months="1">Hair Foam · 1 Month Supply - $139</option>
+                  <option value="injectable-monthly" data-form="injectable" data-product-title="GHK-Cu" data-checkout-url="https://begin.joinprimepoint.com/start-online-visit/peptides" data-price="$179" data-months="1" data-size="30 mg">Injectable · 1 Month Supply - $179</option>
                 </select>
               </div>
             </div>
@@ -495,7 +495,7 @@
         </div>
       </div>
     </footer>
-    <script src="js/product-plans.js?v=46"></script>
+    <script src="js/product-plans.js?v=52"></script>
     <script>
       const planSelect = document.getElementById('product-plan');
       const productTitle = document.querySelector('[data-product-title-name]');
@@ -529,7 +529,7 @@
         for (const productAction of productActions) {
           const productCta = productAction.querySelector('a');
           productCta.href = option.dataset.checkoutUrl;
-          productCta.setAttribute('aria-label', `Start Now with ${option.text}`);
+          productCta.setAttribute('aria-label', `Start Now with GHK-Cu ${option.text}`);
         }
       }
       planSelect.addEventListener('change', () => {

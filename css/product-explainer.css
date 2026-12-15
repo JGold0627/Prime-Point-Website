@@ -134,3 +134,19 @@
 @media (max-width: 760px) {
   .product-explainer-semax .product-gallery-frame { min-height: 28rem; }
 }
+
+@media (max-width: 500px) {
+  .product-explainer-bpc-pair .product-gallery-frame {
+    width: 100%;
+    min-height: 29rem;
+  }
+  .product-explainer-bpc-pair .product-infographic {
+    padding: 16px;
+    gap: 8px;
+  }
+  .product-explainer-bpc-pair .product-infographic-step {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-block: 7px;
+  }
+}

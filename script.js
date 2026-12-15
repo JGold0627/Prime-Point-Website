@@ -380,6 +380,14 @@ if (!document.querySelector("footer[data-site-footer-preserve]")) {
     }
     if (currentPage === href) link.setAttribute("aria-current", "page");
   });
+
+  if (!siteFooter.querySelector(".pp-footer-seal")) {
+    footerIntro.insertAdjacentHTML("beforeend", `
+      <a class="pp-footer-seal" href="https://www.legitscript.com/websites/?checker_keywords=joinprimepoint.com" target="_blank" rel="noopener noreferrer" title="Verify LegitScript Approval for www.joinprimepoint.com">
+        <img src="https://static.legitscript.com/seals/52517288.png" alt="Verify Approval for www.joinprimepoint.com" width="73" height="79" />
+      </a>
+    `);
+  }
 }
 
 const mobileNavToggle = document.querySelector(".mobile-nav-toggle");

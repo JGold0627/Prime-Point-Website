@@ -280,6 +280,11 @@ main {
   font-size: clamp(2rem, 3vw, 3.2rem);
 }
 
+.semaglutide-plan-field,
+.semaglutide-cta {
+  width: min(100%, 430px);
+}
+
 .semaglutide-plan-field {
   margin: 22px 0 0;
 }
@@ -323,7 +328,6 @@ main {
 }
 
 .semaglutide-cta {
-  width: min(100%, 430px);
   min-height: 68px;
   display: inline-flex;
   align-items: center;

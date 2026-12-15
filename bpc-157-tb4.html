@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/global.css?v=20261130-site-reveal" />
     <link rel="stylesheet" href="css/wellness-product.css?v=16" />
     <link rel="stylesheet" href="css/glutathione.css?v=12" />
-    <link rel="stylesheet" href="css/product-explainer.css?v=2" />
+    <link rel="stylesheet" href="css/product-explainer.css?v=3" />
     <link rel="stylesheet" href="css/product-plans.css?v=7" />
     <link rel="stylesheet" href="css/section-headings.css?v=3" />
     <link rel="stylesheet" href="css/peptide-profile.css?v=23" />
@@ -20,24 +20,23 @@
     <main class="wellness-product-main" id="main-content">
       <nav class="wellness-breadcrumb" aria-label="Breadcrumb"><a href="peptides.html#lineup-stage">Peptide lineup</a><span aria-hidden="true">/</span><span aria-current="page">BPC-157 / TB-4</span></nav>
       <section class="wellness-product-layout" aria-labelledby="product-title">
-        <div class="wellness-product-gallery product-plan-gallery product-explainer-bpc-157" data-product-gallery>
+        <div class="wellness-product-gallery product-plan-gallery product-explainer-bpc-157 product-explainer-bpc-pair" data-product-gallery>
           <figure class="wellness-product-photo product-gallery-frame is-vial">
             <img src="assets/products/bpc-157-tb4-limestone.png" alt="Prime Point Health BPC-157/TB-4 vial labeled Medication, Injectable, Rx Only" width="1122" height="1402" fetchpriority="high" data-product-photo />
             <div class="product-infographic" data-product-information hidden aria-labelledby="research-overview-title">
-              <p class="product-infographic-label" id="research-overview-title">How BPC-157 Works</p>
-              <p class="product-infographic-intro">Early research explores how BPC-157 may influence tissue repair.</p>
+              <p class="product-infographic-label" id="research-overview-title">How the Pair Works</p>
               <div class="product-infographic-flow">
                 <div class="product-infographic-step">
                   <h3>Soft tissue</h3>
-                  <p>Research suggests that BPC-157 might aid in the repair signaling of tendons, ligaments, and muscles.</p>
+                  <p>BPC-157 has been studied for its potential role in tissue-repair signaling involving tendons, ligaments, and muscles.</p>
                 </div>
                 <div class="product-infographic-step">
-                  <h3>Blood vessels</h3>
-                  <p>In animal studies, BPC-157 increased blood vessel growth into injured tissue.</p>
+                  <h3>Cell movement</h3>
+                  <p>TB-4 is involved in cellular movement and organization, processes researchers are studying in wound healing and tissue repair.</p>
                 </div>
                 <div class="product-infographic-step">
-                  <h3>Gut lining</h3>
-                  <p>Early research suggests BPC-157 may help protect the gut lining from damage and support the repair of injured intestinal tissue.</p>
+                  <h3>Repair pathways</h3>
+                  <p>Both peptides have been investigated for their roles in blood-vessel formation and tissue remodeling, which are important areas of research in the body's natural repair processes.</p>
                 </div>
               </div>
               <p class="product-infographic-disclaimer">Investigational and not FDA-approved. Studied mostly in cells and animals.</p>
@@ -45,7 +44,7 @@
           </figure>
           <div class="wellness-product-thumbnails" role="group" aria-label="BPC-157 / TB-4 gallery views">
             <button type="button" aria-label="View BPC-157 / TB-4 vial" aria-pressed="true" data-product-image="assets/products/bpc-157-tb4-limestone.png" data-product-alt="Prime Point Health BPC-157/TB-4 vial labeled Medication, Injectable, Rx Only"><img src="assets/products/bpc-157-tb4-limestone.png" alt="" /></button>
-            <button class="product-info-thumbnail" type="button" aria-label="View how BPC-157 works" aria-pressed="false" data-product-view="information">
+            <button class="product-info-thumbnail" type="button" aria-label="View how the pair works" aria-pressed="false" data-product-view="information">
               <span class="product-thumbnail-preview" data-product-information-preview="product" aria-hidden="true"></span>
             </button>
           </div>
@@ -55,15 +54,16 @@
           <h1 class="glutathione-product-title" id="product-title"><span data-product-title-name>BPC-157 / TB-4</span><sup>Rx</sup></h1>
           <p class="glutathione-product-spec">5 mg/mL &middot; 3 mL</p>
           <div class="product-plan-price">
-            <p aria-live="polite" aria-atomic="true"><strong>$349</strong><span>/ Month</span></p>
+            <p aria-live="polite" aria-atomic="true"><strong data-plan-price>$349</strong><span data-plan-period>/ Month</span></p>
           </div>
-          <p class="wellness-product-intro">BPC-157 is being studied for blood vessel growth and repair signaling. TB-4 (thymosin beta-4) is the full-length peptide from which the synthetic fragment TB-500 is derived. Research remains largely limited to laboratory and animal studies, and the combination's benefits in humans have not been established.</p>
-          <div class="product-plan-options product-plan-options--purchase" id="product-plan-options" data-product-option-prices="bpc-157">
+          <p class="wellness-product-intro">Early research explores the combined use of BPC-157 and TB-4 (thymosin beta-4), two peptides studied for their potential roles in angiogenesis, soft-tissue recovery, and inflammation control. TB-4 is the full-length peptide from which the synthetic fragment TB-500 is derived. Research remains largely limited to laboratory and animal studies, and the combination's benefits in humans have not been established.</p>
+          <div class="product-plan-options product-plan-options--purchase" id="product-plan-options" data-product-plans="bpc-157-tb4">
             <div class="product-plan-field">
               <label for="product-plan">Choose your plan</label>
               <div class="product-plan-select-wrap">
                 <select id="product-plan" name="plan" required>
-                  <option value="bpc-157-tb4" data-plan-name="BPC-157 / TB-4" data-monthly-price="349" selected>1 Month Subscription - $349 / Month</option>
+                  <option value="1" selected>1 Month Supply - $349</option>
+                  <option value="2">2 Month Supply - $689</option>
                 </select>
               </div>
             </div>
@@ -72,7 +72,7 @@
               <img src="assets/payment-providers/klarna.svg" alt="Klarna" width="1448" height="609" />
               <img src="assets/payment-providers/afterpay.svg" alt="Afterpay" width="395" height="136" />
             </div>
-            <a class="wellness-product-cta product-plan-continue" href="https://begin.joinprimepoint.com/start-online-visit/peptides" aria-label="Start Now with BPC-157 / TB-4"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
+            <a class="wellness-product-cta product-plan-continue" data-plan-cta href="https://begin.joinprimepoint.com/start-online-visit/peptides" aria-label="Start Now with BPC-157 / TB-4"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="wellness-product-review-note">Prescription only when clinically appropriate. Eligibility and results vary. Cancel anytime.</p>
           <ul class="wellness-product-features"><li>Licensed-provider review</li><li>Personalized care, 100% online</li><li>Independent third-party testing</li></ul>
@@ -495,42 +495,8 @@
         </div>
       </div>
     </footer>
-    <script src="js/product-plans.js?v=48"></script>
+    <script src="js/product-plans.js?v=51"></script>
     <script>
-      const bpcPlanSelect = document.getElementById('product-plan');
-      const bpcProductTitle = document.querySelector('[data-product-title-name]');
-      const bpcPlanPrice = document.querySelector('.product-plan-price strong');
-      const bpcPlanAction = document.querySelector('.product-plan-continue');
-      const bpcPhotoButton = document.querySelector('[data-product-image]');
-      const bpcProductPhoto = document.querySelector('[data-product-photo]');
-      const bpcPlanPhotos = {
-        'bpc-157-tb4': { src: 'assets/products/bpc-157-tb4-limestone.png', alt: 'Prime Point Health BPC-157/TB-4 vial labeled Medication, Injectable, Rx Only' }
-      };
-      const updateBpcPlan = () => {
-        const selected = bpcPlanSelect.selectedOptions[0];
-        if (!selected) return;
-        const name = selected.dataset.planName;
-        bpcProductTitle.textContent = name;
-        const price = new Intl.NumberFormat('en-US', {
-          style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
-        }).format(Number(selected.dataset.monthlyPrice));
-        bpcPlanPrice.textContent = price;
-        bpcPlanAction?.setAttribute('aria-label', `Start Now with ${name}, ${price} per Month`);
-        const photo = bpcPlanPhotos[selected.value];
-        bpcPhotoButton.dataset.productImage = photo.src;
-        bpcPhotoButton.dataset.productAlt = photo.alt;
-        bpcPhotoButton.setAttribute('aria-label', `View ${name} vial`);
-        bpcPhotoButton.querySelector('img').src = photo.src;
-        bpcProductPhoto.src = photo.src;
-        bpcProductPhoto.alt = photo.alt;
-      };
-      bpcPlanSelect.addEventListener('change', () => {
-        updateBpcPlan();
-        bpcPhotoButton.click();
-      });
-      window.addEventListener('pageshow', updateBpcPlan);
-      updateBpcPlan();
-
       const careStrip = document.querySelector('.care-strip');
       const careTrack = careStrip.querySelector('.care-strip-track');
       const careRepeat = careTrack.firstElementChild.cloneNode(true);

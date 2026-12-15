@@ -4286,7 +4286,7 @@ body.home-page h2.home-feature-title {
   display: grid;
   justify-items: center;
   gap: clamp(16px, 1.8vw, 28px);
-  padding: clamp(26px, 2.4vw, 40px) clamp(16px, 3vw, 48px);
+  padding: clamp(26px, 2.4vw, 40px) clamp(16px, 3vw, 48px) clamp(42px, 4vw, 64px);
   background: var(--home-warm-ivory);
   color: var(--home-prime-navy);
   font-family: "Manrope", "Segoe UI", Arial, sans-serif;
@@ -4462,7 +4462,10 @@ body.home-page h2.home-feature-title {
   .home-online-care-features p { max-width: 44ch; }
 }
 
-.home-metabolic-panel { background: #e8e5dd; }
+/* Soften the bright left sky while preserving the cyclist's silhouette. */
+.home-metabolic-panel {
+  background: linear-gradient(120deg, #d1dade, #f2e8da 44%, #fff 73%);
+}
 .home-weight-photo,
 .home-metabolic-photo,
 .home-peptide-photo {
@@ -4477,6 +4480,7 @@ body.home-page h2.home-feature-title {
 .home-metabolic-photo {
   object-position: 51% top;
   filter: saturate(.75);
+  mix-blend-mode: multiply;
 }
 
 .home-weight-photo {

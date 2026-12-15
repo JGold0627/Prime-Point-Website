@@ -55,15 +55,16 @@
           <h1 class="glutathione-product-title" id="product-title">Epitalon<sup>Rx</sup></h1>
           <p class="glutathione-product-spec">25 mg/mL &middot; 6 mL</p>
           <div class="product-plan-price">
-            <p aria-live="polite" aria-atomic="true"><strong>$399</strong><span>/ Month</span></p>
+            <p aria-live="polite" aria-atomic="true"><strong data-plan-price>$399</strong><span data-plan-period>/ Month</span></p>
           </div>
           <p class="wellness-product-intro">Epitalon is a synthetic peptide modeled after a substance associated with the pineal gland, which helps regulate the body’s sleep-wake cycle. Researchers are studying its potential connection to cellular aging and the body’s internal clock.</p>
-          <div class="product-plan-options product-plan-options--purchase" id="product-plan-options" data-product-option-prices="epitalon">
+          <div class="product-plan-options product-plan-options--purchase" id="product-plan-options" data-product-plans="epitalon">
             <div class="product-plan-field">
               <label for="product-plan">Choose your plan</label>
               <div class="product-plan-select-wrap">
                 <select id="product-plan" name="plan" required>
-                  <option value="epitalon" data-plan-name="Epitalon" data-monthly-price="399" selected>1 Month Subscription - $399 / Month</option>
+                  <option value="1" selected>1 Month Supply - $399</option>
+                  <option value="2">2 Month Supply - $789</option>
                 </select>
               </div>
             </div>
@@ -72,7 +73,7 @@
               <img src="assets/payment-providers/klarna.svg" alt="Klarna" width="1448" height="609" />
               <img src="assets/payment-providers/afterpay.svg" alt="Afterpay" width="395" height="136" />
             </div>
-            <a class="wellness-product-cta product-plan-continue" aria-label="Start Now with Epitalon" href="https://begin.joinprimepoint.com/start-online-visit/peptides"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
+            <a class="wellness-product-cta product-plan-continue" data-plan-cta aria-label="Start Now with Epitalon" href="https://begin.joinprimepoint.com/start-online-visit/peptides"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="wellness-product-review-note">Prescription only when clinically appropriate. Eligibility and results vary. Cancel anytime.</p>
           <ul class="wellness-product-features"><li>Licensed-provider review</li><li>Personalized care, 100% online</li><li>Independent third-party testing</li></ul>
@@ -492,25 +493,8 @@
         </div>
       </div>
     </footer>
-    <script src="js/product-plans.js?v=46"></script>
+    <script src="js/product-plans.js?v=54"></script>
     <script>
-      const bpcPlanSelect = document.getElementById('product-plan');
-      const bpcPlanPrice = document.querySelector('.product-plan-price strong');
-      const bpcPlanAction = document.querySelector('.product-plan-continue');
-      const updateBpcPlan = () => {
-        const selected = bpcPlanSelect.selectedOptions[0];
-        if (!selected) return;
-        const name = selected.dataset.planName;
-        const price = new Intl.NumberFormat('en-US', {
-          style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
-        }).format(Number(selected.dataset.monthlyPrice));
-        bpcPlanPrice.textContent = price;
-        bpcPlanAction?.setAttribute('aria-label', `Start Now with ${name}, ${price} per Month`);
-      };
-      bpcPlanSelect.addEventListener('change', updateBpcPlan);
-      window.addEventListener('pageshow', updateBpcPlan);
-      updateBpcPlan();
-
       const careStrip = document.querySelector('.care-strip');
       const careTrack = careStrip.querySelector('.care-strip-track');
       const careRepeat = careTrack.firstElementChild.cloneNode(true);

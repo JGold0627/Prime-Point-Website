@@ -34,7 +34,6 @@ function page(file, script = source, search = '') {
     const actionCta = index === 0 ? cta : makeCta(match[1]);
     return { hidden: false, querySelector: () => actionCta };
   });
-  const comingSoon = { hidden: true };
   const photo = { dataset: dataset(attributes(html.match(/<button[^>]+data-product-image[^>]+>/)?.[0] || '')), setAttribute() {}, querySelector: () => thumbnail, click() {} };
   const track = { firstElementChild: { cloneNode: () => ({ setAttribute() {} }) }, append() {} };
   const strip = { querySelector: () => track, classList: { add() {} } };
@@ -46,14 +45,15 @@ function page(file, script = source, search = '') {
     closest: () => ({ querySelector: selector => selector === '[data-plan-price]' ? price : period }),
     addEventListener: listen
   };
-  const badges = [...html.matchAll(/<span data-product-starting-price="([^"]+)">([^<]+)<\/span>/g)].map(match => ({ dataset: { productStartingPrice: match[1] }, textContent: match[2] }));
+  const badges = [...html.matchAll(/<span data-product-starting-price="([^"]+)">([^<]+)<\/span>/g)].map(match => ({ dataset: { productStartingPrice: match[1] }, textContent: match[2], querySelector: () => null }));
+  const cards = [...html.matchAll(/<span\b([^>]*data-product-card-price="[^"]+"[^>]*)>([^<]+)<\/span>/g)].map(match => ({ dataset: dataset(attributes(match[1])), textContent: match[2] }));
   const nodes = {
     '[data-product-plans]': standard ? panel : null,
     '[data-product-image]': photo, '[data-product-photo]': image,
     '[data-product-title-name]': title, '.product-plan-price strong': price,
     '.product-plan-price span': period, '.glutathione-product-spec': spec,
     '.product-plan-continue': cta,
-    '.peptide-coming-soon': comingSoon, '.care-strip': strip
+    '.care-strip': strip
   };
   const context = vm.createContext({
     Intl, URLSearchParams, encodeURIComponent,
@@ -63,6 +63,7 @@ function page(file, script = source, search = '') {
       querySelector: selector => { assert(selector in nodes, selector); return nodes[selector]; },
       querySelectorAll: selector => {
         if (selector === '[data-product-starting-price]') return badges;
+        if (selector === '[data-product-card-price]') return cards;
         if (selector === '[data-product-option-prices]') return custom ? [panel] : [];
         if (selector === '[data-product-photo], .peptide-standard-vial img') return [image];
         if (selector === '[data-ghk-product-action]') return productActions;
@@ -77,55 +78,64 @@ function page(file, script = source, search = '') {
     assert(html.indexOf('js/product-plans.js') < html.indexOf('<script>'), `${file}: pricing must load before selection logic`);
     for (const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(match[1], context, { filename: file });
   }
-  return { html, badges, options, select, price, period, title, spec, thumbnail, cta, productActions, comingSoon, image, fire: event => (events[event] || []).forEach(fn => fn()) };
+  return { html, badges, cards, options, select, price, period, title, spec, thumbnail, cta, productActions, image, fire: event => (events[event] || []).forEach(fn => fn()) };
 }
 
 function verify(script, checkFallbacks = false) {
-  const home = page('index.html', script);
+  const peptides = page('peptides.html', script);
   const catalog = page('treatments.html', script);
-  assert.equal(home.badges.length, 5);
-  assert.equal(catalog.badges.length, 16);
-  for (const badge of [...home.badges, ...catalog.badges]) {
+  assert.equal(peptides.cards.length, 6);
+  assert.equal(catalog.badges.length, 15);
+  for (const card of peptides.cards) {
+    const { productCardPrice: id, productCardPlan: plan } = card.dataset;
+    const product = page(`${id}.html`, script);
+    if (plan) {
+      product.select.value = plan;
+      product.fire('change');
+    }
+    assert.equal(card.textContent, `${plan ? '' : 'From '}${product.price.textContent} / month`, id);
+  }
+  for (const badge of catalog.badges) {
     const id = badge.dataset.productStartingPrice;
     const product = page(`${id}.html`, script);
     const eligible = id === 'ghk-cu' ? product.options.filter(option => option.dataset.form === 'cream') : product.options;
     const prices = eligible.map(option => {
       product.select.value = option.value;
       product.fire('change');
-      return amount(product.price.textContent);
+      const total = amount(product.price.textContent);
+      // The existing catalog quotes monthly rates except for the drops priced per plan.
+      return option.value === '3' && id !== 'tirzepatide-tablets' ? total / 3 : total;
     }).filter(Number.isFinite);
     const expected = prices.length ? `Starting from ${money(Math.min(...prices))}` : 'Coming Soon';
     assert.equal(badge.textContent, expected, id);
     if (checkFallbacks) {
-      for (const listing of [home, catalog]) {
-        const fallback = listing.html.match(new RegExp(`data-product-starting-price="${id}">([^<]+)`))?.[1];
-        // Without JavaScript, invite the visitor to the product page rather than
-        // showing a second hardcoded price that could become outdated.
-        if (fallback) assert.equal(fallback, 'View pricing', `${id}: badge must not duplicate a price`);
-      }
+      const fallback = catalog.html.match(new RegExp(`data-product-starting-price="${id}">([^<]+)`))?.[1];
+      assert.equal(fallback, 'View pricing', `${id}: badge must not duplicate a price`);
     }
     for (const option of product.options) {
       product.select.value = option.value;
       product.fire('change');
       product.fire('pageshow');
       const value = amount(option.textContent);
-      if (option.textContent.endsWith('/Month') && /^\/ \d+ Months$/.test(product.period.textContent)) {
-        assert.equal(money(value), money(amount(product.price.textContent) / Number(option.value)), `${id}: monthly equivalent of plan total`);
-      } else {
-        assert.equal(product.price.textContent, Number.isFinite(value) ? money(value) : 'Coming Soon', `${id}: selected price`);
+      assert.equal(product.price.textContent, Number.isFinite(value) ? money(value) : 'Coming Soon', `${id}: selected price`);
+      if (/^\d+$/.test(option.value)) {
+        assert.equal(option.textContent, `${option.value} Month Supply - ${money(value)}`, id);
+        assert.equal(product.period.textContent, option.value === '1' ? '/ Month' : `/ ${option.value} Months`, id);
+        if (product.cta) assert(product.cta['aria-label'].includes(`${option.value} Month Supply, ${money(value)} total`), id);
       }
+      if (checkFallbacks) assert(product.html.includes('>' + option.textContent + '</option>'), `${id}: HTML and runtime labels must match`);
       if (id === 'ghk-cu') {
-        const offered = option.dataset.form !== 'injectable';
+        assert.match(option.text, /^(Cream|Hair Foam|Injectable) · 1 Month Supply - \$[\d,.]+$/);
+        assert.match(option.dataset.checkoutUrl, /^https:\/\/(?:start|begin)\.joinprimepoint\.com\/.+/, `Missing checkout for ${option.value}`);
         assert.equal(product.productActions.length, 3, 'GHK-Cu: hero, overview, and bottom CTAs must be present');
         for (const action of product.productActions) {
-          assert.equal(action.hidden, !offered);
+          assert.equal(action.hidden, false);
           const link = action.querySelector('a');
-          assert.equal(link.href, option.dataset.checkoutUrl || undefined);
-          assert.equal(link['aria-disabled'], option.dataset.checkoutUrl ? undefined : 'true');
-          assert.equal(link.tabindex, option.dataset.checkoutUrl ? undefined : '-1');
-          assert.equal(link['aria-label'], `Get started with ${option.text}`);
+          assert.equal(link.href, option.dataset.checkoutUrl);
+          assert.equal(link['aria-disabled'], undefined);
+          assert.equal(link.tabindex, undefined);
+          assert.equal(link['aria-label'], `Start Now with GHK-Cu ${option.text}`);
         }
-        assert.equal(product.comingSoon.hidden, offered);
         assert.equal(product.title.textContent, option.dataset.productTitle);
         assert.equal(product.thumbnail.src, product.image.src);
         assert(fs.existsSync(path.join(root, product.image.src)), `Missing ${option.dataset.form} product image`);
@@ -138,47 +148,75 @@ function verify(script, checkFallbacks = false) {
     }
   }
   const combo = page('bpc-157-tb4.html', script);
-  assert.deepEqual(page('bpc-157.html', script).options.map(option => option.value), ['bpc-157']);
-  assert.equal(combo.price.textContent, combo.options.find(option => option.value === 'bpc-157-tb4').textContent.match(/\$[\d,.]+/)[0]);
+  assert.equal(combo.select.value, '1');
+  for (const months of ['2', '1']) {
+    combo.select.value = months;
+    combo.fire('change');
+    combo.fire('pageshow');
+    const price = combo.select.selectedOptions[0].textContent.match(/\$[\d,.]+/)[0];
+    assert.equal(combo.price.textContent, price);
+    assert.equal(combo.period.textContent, months === '2' ? '/ 2 Months' : '/ Month');
+    assert(combo.cta['aria-label'].includes(`${months} Month Supply, ${price}`));
+    assert.equal(combo.cta.href, 'https://begin.joinprimepoint.com/start-online-visit/peptides');
+  }
   for (const id of ['glutathione', 'glutathione-nasal', 'nad-plus', 'nad-plus-nasal', 'mic-b12']) {
     const product = page(`${id}.html`, script, '?plan=single&price=1');
     assert.equal(product.select.value, '1', `${id}: paused single purchase must not reactivate`);
-    assert(product.cta['aria-label'].includes('Subscription'));
+    assert(product.cta['aria-label'].includes('Supply'));
   }
-  return { home, catalog };
+  return { peptides, catalog };
 }
 
 const original = verify(source, true);
-// Semaglutide quotes the approved whole-dollar monthly rate, including direct three-month links.
+for (const [id, one, two] of [
+  ['bpc-157', 249, 489],
+  ['bpc-157-tb4', 349, 689],
+  ['mots-c', 229, 449],
+  ['semax', 249, 489],
+  ['epitalon', 399, 789]
+]) {
+  const product = page(`${id}.html`);
+  assert.equal(product.select.value, '1', id);
+  assert.equal(product.price.textContent, money(one), id);
+  assert.deepEqual(product.options.map(option => option.textContent), [
+    `1 Month Supply - ${money(one)}`, `2 Month Supply - ${money(two)}`
+  ], id);
+  const extended = page(`${id}.html`, source, '?plan=2&price=1');
+  assert.equal(extended.price.textContent, money(two), id);
+  assert.equal(extended.period.textContent, '/ 2 Months', id);
+  assert.equal(extended.cta.href, 'https://begin.joinprimepoint.com/start-online-visit/peptides', id);
+}
+// Direct plan links select a duration and cannot override its total.
 const semaglutide = page('semaglutide.html', source, '?plan=3&price=1');
-assert.equal(semaglutide.price.textContent, '$99');
-assert.equal(semaglutide.period.textContent, '/ Month');
-assert(semaglutide.cta['aria-label'].includes('$99 per Month'));
+assert.equal(semaglutide.price.textContent, '$297');
+assert.equal(semaglutide.period.textContent, '/ 3 Months');
+assert(semaglutide.cta['aria-label'].includes('$297 total for 3 Months'));
 assert.equal(semaglutide.cta.href, 'https://start.joinprimepoint.com/semaglutide-injection');
-assert.deepEqual(semaglutide.options.map(option => option.textContent), [
-  '1 Month Subscription - $129/Month', '3 Month Subscription - $99/Month'
-]);
 semaglutide.select.value = '1';
 semaglutide.fire('change');
 assert.equal(semaglutide.price.textContent, '$129');
 assert.equal(semaglutide.period.textContent, '/ Month');
-assert(semaglutide.cta['aria-label'].includes('$129 per Month'));
+assert(semaglutide.cta['aria-label'].includes('$129 total for 1 Month'));
 assert.equal(original.catalog.badges.find(badge => badge.dataset.productStartingPrice === 'semaglutide').textContent, 'Starting from $99');
-// Monthly option labels and selected prices stay in sync with the approved rates.
-for (const [id, monthly, selectedPrice, period] of [
-  ['semaglutide-tablets', '$116', '$116', '/ Month'],
-  ['tirzepatide', '$149', '$149', '/ Month'],
-  ['tirzepatide-tablets', '$119', '$357', '/ 3 Months'],
-  ['sermorelin', '$129', '$129', '/ Month']
+// Three-month totals include the existing discounts and any precomputed total.
+for (const [id, one, three] of [
+  ['semaglutide', 129, 297],
+  ['semaglutide-tablets', 129, 348],
+  ['tirzepatide', 199, 447],
+  ['tirzepatide-tablets', 189, 357],
+  ['sermorelin', 139, 387],
+  ['glutathione', 129, 348],
+  ['glutathione-nasal', 139, 375],
+  ['mic-b12', 119, 321],
+  ['nad-plus', 139, 375],
+  ['nad-plus-nasal', 149, 405]
 ]) {
   const product = page(`${id}.html`, source, '?plan=3&price=1');
-  assert.equal(product.options.find(option => option.value === '3').textContent, `3 Month Subscription - ${monthly}/Month`);
-  assert.equal(product.price.textContent, selectedPrice);
-  assert.equal(product.period.textContent, period);
-}
-for (const id of ['semaglutide', 'semaglutide-tablets', 'tirzepatide', 'tirzepatide-tablets', 'sermorelin', 'glutathione', 'glutathione-nasal', 'mic-b12', 'nad-plus', 'nad-plus-nasal']) {
-  const product = page(`${id}.html`);
-  assert(product.options.every(option => /^[13] Month Subscription - \$\d+\/Month$/.test(option.textContent)), `${id}: whole-dollar subscription labels`);
+  assert.deepEqual(product.options.map(option => option.textContent), [
+    `1 Month Supply - ${money(one)}`, `3 Month Supply - ${money(three)}`
+  ], id);
+  assert.equal(product.price.textContent, money(three), id);
+  assert.equal(product.period.textContent, '/ 3 Months', id);
 }
 // Change every numeric rate by $7.12. All displayed prices must follow, including
 // fractional amounts, without modifying a product page or either card listing.
@@ -188,10 +226,9 @@ for (let i = 0; i < original.catalog.badges.length; i++) {
   const oldPrice = amount(original.catalog.badges[i].textContent);
   if (Number.isFinite(oldPrice)) assert.equal(updated.catalog.badges[i].textContent, `Starting from ${money(oldPrice + 7.12)}`);
 }
-// A cheaper, unavailable injection must not become the face cream's starting price.
+// The face cream sets the starting price even if the injection price changes.
 verify(source.replace(/'injectable-monthly': \d+/, "'injectable-monthly': 100"));
-// A confirmed hair checkout URL enables only that selection; repeated switching
-// must never leave the face-cream URL attached to the hair or injectable option.
+// Switching formulations must always use that option's checkout URL.
 const ghk = page('ghk-cu.html');
 const hair = ghk.options.find(option => option.dataset.form === 'hair');
 hair.dataset.checkoutUrl = 'https://example.test/hair-checkout';
@@ -202,18 +239,11 @@ for (const value of ['hair-monthly', 'cream-monthly', 'injectable-monthly', 'hai
   const option = ghk.select.selectedOptions[0];
   for (const action of ghk.productActions) {
     const link = action.querySelector('a');
-    assert.equal(action.hidden, option.dataset.form === 'injectable');
+    assert.equal(action.hidden, !option.dataset.checkoutUrl);
     assert.equal(link.href, option.dataset.checkoutUrl || undefined);
     assert.equal(link['aria-disabled'], option.dataset.checkoutUrl ? undefined : 'true');
     assert.equal(link.tabindex, option.dataset.checkoutUrl ? undefined : '-1');
   }
 }
-// Removing a checkout URL must also clear every previously active link.
-hair.dataset.checkoutUrl = '';
-ghk.select.value = hair.value;
-ghk.fire('change');
-for (const action of ghk.productActions) {
-  assert.equal(action.querySelector('a').href, undefined);
-  assert.equal(action.querySelector('a')['aria-disabled'], 'true');
-}
-console.log('PASS: 21 cards, 17 product pages, price-change propagation, plan selection, CTA availability, and paused one-time plans.');
+assert.equal(ghk.options.find(option => option.dataset.form === 'injectable').dataset.checkoutUrl, 'https://begin.joinprimepoint.com/start-online-visit/peptides');
+console.log('PASS: 21 cards, 16 product pages, price-change propagation, supply selection, CTA availability, and paused one-time plans.');

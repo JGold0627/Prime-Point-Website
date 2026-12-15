@@ -55,15 +55,16 @@
           <h1 class="glutathione-product-title" id="product-title">MOTS-c<sup>Rx</sup></h1>
           <p class="glutathione-product-spec">10 mg/mL &middot; 2 mL</p>
           <div class="product-plan-price">
-            <p aria-live="polite" aria-atomic="true"><strong>$229</strong><span>/ Month</span></p>
+            <p aria-live="polite" aria-atomic="true"><strong data-plan-price>$229</strong><span data-plan-period>/ Month</span></p>
           </div>
           <p class="wellness-product-intro">MOTS-c is a naturally occurring peptide produced from genetic material in mitochondria—the structures that help power your cells. It helps researchers understand how the body responds to changes in energy demand.</p>
-          <div class="product-plan-options product-plan-options--purchase" id="product-plan-options" data-product-option-prices="mots-c">
+          <div class="product-plan-options product-plan-options--purchase" id="product-plan-options" data-product-plans="mots-c">
             <div class="product-plan-field">
               <label for="product-plan">Choose your plan</label>
               <div class="product-plan-select-wrap">
                 <select id="product-plan" name="plan" required>
-                  <option value="mots-c" data-plan-name="MOTS-c" data-monthly-price="229" selected>1 Month Subscription - $229 / Month</option>
+                  <option value="1" selected>1 Month Supply - $229</option>
+                  <option value="2">2 Month Supply - $449</option>
                 </select>
               </div>
             </div>
@@ -72,7 +73,7 @@
               <img src="assets/payment-providers/klarna.svg" alt="Klarna" width="1448" height="609" />
               <img src="assets/payment-providers/afterpay.svg" alt="Afterpay" width="395" height="136" />
             </div>
-            <a class="wellness-product-cta product-plan-continue" aria-label="Start Now with MOTS-c" href="https://begin.joinprimepoint.com/start-online-visit/peptides"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
+            <a class="wellness-product-cta product-plan-continue" data-plan-cta aria-label="Start Now with MOTS-c" href="https://begin.joinprimepoint.com/start-online-visit/peptides"><span>Start Now</span><span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="wellness-product-review-note">Prescription only when clinically appropriate. Eligibility and results vary. Cancel anytime.</p>
           <ul class="wellness-product-features"><li>Licensed-provider review</li><li>Personalized care, 100% online</li><li>Independent third-party testing</li></ul>
@@ -493,25 +494,8 @@
         </div>
       </div>
     </footer>
-    <script src="js/product-plans.js?v=46"></script>
+    <script src="js/product-plans.js?v=54"></script>
     <script>
-      const bpcPlanSelect = document.getElementById('product-plan');
-      const bpcPlanPrice = document.querySelector('.product-plan-price strong');
-      const bpcPlanAction = document.querySelector('.product-plan-continue');
-      const updateBpcPlan = () => {
-        const selected = bpcPlanSelect.selectedOptions[0];
-        if (!selected) return;
-        const name = selected.dataset.planName;
-        const price = new Intl.NumberFormat('en-US', {
-          style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
-        }).format(Number(selected.dataset.monthlyPrice));
-        bpcPlanPrice.textContent = price;
-        bpcPlanAction?.setAttribute('aria-label', `Start Now with ${name}, ${price} per Month`);
-      };
-      bpcPlanSelect.addEventListener('change', updateBpcPlan);
-      window.addEventListener('pageshow', updateBpcPlan);
-      updateBpcPlan();
-
       const careStrip = document.querySelector('.care-strip');
       const careTrack = careStrip.querySelector('.care-strip-track');
       const careRepeat = careTrack.firstElementChild.cloneNode(true);
