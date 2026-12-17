@@ -6,7 +6,6 @@
   const browser = stage.querySelector('.bw-browser');
   const lineup = browser.querySelector('.bw-lineup');
   const learn = browser.querySelector('.bw-learn');
-  const comingSoon = browser.querySelector('.bw-coming-soon');
   const status = browser.querySelector('.bw-selection');
   const details = stage.querySelector('.bw-details');
   const back = details.querySelector('.bw-back');
@@ -14,7 +13,7 @@
   const steps = browser.querySelectorAll('[data-bw-step]');
   const boxes = [...lineup.querySelectorAll('[data-bw-tier]')];
   const offers = new Map([...details.querySelectorAll('[data-bw-offer]')].map(offer => [offer.dataset.bwOffer, offer]));
-  const tiers = boxes.map(box => box.dataset.bwTier).filter(tier => tier !== 'tasso');
+  const tiers = boxes.map(box => box.dataset.bwTier);
   const photos = lineup.querySelectorAll('[data-bw-kit]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const phone = window.matchMedia('(max-width: 700px)');
@@ -24,6 +23,11 @@
   let format = 'men';
   let tier = 'advanced';
   let opening = [];
+
+  function selectTier(key) {
+    tier = key;
+    render();
+  }
 
   function price(offer, method) {
     const value = offer.getAttribute(`data-${format}-${method}`) ?? offer.dataset[method];
@@ -56,8 +60,7 @@
     included.inert = phone.matches && !markers;
   }
 
-  tiers.forEach(key => {
-    const offer = offers.get(key);
+  offers.forEach(offer => {
     const toggle = offer.querySelector('.bw-page-toggle');
     const onMarkers = () => offer.classList.contains('is-markers');
     let swipe;
@@ -108,42 +111,31 @@
   });
 
   function render() {
-    const home = format === 'tasso';
-    const current = home ? 'tasso' : tier;
     const next = tiers[(tiers.indexOf(tier) + 1) % tiers.length];
-    stage.dataset.panel = current;
+    stage.dataset.panel = tier;
     formats.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bwFormat === format)));
     photos.forEach(img => { img.hidden = img.dataset.bwKit !== format; });
-    steps.forEach(button => { button.hidden = home; });
 
     boxes.forEach(box => {
       const key = box.dataset.bwTier;
       const offer = offers.get(key);
-      box.hidden = (key === 'tasso') !== home;
-      if (box.hidden) return;
-      let name = offer.dataset.name;
-      if (!home) {
-        const caption = 'From ' + price(offer, 'quest');
-        box.querySelector('.bw-caption').textContent = caption;
-        name = `${audiences[format]} ${name}, ${caption}`;
-      }
-      const selected = key === current;
+      const caption = 'From ' + price(offer, 'quest');
+      box.querySelector('.bw-caption').textContent = caption;
+      let name = `${audiences[format]} ${offer.dataset.name}, ${caption}`;
+      const selected = key === tier;
       box.dataset.position = selected ? 'center' : key === next ? 'right' : 'left';
-      const action = box.disabled ? comingSoon.textContent + ': ' + name : 'Learn more about ' + name;
+      if (selected && box.hasAttribute('data-recommended')) name += ', recommended';
+      const action = 'Learn more about ' + name;
       box.setAttribute('aria-label', selected ? action : 'Focus ' + name);
       if (selected) {
-        learn.hidden = box.disabled;
-        comingSoon.hidden = !box.disabled;
         learn.setAttribute('aria-label', action);
-        status.textContent = box.disabled ? action : name;
+        status.textContent = name;
       }
     });
   }
 
   function step(direction) {
-    if (format === 'tasso') return;
-    tier = tiers[(tiers.indexOf(tier) + direction + tiers.length) % tiers.length];
-    render();
+    selectTier(tiers[(tiers.indexOf(tier) + direction + tiers.length) % tiers.length]);
   }
 
   function finishOpening() {
@@ -157,19 +149,16 @@
   // The case remains in place while its hinged lid rises. Expand the exposed
   // tray to the measured details frame without stretching its contents.
   function openBox(animate = true) {
-    if (!details.hidden || learn.hidden) return;
-    const selected = stage.dataset.panel;
-    offers.forEach((offer, key) => { offer.hidden = key !== selected; });
-    if (selected !== 'tasso') {
-      const offer = offers.get(selected);
-      updateOffer(offer);
-      showPage(offer, false);
-    }
+    if (!details.hidden) return;
+    offers.forEach((offer, key) => { offer.hidden = key !== tier; });
+    const offer = offers.get(tier);
+    updateOffer(offer);
+    showPage(offer, false);
     const box = lineup.querySelector('[data-position="center"]:not([hidden])');
     const lid = box.querySelector('.bw-lid');
     browser.inert = true;
     details.hidden = false;
-    if (selected !== 'tasso') offers.get(selected).querySelector('.bw-pricing-marker-list').scrollTop = 0;
+    offer.querySelector('.bw-pricing-marker-list').scrollTop = 0;
     const frame = details.getBoundingClientRect();
     if (animate && (frame.top < 0 || (frame.top > 32 && frame.bottom > innerHeight))) {
       details.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -194,7 +183,7 @@
       browser.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 780, duration: 260, fill: 'forwards' }),
       details.querySelector('.bw-details-bar').animate([{ opacity: 0 }, { opacity: 1 }],
         { delay: 940, duration: 260, fill: 'backwards' }),
-      offers.get(selected).animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+      offer.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
         { delay: 900, duration: 380, easing: 'ease-out', fill: 'backwards' }),
       expand
     ];
@@ -228,8 +217,7 @@
   steps.forEach(button => button.addEventListener('click', () => step(Number(button.dataset.bwStep))));
   boxes.forEach(box => box.addEventListener('click', () => {
     if (box.dataset.position === 'center') return openBox();
-    tier = box.dataset.bwTier;
-    render();
+    selectTier(box.dataset.bwTier);
   }));
   learn.addEventListener('click', () => openBox());
   back.addEventListener('click', () => closeBox());
@@ -264,8 +252,7 @@
   }));
 
   const requested = new URLSearchParams(location.search).get('panel');
-  if (requested === 'tasso') format = requested;
-  else if (tiers.includes(requested)) tier = requested;
+  if (offers.has(requested)) tier = requested;
   render();
   if (offers.has(requested)) openBox(false);
 })();

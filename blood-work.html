@@ -1943,7 +1943,7 @@
   <link rel="stylesheet" href="css/bloodwork-hero.css?v=20261211-tier-button">
   <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261213-copy-width">
   <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261212-tier-links">
-  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261213-tasso-serif">
+  <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261217-lab-mobile">
   <link rel="stylesheet" href="css/bloodwork-faq.css?v=20261213-pexels4">
   <link rel="stylesheet" href="css/section-headings.css?v=2" />
 </head>
@@ -1959,10 +1959,10 @@
           <h1 class="bw-hero-title" id="bloodwork-hero-title" data-pp-reveal="fade">A clearer picture of your health starting at <span>$149</span></h1>
           <div class="bw-hero-kit">
             <img src="assets/bloodwork/bloodwork-womens-advanced-panel-holiday.webp" width="1254" height="1254"
-              alt="Prime Point Health Women’s Advanced Panel bloodwork kit" fetchpriority="high" />
+              alt="Prime Point Health Women’s Advanced Bloodwork Panel" fetchpriority="high" />
           </div>
           <div class="bw-reference-support">
-            <p class="bw-reference-description" data-pp-reveal="fade">Explore bloodwork panels and <br />Tasso at-home kits in one place.</p>
+            <p class="bw-reference-description" data-pp-reveal="fade">Choose a Quest lab visit <br />or a mobile blood draw.</p>
             <div class="bw-reference-actions" data-pp-reveal="fade">
               <a class="bw-reference-primary" href="#bloodwork-pricing" data-bw-start-basic>Explore Different Tiers</a>
               <p class="bw-reference-note">Biomarkers vary by Tier</p>
@@ -2007,7 +2007,7 @@
               <p class="bw-guide-step-label"><span>Step 1</span><i aria-hidden="true"></i><span>Schedule your tests</span></p>
               <div class="bw-guide-step-copy" data-pp-reveal>
                 <h3 class="bw-guide-step-title" id="bloodwork-step-one-title">Start with your <span>baseline.</span></h3>
-                <p class="bw-guide-step-description">Choose the bloodwork panel that fits your needs. With options ranging from Basic to Comprehensive. Testing is available at Quest or at home, giving you the flexibility to select the setting that works best for you.</p>
+                <p class="bw-guide-step-description">Choose a Basic, Advanced, or Comprehensive panel. Then schedule your blood draw at a Quest lab or with a mobile phlebotomist.</p>
                 <div class="bw-guide-panels">
                   <details class="bw-guide-panel" name="bloodwork-panel-information">
                     <summary><span>Basic Panel</span><span class="bw-guide-panel-icon" aria-hidden="true"></span></summary>
@@ -2141,17 +2141,16 @@
       <section class="bw-pricing" id="bloodwork-pricing" aria-labelledby="bloodwork-pricing-title" data-bloodwork-pricing>
         <div class="bw-pricing-shell">
           <header class="bw-pricing-heading" data-pp-reveal>
-            <h2 class="bw-pricing-title bw-ruled-title" id="bloodwork-pricing-title">Panels and Pricing</h2>
-            <p class="bw-pricing-intro">Explore bloodwork panels and Tasso at-home kits in one place.</p>
+            <h2 class="bw-pricing-title bw-ruled-title" id="bloodwork-pricing-title">Custom Panels and Pricing</h2>
+            <p class="bw-pricing-intro">Compare lab and mobile bloodwork panels for men and women.</p>
           </header>
           <div class="bw-pricing-selector" data-pp-reveal="off">
             <div class="bw-browser">
-              <div class="bw-pricing-formats" role="group" aria-label="Testing format">
-                <button type="button" data-bw-format="men" aria-pressed="true">Men&rsquo;s<span> Lab &amp; Mobile Panels</span></button>
-                <button type="button" data-bw-format="women" aria-pressed="false">Women&rsquo;s<span> Lab &amp; Mobile Panels</span></button>
-                <button type="button" data-bw-format="tasso" aria-pressed="false">At-Home<span> Bloodwork</span></button>
+              <div class="bw-pricing-formats" role="group" aria-label="Panel selection">
+                <button type="button" data-bw-format="men" aria-pressed="true">Men&rsquo;s<span> Lab &amp; Mobile</span> Panels</button>
+                <button type="button" data-bw-format="women" aria-pressed="false">Women&rsquo;s<span> Lab &amp; Mobile</span> Panels</button>
               </div>
-              <div class="bw-lineup" role="group" aria-label="Bloodwork kits">
+              <div class="bw-lineup" role="group" aria-label="Bloodwork panels">
                 <button type="button" class="bw-box" data-bw-tier="basic" data-position="left" aria-controls="bloodwork-details">
                   <span class="bw-case">
                     <span class="bw-lid">
@@ -2161,7 +2160,7 @@
                   </span>
                   <span class="bw-caption">From $149</span>
                 </button>
-                <button type="button" class="bw-box" data-bw-tier="advanced" data-position="center" aria-controls="bloodwork-details">
+                <button type="button" class="bw-box" data-bw-tier="advanced" data-recommended data-position="center" aria-controls="bloodwork-details">
                   <span class="bw-case">
                     <span class="bw-lid">
                       <img data-bw-kit="men" src="assets/bloodwork/bloodwork-mens-advanced-panel.webp" alt="" width="1200" height="1200" loading="lazy" />
@@ -2179,17 +2178,12 @@
                   </span>
                   <span class="bw-caption">From $379</span>
                 </button>
-                <button type="button" class="bw-box" data-bw-tier="tasso" data-position="center" aria-controls="bloodwork-details" disabled hidden>
-                  <span class="bw-case"><span class="bw-lid"><img src="assets/bloodwork/bloodwork-at-home-collection-kit.webp" alt="" width="1200" height="1200" loading="lazy" /></span></span>
-                  <span class="bw-caption">Tasso at-home kits</span>
-                </button>
               </div>
               <div class="bw-box-actions">
                 <button class="bw-step" type="button" data-bw-step="-1" aria-label="Previous panel">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
                 </button>
                 <button class="bw-learn" type="button" aria-controls="bloodwork-details">Learn more <span aria-hidden="true">+</span></button>
-                <em class="bw-coming-soon" hidden>Coming soon</em>
                 <button class="bw-step" type="button" data-bw-step="1" aria-label="Next panel">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
                 </button>
@@ -2379,16 +2373,6 @@
                   <a class="bw-contact" href="contact.html" data-men-quest-url="https://start.joinprimepoint.com/prime-point-comprehensive-longevity-men-s-panel-quest-online-visit" data-women-quest-url="https://start.joinprimepoint.com/prime-point-comprehensive-longevity-women-s-panel-quest-online-visit">Start Now <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </article>
-              <article class="bw-pricing-kit" id="bloodwork-pricing-tasso" data-bw-offer="tasso" data-name="Tasso at-home kits" aria-labelledby="bloodwork-tasso-title" hidden>
-                <div class="bw-pricing-copy">
-                  <h3 id="bloodwork-tasso-title">Tasso <span>at-home kits</span></h3>
-                  <p class="bw-pricing-description">Explore kit options and choose based on the tests included.</p>
-                </div>
-                <div class="bw-pricing-purchase bw-pricing-kit-details">
-                  <h4>Explore at-home testing</h4>
-                  <p><a href="contact.html">Contact us</a> about kit options, included tests, and pricing.</p>
-                </div>
-              </article>
             </div>
           </div>
         </div>
@@ -2443,7 +2427,7 @@
                     <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">Varies by practice</span></td>
                   </tr>
                   <tr>
-                    <th scope="row">Hormones &amp; fertility testing</th>
+                    <th scope="row">Hormone Testing</th>
                     <td><span class="bw-difference-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span><span class="bw-difference-sr-only">Available in panel options</span></td>
                     <td class="bw-difference-standard"><span class="bw-difference-cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></span><span class="bw-difference-sr-only">When ordered</span></td>
                   </tr>
@@ -2587,7 +2571,7 @@
 
     <script src="script.js?v=20261130-site-reveal"></script>
     <script src="js/bloodwork-guide.js?v=20261212-compact-steps"></script>
-    <script src="js/bloodwork-pricing.js?v=20261213-tasso"></script>
+    <script src="js/bloodwork-pricing.js?v=20261217-lab-mobile"></script>
   </body>
 </html>
 

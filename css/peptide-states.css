@@ -147,6 +147,14 @@
   animation: peptide-states-arrive .32s ease-out calc(var(--route-delay) + 1.25s) both;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* The last green GLP-1 marker finishes at 3.91s. The map resets at 4.4s. */
+  .peptide-states-map-scroll.is-waiting [data-status="not-served"] { opacity: 0; }
+  .peptide-states-map-scroll.is-playing [data-status="not-served"] {
+    animation: peptide-states-arrive .32s ease-out 4s both;
+  }
+}
+
 .peptide-states-map-scroll.is-playing .peptide-states-origin-halo {
   transform-box: fill-box;
   transform-origin: center;
