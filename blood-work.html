@@ -1944,7 +1944,7 @@
   <link rel="stylesheet" href="css/bloodwork-difference.css?v=20261213-copy-width">
   <link rel="stylesheet" href="css/bloodwork-guide.css?v=20261212-tier-links">
   <link rel="stylesheet" href="css/bloodwork-pricing.css?v=20261217-lab-mobile">
-  <link rel="stylesheet" href="css/bloodwork-faq.css?v=20261213-pexels4">
+  <link rel="stylesheet" href="css/bloodwork-faq.css?v=20261218-faq-spacing">
   <link rel="stylesheet" href="css/section-headings.css?v=2" />
 </head>
   <body class="blood-work-page">
@@ -2471,20 +2471,28 @@
               width="4016" height="6016" loading="lazy" decoding="async"
               alt="A handwritten question mark on a crumpled sheet of paper.">
           </header>
-          <!-- Questions without supplied answers remain static until their copy is added. -->
           <div class="bw-faq-list" data-pp-reveal="fade">
-            <article class="bw-faq-item">
-              <h3 class="bw-faq-question">
+            <details class="bw-faq-item" name="bloodwork-faq">
+              <summary class="bw-faq-question">
                 <span>How do I schedule my lab visit?</span>
                 <span class="bw-faq-icon" aria-hidden="true"></span>
-              </h3>
-            </article>
-            <article class="bw-faq-item">
-              <h3 class="bw-faq-question">
+              </summary>
+              <div class="bw-faq-answer">
+                <p>In your questionnaire, choose a mobile blood draw or an in-person lab visit. For a lab visit, select a nearby Quest location and we&rsquo;ll register you in advance.</p>
+                <p>You can walk in during lab hours and wait for the next available opening. Quest gives priority to patients with appointments.</p>
+                <p>You&rsquo;ll receive a notification when the lab processes your sample and another when your results are ready. We&rsquo;ll email your final report so you can upload it to your patient portal.</p>
+              </div>
+            </details>
+            <details class="bw-faq-item" name="bloodwork-faq">
+              <summary class="bw-faq-question">
                 <span>Where do I go for my lab visit?</span>
                 <span class="bw-faq-icon" aria-hidden="true"></span>
-              </h3>
-            </article>
+              </summary>
+              <div class="bw-faq-answer">
+                <p>Visit the Quest Diagnostics location you selected in your questionnaire. Prime Point Health partners with Quest for both scheduled appointments and walk-in visits.</p>
+                <p>If you prefer to have your blood drawn at home, choose mobile phlebotomy. A phlebotomist will come to you.</p>
+              </div>
+            </details>
             <details class="bw-faq-item" name="bloodwork-faq">
               <summary class="bw-faq-question">
                 <span>Is testing required to purchase medication on Prime Point?</span>
@@ -2494,18 +2502,26 @@
                 <p>No. Testing is not required to purchase any medication on the Prime Point website. However, we recommend doing bloodwork twice a year in order to best understand and track your progress.</p>
               </div>
             </details>
-            <article class="bw-faq-item">
-              <h3 class="bw-faq-question">
+            <details class="bw-faq-item" name="bloodwork-faq">
+              <summary class="bw-faq-question">
                 <span>How does the process work?</span>
                 <span class="bw-faq-icon" aria-hidden="true"></span>
-              </h3>
-            </article>
-            <article class="bw-faq-item">
-              <h3 class="bw-faq-question">
+              </summary>
+              <div class="bw-faq-answer">
+                <p>Choose the bloodwork panel that best fits your needs. In the checkout questionnaire, let us know whether you&rsquo;d prefer to walk in at a Quest Diagnostics location or have a phlebotomist come to your home.</p>
+                <p>When your results are ready, we&rsquo;ll email you a copy, followed by an invitation to schedule a call with your doctor. You can also upload your report to your patient portal for future reference.</p>
+              </div>
+            </details>
+            <details class="bw-faq-item" name="bloodwork-faq">
+              <summary class="bw-faq-question">
                 <span>What do I do with my results?</span>
                 <span class="bw-faq-icon" aria-hidden="true"></span>
-              </h3>
-            </article>
+              </summary>
+              <div class="bw-faq-answer">
+                <p>After you receive your results, look for a follow-up email with instructions for booking an appointment with your doctor. You can review your results together and ask any questions you have.</p>
+                <p>You can also upload your report to your patient portal so you and your doctor can refer to it when discussing your medications and ongoing care.</p>
+              </div>
+            </details>
           </div>
           <a class="bw-guide-tiers" href="#bloodwork-pricing" data-pp-reveal>Explore Bloodwork Tiers
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>

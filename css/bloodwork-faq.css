@@ -1,6 +1,7 @@
 /* Bloodwork FAQ */
 .bw-faq {
-  padding: 0 var(--pp-page-gutter) clamp(80px, 8vw, 120px);
+  --faq-cta-offset: clamp(20px, 2.25vw, 32px);
+  padding: 0 var(--pp-page-gutter) calc(clamp(80px, 8vw, 120px) - var(--faq-cta-offset));
   background: #f7f4ed;
   color: var(--pp-prime-navy);
   scroll-margin-top: calc(var(--pp-header-height) + 24px);
@@ -55,7 +56,7 @@
   --bw-guide-gold: var(--pp-prime-gold);
   grid-column: 1 / -1;
   justify-self: center;
-  margin: 0;
+  margin: var(--faq-cta-offset) 0 0;
 }
 
 .bw-faq-list {
@@ -149,6 +150,8 @@ details.bw-faq-item:hover .bw-faq-icon,
   text-align: center;
 }
 .bw-faq-answer p { margin: 0; font-size: clamp(.94rem, 1vw, 1.04rem); line-height: 1.7; }
+.bw-faq-answer:has(p + p) { text-align: left; }
+.bw-faq-answer p + p { margin-top: .85em; }
 
 /* Match the photo to the five closed questions so opening an answer leaves it in place. */
 @media (min-width: 961px) {
