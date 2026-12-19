@@ -9,7 +9,7 @@
       content="Contact Prime Point Health with questions about consultations, care options, or next steps."
     />
     <link rel="stylesheet" href="css/global.css?v=20261130-site-reveal" />
-    <link rel="stylesheet" href="css/contact.css?v=contact-r1" />
+    <link rel="stylesheet" href="css/contact.css?v=contact-r2" />
     <link rel="stylesheet" href="css/section-headings.css?v=2" />
   </head>
   <body class="contact-page">
@@ -25,14 +25,15 @@
 
       <section class="contact-content" aria-label="Contact options">
         <div class="contact-shell">
-          <form class="contact-prompt contact-email-capture">
+          <form class="contact-prompt contact-email-capture" method="post" action="/api/contact" data-contact="lead">
             <strong>Interested in getting started, but want to learn more?</strong>
             <div class="contact-prompt-field">
               <label for="contact-prompt-email">Email address</label>
-              <input id="contact-prompt-email" type="email" name="email" autocomplete="email" placeholder="Email address" required />
-              <button type="submit" aria-label="Continue to the contact form">→</button>
+              <input id="contact-prompt-email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="Email address" required />
+              <button type="submit" aria-label="Request a follow-up email">→</button>
             </div>
           </form>
+          <p class="contact-response" role="status"></p>
 
           <div class="contact-card-grid">
             <article class="contact-card contact-card-navy">
@@ -80,16 +81,16 @@
         <div class="contact-form-shell">
           <div class="contact-form-intro">
             <h2 id="message-title">How can we help?</h2>
-            <p>Send a note and a member of the Prime Point Health team will follow up. Please do not include urgent or highly sensitive medical information.</p>
+            <p>Send a note and a member of the Prime Point Health team will follow up. Please do not include medical details or urgent requests.</p>
           </div>
-          <form class="lead-form contact-form">
+          <form class="lead-form contact-form" method="post" action="/api/contact" data-contact="message">
             <div class="contact-field-row">
-              <label>First name<input type="text" name="first-name" autocomplete="given-name" required /></label>
-              <label>Last name<input type="text" name="last-name" autocomplete="family-name" required /></label>
+              <label>First name<input type="text" name="first-name" maxlength="80" autocomplete="given-name" required /></label>
+              <label>Last name<input type="text" name="last-name" maxlength="80" autocomplete="family-name" required /></label>
             </div>
-            <label>Email address<input type="email" name="email" autocomplete="email" required /></label>
-            <label>Phone number <span>(optional)</span><input type="tel" name="phone" autocomplete="tel" /></label>
-            <label>How can we help?<textarea name="message" rows="5" required></textarea></label>
+            <label>Email address<input type="email" name="email" maxlength="254" autocomplete="email" required /></label>
+            <label>Phone number <span>(optional)</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+            <label>How can we help?<textarea name="message" maxlength="4000" rows="5" required></textarea></label>
             <button class="button button-primary" type="submit">Send message</button>
             <p class="form-note" aria-live="polite">We’ll use your information only to respond to your request.</p>
           </form>
@@ -139,6 +140,6 @@
         </div>
       </div>
     </footer>
-    <script src="script.js?v=20261130-site-reveal"></script>
+    <script src="script.js?v=contact-2"></script>
   </body>
 </html>
