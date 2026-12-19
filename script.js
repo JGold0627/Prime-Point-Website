@@ -632,20 +632,6 @@ document.querySelectorAll(".glp-nav-dropdown").forEach((dropdown) => {
   });
 });
 
-document.querySelectorAll(".lead-form").forEach((form) => {
-  const note = form.querySelector(".form-note");
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (note) {
-      note.textContent = "Thanks. Prime Point Health will follow up with next steps.";
-    }
-
-    form.reset();
-  });
-});
-
 document.querySelectorAll("[data-member-dashboard]").forEach((dashboard) => {
   const tabs = Array.from(dashboard.querySelectorAll("[data-member-tab]"));
   const panels = Array.from(dashboard.querySelectorAll("[data-member-panel]"));
@@ -742,26 +728,36 @@ document.querySelectorAll("[data-password-recovery]").forEach((form) => {
   });
 });
 
-document.querySelectorAll(".contact-email-capture").forEach((form) => {
-  form.addEventListener("submit", (event) => {
+document.querySelectorAll("[data-contact]").forEach((form) => {
+  const lead = form.dataset.contact === "lead";
+  const note = lead ? form.nextElementSibling : form.querySelector(".form-note");
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-
-    const sourceEmail = form.querySelector('input[type="email"]');
-    const contactSection = document.getElementById("contact-form");
-    const destinationEmail = contactSection?.querySelector('input[name="email"]');
-
-    if (!sourceEmail || !destinationEmail) {
-      return;
+    if (button.disabled || !form.reportValidity()) return;
+    const fields = new FormData(form);
+    const payload = { ...Object.fromEntries(fields), kind: form.dataset.contact };
+    button.disabled = true;
+    note.textContent = "Sending…";
+    try {
+      if (location.protocol === "file:") {
+        note.textContent = "Open the live website to send a request, or email Care@joinprimepoint.com.";
+        return;
+      }
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(25000)
+      });
+      if (!response.ok || (await response.json()).ok !== true) throw new Error("Unconfirmed");
+      note.textContent = lead ? "Thank you. Our team will follow up by email." : "Thank you. Your message was sent.";
+      if ([...fields].every(([name, value]) => form.elements.namedItem(name).value === value)) form.reset();
+    } catch {
+      note.textContent = "We couldn’t confirm delivery. Please try again or email Care@joinprimepoint.com.";
+    } finally {
+      button.disabled = false;
     }
-
-    destinationEmail.value = sourceEmail.value;
-    contactSection.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "start",
-    });
-    window.setTimeout(() => destinationEmail.focus(), 450);
   });
 });
 
