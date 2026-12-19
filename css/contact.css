@@ -523,3 +523,13 @@
     transition: none;
   }
 }
+
+.contact-response {
+  margin: 0;
+  color: var(--pp-prime-navy);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.contact-response:empty { display: none; }
+.contact-response:not(:empty) { margin-top: 16px; }
+[data-contact] button:disabled { opacity: .6; cursor: wait; }
