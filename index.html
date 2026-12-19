@@ -64,7 +64,7 @@
     <link rel="stylesheet" href="css/home.css?v=v34-longevity-sky" />
     <link rel="stylesheet" href="css/section-headings.css?v=2" />
     <link rel="stylesheet" href="css/care-path.css?v=11" />
-    <link rel="stylesheet" href="css/home-guided-process.css?v=12" />
+    <link rel="stylesheet" href="css/home-guided-process.css?v=15" />
     <link rel="stylesheet" href="css/home-button-motion.css?v=3" />
   </head>
   <body class="home-page">
@@ -499,132 +499,71 @@
     </section>
 
     <section class="care-path home-care-path" id="care-made-simple" aria-labelledby="home-care-title" data-pp-reveal="off">
-      <img class="care-path-background" src="assets/Peptides/care-path-courtyard.webp" width="1774" height="887" alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div class="care-path-inner">
         <header class="care-path-heading">
-          <p class="home-explore-label">How it Works</p>
+          <p class="home-explore-label">How it works</p>
           <h2 id="home-care-title">Getting started is simple.</h2>
         </header>
-        <div class="home-guided" data-home-guided>
-          <div class="home-guided-panels">
-            <div class="home-guided-panel" id="home-panel-education" role="tabpanel" aria-labelledby="home-step-education" aria-hidden="false" tabindex="0">
-              <div class="home-guided-main">
-                <p class="home-guided-label">Step 1</p>
-                <h3>Education</h3>
-                <p class="home-guided-description">We believe you deserve to understand what goes into your body and make informed choices about your health</p>
-              </div>
-              <div class="home-guided-detail">
-                <h4>Start with understanding</h4>
-                <ul class="home-guided-points">
-                  <li>Explore the information behind each medication</li>
-                  <li>Learn what to expect from the process</li>
-                  <li>Discuss your questions one-on-one with your licensed provider at any time</li>
-                </ul>
+        <ol class="care-timeline" data-home-guided>
+          <li id="home-panel-education">
+            <img src="assets/bloodwork/bloodwork-faq-reading.jpg" loading="lazy" decoding="async" alt="" />
+            <span class="care-marker" aria-hidden="true">1</span>
+            <div class="care-copy">
+              <p class="care-category" id="home-step-education">Education</p>
+              <h3>Start with your goals</h3>
+              <p>What would you like to change about your health? Learn how each treatment works, what the research says, and what to consider before you decide.</p>
+              <div class="care-links"><a href="treatments.html">Find the right treatment for you</a></div>
+            </div>
+          </li>
+          <li id="home-panel-biomarkers">
+            <img src="assets/home/bloodwork-panel-stack.jpg" loading="lazy" decoding="async" alt="Prime Point Health Basic, Advanced, and Comprehensive bloodwork panels" />
+            <span class="care-marker" aria-hidden="true">2</span>
+            <div class="care-copy">
+              <p class="care-category" id="home-step-biomarkers">Optional bloodwork</p>
+              <h3>Get a baseline</h3>
+              <p>Upload recent lab results to your patient portal or choose a panel that measures the markers you care about. You can also get started without ordering bloodwork.</p>
+              <div class="care-links"><a href="blood-work.html">Explore bloodwork</a><a href="blood-work.html#bloodwork-pricing">Compare panels</a></div>
+            </div>
+          </li>
+          <li id="home-panel-intake">
+            <!-- Photo: https://www.pexels.com/photo/photo-of-man-wearing-grey-sweater-4048596/ -->
+            <div class="intake-preview" role="img" aria-label="A man completing an online intake on his phone. The sample question asks whether he takes any medications.">
+              <img src="assets/home/intake-at-home-4048596.jpg" loading="lazy" decoding="async" alt="" />
+              <div class="intake-example" aria-hidden="true">
+                <span class="intake-topic">Health history</span>
+                <span class="intake-question">Do you take any medications?</span>
+                <span class="intake-option">Yes</span>
+                <span class="intake-option intake-choice">No</span>
               </div>
             </div>
-            <div class="home-guided-panel" id="home-panel-medication" role="tabpanel" aria-labelledby="home-step-medication" aria-hidden="true" tabindex="-1" inert>
-              <div class="home-guided-main">
-                <p class="home-guided-label">Step 2</p>
-                <h3>Explore Treatments</h3>
-                <p class="home-guided-description">Your health goals are personal. Explore Prime Point&rsquo;s range of medication options to learn what may be right for you</p>
-              </div>
-              <div class="home-guided-detail">
-                <h4>Find a treatment that fits</h4>
-                <ul class="home-guided-points">
-                  <li>Make an informed decision for treatment</li>
-                  <li>Browse Prime Point&rsquo;s variety of products</li>
-                  <li>Shop by health goal, from weight management to recovery</li>
-                </ul>
-              </div>
+            <span class="care-marker" aria-hidden="true">3</span>
+            <div class="care-copy">
+              <p class="care-category" id="home-step-intake">Online intake</p>
+              <h3>Tell us about yourself</h3>
+              <p>Complete a short questionnaire about your health history, current medications, and goals. Your answers give your clinician a starting point for reviewing your care.</p>
             </div>
-            <div class="home-guided-panel" id="home-panel-biomarkers" role="tabpanel" aria-labelledby="home-step-biomarkers" aria-hidden="true" tabindex="-1" inert>
-              <div class="home-guided-main">
-                <p class="home-guided-label">Step 3</p>
-                <h3>Blood Work</h3>
-                <p class="home-guided-description">Explore our bloodwork tiers, utilize results you already have, or plan your next test</p>
-                <p class="home-guided-disclaimer"><em>Bloodwork is not required to purchase medication</em></p>
-              </div>
-              <div class="home-guided-detail">
-                <h4>Where are you starting?</h4>
-                <div class="home-guided-choices" role="group" aria-label="Your starting point for bloodwork">
-                  <button type="button" data-guided-biomarker="learn" aria-pressed="true">I want to learn</button>
-                  <button type="button" data-guided-biomarker="results" aria-pressed="false">I have results</button>
-                  <button type="button" data-guided-biomarker="test" aria-pressed="false">I plan to test</button>
-                </div>
-                <div class="home-guided-responses" aria-live="polite">
-                  <p aria-hidden="false">Discover bloodwork tiers designed around your health goals, with advanced options that measure key biomarkers beyond routine testing.
-                    <a class="home-guided-learn-more" href="blood-work.html" aria-label="Learn more about bloodwork">Learn more</a>
-                  </p>
-                  <p aria-hidden="true">Great! Upload the results to your patient portal so your provider has access to review, assess your biomarkers, and guide your ongoing care.</p>
-                  <ul class="home-guided-points" aria-hidden="true">
-                    <li>Consider what tier of bloodwork fits your goals best</li>
-                    <li>Upload your results to your patient portal to discuss with your provider
-                      <a class="home-guided-learn-more" href="blood-work.html#bloodwork-pricing">Start now</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+          </li>
+          <li id="home-panel-review">
+            <!-- https://www.pexels.com/photo/a-doctor-writing-on-a-clipboard-5214959/ -->
+            <img src="assets/home/clinical-review-5214959.jpg" style="object-position: center 23%" loading="lazy" decoding="async" alt="A clinician takes notes on a clipboard beside an open laptop." />
+            <span class="care-marker" aria-hidden="true">4</span>
+            <div class="care-copy">
+              <p class="care-category" id="home-step-review">Clinical review</p>
+              <h3>Your clinician reviews your request</h3>
+              <p>A licensed clinician reviews your answers and any lab results you share. They consider your health history and goals to decide whether a prescription is appropriate.</p>
             </div>
-            <div class="home-guided-panel" id="home-panel-intake" role="tabpanel" aria-labelledby="home-step-intake" aria-hidden="true" tabindex="-1" inert>
-              <div class="home-guided-main">
-                <p class="home-guided-label">Step 4</p>
-                <h3>Health Intake</h3>
-                <p class="home-guided-description">Share your health history, current medications, and goals in a short online questionnaire</p>
-              </div>
-              <div class="home-guided-detail">
-                <h4>Help your provider understand you</h4>
-                <ul class="home-guided-points">
-                  <li>Tell us about your health history</li>
-                  <li>Include your medications and relevant health information</li>
-                  <li>Share what you hope to discuss with your provider</li>
-                </ul>
-              </div>
+          </li>
+          <li id="home-panel-fulfillment">
+            <!-- Photo source: https://www.pexels.com/photo/4440774/ -->
+            <img src="assets/home/doorstep-delivery-4440774.jpg" loading="lazy" decoding="async" alt="A courier handing two packages to a customer at their front door" />
+            <span class="care-marker" aria-hidden="true">5</span>
+            <div class="care-copy">
+              <p class="care-category" id="home-step-fulfillment">Home delivery</p>
+              <h3>From pharmacy to doorstep</h3>
+              <p>If your clinician prescribes medication, a licensed U.S. pharmacy prepares it for you and ships it directly to your door.</p>
             </div>
-            <div class="home-guided-panel" id="home-panel-review" role="tabpanel" aria-labelledby="home-step-review" aria-hidden="true" tabindex="-1" inert>
-              <div class="home-guided-main">
-                <p class="home-guided-label">Step 5</p>
-                <h3>Provider Review</h3>
-                <p class="home-guided-description">A licensed provider reviews your information and determines whether a prescription is appropriate</p>
-              </div>
-              <div class="home-guided-detail">
-                <h4>Care informed by clinical review</h4>
-                <ul class="home-guided-points">
-                  <li>Your provider evaluates your health information</li>
-                  <li>Eligibility and medication choices are considered individually</li>
-                  <li>A prescription is issued only when clinically appropriate</li>
-                </ul>
-              </div>
-            </div>
-            <div class="home-guided-panel" id="home-panel-fulfillment" role="tabpanel" aria-labelledby="home-step-fulfillment" aria-hidden="true" tabindex="-1" inert>
-              <div class="home-guided-main">
-                <p class="home-guided-label">Step 6</p>
-                <h3>Fast Fulfillment</h3>
-                <p class="home-guided-description">If prescribed, your medication is prepared by a licensed pharmacy and shipped to your door within 1 to 2 business days</p>
-              </div>
-              <div class="home-guided-detail">
-                <h4>From your prescription to your doorstep</h4>
-                <ul class="home-guided-points">
-                  <li>Your approved prescription is sent to a licensed 503A pharmacy</li>
-                  <li>Your medication is prepared individually for you</li>
-                  <li>Your order is delivered straight to your doorstep in 1&ndash;2 business days</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="home-guided-controls">
-            <button type="button" class="home-guided-arrow" data-guided-prev aria-label="Previous step" aria-disabled="true">&uarr;</button>
-            <div class="home-guided-tabs" role="tablist" aria-label="Your six steps with Prime Point">
-              <button type="button" role="tab" id="home-step-education" aria-controls="home-panel-education" aria-label="Step 1, Education" aria-selected="true"></button>
-              <button type="button" role="tab" id="home-step-medication" aria-controls="home-panel-medication" aria-label="Step 2, Explore Treatments" aria-selected="false" tabindex="-1"></button>
-              <button type="button" role="tab" id="home-step-biomarkers" aria-controls="home-panel-biomarkers" aria-label="Step 3, Blood Work" aria-selected="false" tabindex="-1"></button>
-              <button type="button" role="tab" id="home-step-intake" aria-controls="home-panel-intake" aria-label="Step 4, Health Intake" aria-selected="false" tabindex="-1"></button>
-              <button type="button" role="tab" id="home-step-review" aria-controls="home-panel-review" aria-label="Step 5, Provider Review" aria-selected="false" tabindex="-1"></button>
-              <button type="button" role="tab" id="home-step-fulfillment" aria-controls="home-panel-fulfillment" aria-label="Step 6, Fast Fulfillment" aria-selected="false" tabindex="-1"></button>
-            </div>
-            <button type="button" class="home-guided-arrow" data-guided-next aria-label="Next step">&darr;</button>
-            <span class="home-guided-status" role="status"></span>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -728,7 +667,7 @@
     <script src="js/product-plans.js?v=48"></script>
     <script src="js/home-services.js?v=13"></script>
     <script src="js/home-collections.js?v=20261212-continuous-scroll"></script>
-    <script src="js/home-guided-process.js?v=6"></script>
+    <script src="js/home-guided-process.js?v=7"></script>
   </body>
 </html>
 
