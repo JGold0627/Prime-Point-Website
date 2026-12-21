@@ -1686,12 +1686,7 @@ body.peptides-page .peptides-sources { --pp-reveal-delay: 180ms; }
 
 @media (max-width: 900px) {
   .peptides-faq-layout { grid-template-columns: minmax(0, 1fr); }
-  .peptides-faq-photo {
-    height: auto;
-    width: min(100%, 560px);
-    aspect-ratio: 2 / 3;
-    justify-self: center;
-  }
+  .peptides-faq-photo { display: none; }
 }
 
 .peptides-faq-item {

@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="css/global.css?v=20261130-site-reveal" />
     <link rel="stylesheet" href="css/treatments.css?v=30" />
     <link rel="stylesheet" href="css/section-headings.css?v=2" />
-    <link rel="stylesheet" href="css/peptide-standard.css?v=2" />
   </head>
   <body class="treatments-page">
     <header class="site-header" data-site-header-mount aria-label="Primary navigation"></header>
@@ -57,208 +56,16 @@
         </defs>
       </svg>
 
-      <section class="treatments-catalog" aria-label="Treatment catalog" aria-live="polite">
-        <a class="treatment-card" href="semaglutide.html" data-treatment-category="weight-loss">
+      <template id="treatment-card-template">
+        <a class="treatment-card">
           <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="semaglutide">View pricing</span></span>
-            <img class="treatment-card-product treatment-card-product--weight" src="assets/glp-page-pieces/semaglutide-bottle-gold-v4.png" alt="Semaglutide injection bottle" />
+            <span class="treatment-card-price"><i aria-hidden="true"></i><span>View pricing</span></span>
           </div>
-          <h2>Semaglutide</h2>
-          <p>Science-backed weight support</p>
+          <h2></h2>
+          <p></p>
         </a>
-
-        <a class="treatment-card" href="tirzepatide.html" data-treatment-category="weight-loss">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="tirzepatide">View pricing</span></span>
-            <img class="treatment-card-product treatment-card-product--weight" src="assets/glp-page-pieces/tirzepatide-bottle-gold-v3.png" alt="Tirzepatide injection bottle" />
-          </div>
-          <h2>Tirzepatide</h2>
-          <p>Science-backed weight support</p>
-        </a>
-
-        <a class="treatment-card" href="semaglutide-tablets.html" data-treatment-category="weight-loss">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="semaglutide-tablets">View pricing</span></span>
-            <img class="treatment-card-product treatment-card-product--weight" src="assets/glp-sublingual/semaglutide-sublingual-bottle-gold-v2.png" alt="Semaglutide Sublingual Drops bottle" />
-          </div>
-          <h2>Semaglutide Sublingual Drops</h2>
-          <p>Science-backed weight support</p>
-        </a>
-
-        <a class="treatment-card" href="tirzepatide-tablets.html" data-treatment-category="weight-loss">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="tirzepatide-tablets">View pricing</span></span>
-            <img class="treatment-card-product treatment-card-product--weight" src="assets/glp-sublingual/tirzepatide-sublingual-bottle-gold-v2.png" alt="Tirzepatide Sublingual Drops bottle" />
-          </div>
-          <h2>Tirzepatide Sublingual Drops</h2>
-          <p>Science-backed weight support</p>
-        </a>
-
-        <a href="sermorelin.html" class="treatment-card" data-treatment-category="metabolic-health">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="sermorelin">View pricing</span></span>
-            <img class="treatment-card-product" src="assets/glp-page-pieces/sermorelin-bottle-navy-v3.png" alt="Sermorelin injection bottle" />
-          </div>
-          <h2>Sermorelin</h2>
-          <p>Support natural growth hormone and unlock better sleep, recovery, and lean muscle</p>
-        </a>
-
-        <a href="glutathione.html" class="treatment-card" data-treatment-category="metabolic-health">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="glutathione">View pricing</span></span>
-            <img class="treatment-card-product" src="assets/glp-page-pieces/glutathione-bottle-navy-v4.png" alt="Glutathione injection bottle" />
-          </div>
-          <h2>Glutathione</h2>
-          <p>Natural antioxidant support</p>
-        </a>
-
-        <a href="nad-plus.html" class="treatment-card" data-treatment-category="longevity">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="nad-plus">View pricing</span></span>
-            <img class="treatment-card-product" src="assets/glp-page-pieces/NAD Plus Bottle Upright V3.png" alt="NAD+ injection bottle" />
-          </div>
-          <h2>NAD+</h2>
-          <p>Supports energy and metabolism</p>
-        </a>
-
-        <a href="mic-b12.html" class="treatment-card" data-treatment-category="longevity">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="mic-b12">View pricing</span></span>
-            <img class="treatment-card-product" src="assets/glp-page-pieces/MIC Plus B12 Bottle V2.png" alt="MIC + B12 injection bottle" />
-          </div>
-          <h2>MIC + B12</h2>
-          <p>Support for fatigue, brain fog, and metabolic processes.</p>
-        </a>
-
-        <a href="glutathione-nasal.html" class="treatment-card" data-treatment-category="metabolic-health">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="glutathione-nasal">View pricing</span></span>
-            <img class="treatment-card-product treatment-card-product--nasal" src="assets/glp-page-pieces/glutathione-nasal-upright-navy-v3.png" alt="Glutathione nasal spray bottle" />
-          </div>
-          <h2>Glutathione Nasal</h2>
-          <p>Natural antioxidant support</p>
-        </a>
-
-        <a href="nad-plus-nasal.html" class="treatment-card" data-treatment-category="longevity">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="nad-plus-nasal">View pricing</span></span>
-            <img class="treatment-card-product treatment-card-product--nasal" src="assets/glp-page-pieces/NAD Plus Nasal V2.png" alt="NAD+ nasal spray bottle" />
-          </div>
-          <h2>NAD+ Nasal</h2>
-          <p>Supports energy and metabolism</p>
-        </a>
-
-        <a href="bpc-157.html" class="treatment-card" data-treatment-category="peptide-therapy">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="bpc-157">View pricing</span></span>
-            <svg class="treatment-card-product" viewBox="0 0 1024 1536" role="img" aria-label="BPC-157 vial">
-              <use href="#catalog-peptide-vial" />
-              <text x="517" y="947" aria-hidden="true">BPC-157</text>
-            </svg>
-          </div>
-          <h2>BPC-157</h2>
-          <p>Studied for its role in tissue repair</p>
-        </a>
-
-        <a href="mots-c.html" class="treatment-card" data-treatment-category="peptide-therapy">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="mots-c">View pricing</span></span>
-            <svg class="treatment-card-product" viewBox="0 0 1024 1536" role="img" aria-label="MOTS-c vial">
-              <use href="#catalog-peptide-vial" />
-              <text x="517" y="947" aria-hidden="true">MOTS-C</text>
-            </svg>
-          </div>
-          <h2>MOTS-c</h2>
-          <p>Studied for its role in energy use and exercise</p>
-        </a>
-
-        <a href="kpv.html" class="treatment-card" data-treatment-category="peptide-therapy">
-          <div class="treatment-card-visual">
-            <svg class="treatment-card-product" viewBox="0 0 1024 1536" role="img" aria-label="KPV vial">
-              <use href="#catalog-peptide-vial" />
-              <text x="517" y="947" aria-hidden="true">KPV</text>
-            </svg>
-          </div>
-          <h2>KPV</h2>
-          <p>Studied for its role in gut inflammation</p>
-        </a>
-
-        <a href="semax.html" class="treatment-card" data-treatment-category="peptide-therapy">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="semax">View pricing</span></span>
-            <svg class="treatment-card-product treatment-card-product--nasal" viewBox="0 0 1024 1536" role="img" aria-label="Semax Nasal spray bottle">
-              <use href="#catalog-peptide-spray" />
-              <text x="510" y="1125" aria-hidden="true">SEMAX</text>
-            </svg>
-          </div>
-          <h2>Semax Nasal</h2>
-          <p>Studied for its effects on focus and memory</p>
-        </a>
-
-        <a href="ghk-cu.html" class="treatment-card" data-treatment-category="peptide-therapy">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="ghk-cu">View pricing</span></span>
-            <img class="treatment-card-product" src="assets/treatments/ghk-cu-glass-jar-packshot.png" alt="Prime Point Health GHK-Cu Facial Cream in a clear glass jar with a champagne-gold lid" width="1254" height="1254" />
-          </div>
-          <h2>GHK-Cu</h2>
-          <p>Studied for its role in collagen production and skin repair</p>
-        </a>
-
-        <a href="epitalon.html" class="treatment-card" data-treatment-category="peptide-therapy">
-          <div class="treatment-card-visual">
-            <span class="treatment-card-price"><i aria-hidden="true"></i><span data-product-starting-price="epitalon">View pricing</span></span>
-            <svg class="treatment-card-product" viewBox="0 0 1024 1536" role="img" aria-label="Epitalon vial">
-              <use href="#catalog-peptide-vial" />
-              <text x="517" y="947" aria-hidden="true">EPITALON</text>
-            </svg>
-          </div>
-          <h2>Epitalon</h2>
-          <p>Studied for its role in cellular aging and sleep patterns</p>
-        </a>
-      </section>
-
-      <section class="peptide-standard" aria-labelledby="treatments-quality-title">
-        <div class="peptide-standard-inner">
-          <header data-pp-reveal="fade">
-            <h2 class="pp-section-heading" id="treatments-quality-title">Our Quality of Care</h2>
-          </header>
-          <div class="peptide-standard-usa" data-pp-reveal="fade">
-            <ul role="list">
-              <li><span>Produced in the USA<img class="peptide-standard-flag-icon" src="assets/Peptides/us-flag-icon.svg" width="30" height="16" alt="" /></span></li>
-              <li>Clinically guided protocols</li>
-              <li>Strict standards for testing</li>
-              <li>Prescribed by board-certified US doctors &amp; clinicians</li>
-              <li>Comprehensive blood testing</li>
-              <li>Quality-first practice</li>
-            </ul>
-          </div>
-          <ul class="peptide-standard-list" role="list" aria-label="Care standards" data-pp-reveal="fade">
-            <li>
-              <img src="assets/Peptides/standard-gold-liquid.webp" width="360" height="360" loading="lazy" decoding="async" alt="" />
-              <div>
-                <h3>Compounded in the U.S.</h3>
-                <p>Our U.S.-based 503A pharmacy partners compound active ingredients into medications for individual patients. These pharmacies are state-licensed and subject to FDA oversight.</p>
-              </div>
-            </li>
-            <li>
-              <img src="assets/Peptides/standard-pearl-shield.webp" width="360" height="360" loading="lazy" decoding="async" alt="" />
-              <div>
-                <h3>Vetted pharmacy partners</h3>
-                <p>We have personally vetted all pharmacy partners' compounding practices including how they test for potency, sterility, and endotoxins. We have thoughtfully chosen the highest quality pharmacies to provide medication to our patients.</p>
-              </div>
-            </li>
-            <li>
-              <div class="peptide-standard-vial">
-                <img src="assets/products/bpc-157-vial.webp" width="720" height="720" loading="lazy" decoding="async" alt="Illustration of a Prime Point Health BPC-157 vial" />
-              </div>
-              <div>
-                <h3>Patient-specific prescriptions</h3>
-                <p>When your clinician prescribes a compounded medication for you, our pharmacy partner prepares it to order in the formulation and strength specified on your prescription.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </template>
+      <section class="treatments-catalog" aria-label="Treatment catalog" aria-live="polite"></section>
     </main>
 
     <footer class="pp-footer" id="site-footer">
@@ -305,7 +112,7 @@
     </footer>
 
     <script src="script.js?v=20261130-site-reveal"></script>
-    <script src="js/product-plans.js?v=50"></script>
-    <script src="treatments.js?v=7"></script>
+    <script src="treatments.js?v=8"></script>
+    <script src="js/product-plans.js?v=53"></script>
   </body>
 </html>
