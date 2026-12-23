@@ -137,7 +137,9 @@
     // the amount. Existing single-line catalog badges retain their wording.
     const amount = badge.querySelector('[data-product-starting-price-value]');
     if (amount && rates.length) {
-      amount.textContent = money(Math.min(...rates));
+      // Plan cards quote a monthly price even when the rate is stored as a full plan total.
+      const monthlyRate = Number(plan) > 0 ? planTotal(product, plan) / Number(plan) : Math.min(...rates);
+      amount.textContent = money(monthlyRate);
       return;
     }
     badge.textContent = rates.length ? `Starting from ${money(Math.min(...rates))}` : 'View pricing';

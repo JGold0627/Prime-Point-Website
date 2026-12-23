@@ -585,6 +585,13 @@ main {
 
 .semaglutide-cta:focus-visible { outline: 3px solid rgba(var(--pp-gold-rgb), 0.28); outline-offset: 4px; }
 
+.sema-page a[aria-disabled="true"] {
+  pointer-events: none;
+  font-style: italic;
+  font-weight: 600;
+  justify-content: center;
+}
+
 .semaglutide-note {
   margin: 18px 0 0;
   color: var(--pp-prime-navy);
