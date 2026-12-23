@@ -8,16 +8,15 @@
     <link rel="stylesheet" href="css/global.css?v=20261130-site-reveal" />
     <link rel="stylesheet" href="css/glp.css?v=5" />
     <link rel="stylesheet" href="css/product-plans.css?v=4" />
-    <link rel="stylesheet" href="css/semaglutide.css?v=31" />
+    <link rel="stylesheet" href="css/semaglutide.css?v=123" />
     <link rel="stylesheet" href="css/section-headings.css?v=3" />
-    <link rel="stylesheet" href="css/peptide-standard.css?v=1" />
     <link rel="stylesheet" href="css/peptide-states.css?v=20261217-green-first" />
   </head>
   <body>
     <header class="site-header" data-site-header-mount aria-label="Primary navigation"></header>
 
-    <main>
-      <section class="semaglutide-hero" aria-labelledby="semaglutide-title">
+    <main class="sema-page">
+      <section class="semaglutide-hero" aria-labelledby="semaglutide-title" data-pp-reveal="off">
         <div class="semaglutide-shell">
           <div class="semaglutide-product-panel">
             <span class="semaglutide-badge">Signature Treatment</span>
@@ -29,23 +28,20 @@
           </div>
 
           <div class="semaglutide-details-panel" id="product-plan-options" data-product-plans="semaglutide-tablets">
-            <h1 id="semaglutide-title">Semaglutide Sublingual Drops<sup>Rx</sup></h1>
+            <h1 id="semaglutide-title">Semaglutide<sup>Rx</sup></h1>
+            <p class="sema-spec">Sublingual Drops</p>
+            <div class="product-plan-price">
+              <p aria-live="polite" aria-atomic="true"><strong data-plan-price>$129</strong><span data-plan-period>/ Month</span></p>
+              <span class="sema-rating">
+                <span class="sema-rating-stars" aria-hidden="true">★★★★★</span>
+                <span>4.8/5 from customers</span>
+              </span>
+            </div>
             <p class="semaglutide-intro">
-              A sublingual Semaglutide option that may be considered after a licensed provider reviews your health history, current medications, goals, and individual needs.
+              When hunger and cravings feel constant, weight loss feels harder than it should. Semaglutide helps you feel fuller sooner, think about food less, and make steady progress in your weight loss journey.
             </p>
 
-            <div class="semaglutide-review-line semaglutide-review-line--compact" aria-label="Payment options and pricing">
-              <div class="semaglutide-payment-logos" role="group" aria-label="Payment options">
-                <img src="assets/payment-providers/affirm.png" alt="Affirm" width="429" height="171" />
-                <img src="assets/payment-providers/klarna.svg" alt="Klarna" width="1448" height="609" />
-                <img src="assets/payment-providers/afterpay.svg" alt="Afterpay" width="395" height="136" />
-              </div>
-              <div class="semaglutide-price-offer" aria-live="polite" aria-atomic="true">
-                <span class="semaglutide-price"><span data-plan-price>$129</span><span data-plan-period>/ Month</span></span>
-              </div>
-            </div>
-
-            <div class="product-plan-field semaglutide-plan-field">
+            <div class="product-plan-field">
               <label for="semaglutide-plan">Choose your plan</label>
               <div class="product-plan-select-wrap">
                 <select id="semaglutide-plan" name="plan">
@@ -54,19 +50,22 @@
                 </select>
               </div>
             </div>
-
-            <ul class="semaglutide-feature-list">
-              <li><span class="semaglutide-check" aria-hidden="true">✓</span><span><strong>24/7 Unlimited Support:</strong> Reach out anytime with questions or concerns&mdash;we&rsquo;re here to support you every step of the way.</span></li>
-              <li><span class="semaglutide-check" aria-hidden="true">✓</span><span><strong>Sublingual GLP-1 option,</strong> prescribed only when clinically appropriate.</span></li>
-              <li><span class="semaglutide-check" aria-hidden="true">✓</span><span><strong>Same price at every dose,</strong> your cost never changes.</span></li>
-            </ul>
-
+            <div class="product-payment-logos" role="group" aria-label="Payment options">
+              <img src="assets/payment-providers/affirm.png" alt="Affirm" width="429" height="171" />
+              <img src="assets/payment-providers/klarna.svg" alt="Klarna" width="1448" height="609" />
+              <img src="assets/payment-providers/afterpay.svg" alt="Afterpay" width="395" height="136" />
+            </div>
             <a class="semaglutide-cta" href="https://start.joinprimepoint.com/semaglutide-sublingual" data-plan-cta>
               <span>START NOW</span>
               <span class="semaglutide-cta-icon" aria-hidden="true">→</span>
             </a>
 
             <p class="semaglutide-note">Eligibility varies. Prescriptions are not guaranteed. Results vary.</p>
+            <ul class="sema-benefits">
+              <li>Unlimited support, 24/7</li>
+              <li>Prescribed only when clinically appropriate</li>
+              <li>Same price at every dose</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -90,185 +89,316 @@
         </div>
       </section>
 
-      <section class="semaglutide-next-section" aria-label="Semaglutide Sublingual Drops page content area">
+      <section class="sema-quality" id="semaglutide-tablets-quality-of-care" aria-labelledby="semaglutide-tablets-quality-title" data-pp-reveal="off">
+        <div class="sema-quality-inner">
+          <div class="sema-quality-intro">
+            <h2 class="pp-section-heading" id="semaglutide-tablets-quality-title">Why choose <span>Prime Point</span>?</h2>
+          </div>
+
+          <!-- Photo by Anna Tarazevich, https://www.pexels.com/photo/a-woman-with-her-eyes-closed-under-a-blue-sky-6412261/ -->
+          <div class="sema-quality-photo">
+            <!-- Let the section's ivory background show through the blue sky. -->
+            <svg width="0" height="0" aria-hidden="true" focusable="false">
+              <filter id="sema-sky-mask" color-interpolation-filters="sRGB">
+                <!-- Exclude dark details from the sky mask. -->
+                <feComponentTransfer>
+                  <feFuncB type="table" tableValues="0 0 0 0 .5 .625 .75 .875 1" />
+                </feComponentTransfer>
+                <feColorMatrix values="0    0  0    0    0
+                                       0    0  0    0    0
+                                       0    0  0    0    0
+                                       5.25 0 -5.25 1.04 0" result="portraitMask" />
+                <feComposite in="SourceGraphic" in2="portraitMask" operator="in" />
+              </filter>
+            </svg>
+            <img class="sema-quality-portrait" src="assets/glp-page-pieces/feeling-your-best-6412261.jpg"
+                 width="1800" height="2700" alt="" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="sema-quality-stack sema-quality-tests sema-quality-pharmacies" role="group" aria-label="Our Quality of Care">
+            <details name="sema-quality-check">
+              <summary>Compounded in the U.S.</summary>
+              <p>Our U.S.-based 503A pharmacy partners compound active ingredients into medications for individual patients. These pharmacies are state-licensed and subject to FDA oversight.</p>
+            </details>
+            <details name="sema-quality-check">
+              <summary>Potency Test</summary>
+              <p>This test measures the amount of semaglutide in each milliliter of the sample and compares it with the strength listed on the label.</p>
+            </details>
+            <details name="sema-quality-check">
+              <summary>Vetted pharmacy partners</summary>
+              <p>We have personally vetted all pharmacy partners' compounding practices including how they test for potency, sterility, and endotoxins. We have thoughtfully chosen the highest quality pharmacies to provide medication to our patients.</p>
+            </details>
+            <details name="sema-quality-check">
+              <summary>Patient-specific prescriptions</summary>
+              <p>When your clinician prescribes a compounded medication for you, our pharmacy partner prepares it to order in the formulation and strength specified on your prescription.</p>
+            </details>
+          </div>
+
+          <ul class="sema-quality-stack sema-quality-benefits" aria-label="Care &amp; pricing">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2 3.5 5.5v6c0 5 4.5 8.5 8.5 10.5 4-2 8.5-5.5 8.5-10.5v-6L12 2Z M8.5 11.5l2.5 2.6 4.7-5"/>
+              </svg>
+              No Insurance Required
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.5 11.5a9.5 9 0 0 1-13.75 8.05L2.5 21l1.6-4.5a9.5 9 0 1 1 17.4-5Z M8 10h8 M8 14h5"/>
+              </svg>
+              24/7 Chat Support with Licensed Providers
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5a2 2 0 0 1 2-2h6.5l9.2 9.2a2 2 0 0 1 0 2.8L15 20.7a2 2 0 0 1-2.8 0L3 11.5Z"/>
+                <circle cx="7.6" cy="7.6" r="1.4"/>
+              </svg>
+              No Membership Fees
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11.5" rx="2.5"/>
+                <path d="M7 10V7a5 5 0 0 1 10 0v3 M12 14.5V17"/>
+              </svg>
+              No Price Increases
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="semaglutide-next-section" aria-labelledby="sema-calculator-title" data-pp-reveal="off">
         <div class="semaglutide-next-shell">
           <div class="semaglutide-education-grid">
-            <div class="semaglutide-accordion" aria-label="Semaglutide Sublingual Drops information">
-              <details class="semaglutide-question" open>
-                <summary>
-                  <span>What are Compounded Semaglutide Sublingual Drops?</span>
-                  <span class="semaglutide-question-icon" aria-hidden="true"></span>
-                </summary>
-                <div class="semaglutide-answer">
-                  <p>
-                    Compounding involves creating a medication specifically tailored to an individual's needs. Additionally, pharmacies can compound medications using FDA-approved drugs that are in short supply.
-                  </p>
-                  <p>
-                    These compounded drugs are prepared by state-licensed pharmacies that adhere to both FDA and state regulations, ensuring they meet quality standards. When made according to federal laws, compounded drugs do not require FDA approval and are exempt from undergoing safety, effectiveness, or manufacturing reviews.
-                  </p>
-                </div>
-              </details>
+            <div class="sema-calculator" role="group" aria-labelledby="sema-calculator-title">
+              <span class="sema-calculator-kicker">Explore &middot; Injection studies</span>
+              <h2 id="sema-calculator-title">Find the treatment that's right for you</h2>
+              <p>See what each medication achieved in real-world studies.</p>
 
-              <details class="semaglutide-question">
-                <summary>
-                  <span>How do I take Semaglutide Sublingual Drops?</span>
-                  <span class="semaglutide-question-icon" aria-hidden="true"></span>
-                </summary>
-                <div class="semaglutide-answer">
-                  <p>
-                    Semaglutide Sublingual Drops are administered under the tongue according to the directions supplied by your clinician and dispensing pharmacy. Follow the exact dose, schedule, and administration instructions for your prescribed preparation.
-                  </p>
-                </div>
-              </details>
+              <!-- 52-week IVIM cohorts. Tirzepatide PMC12719667 (rounded), semaglutide PMC12272120. -->
+              <div class="sema-treatments" role="radiogroup" aria-label="Compare medications">
+                <label>
+                  <input type="radio" name="sema-treatment" value="tirzepatide" data-rate="23" />
+                  <span>Tirzepatide</span>
+                </label>
+                <label>
+                  <input type="radio" name="sema-treatment" value="semaglutide" data-rate="19.5" checked />
+                  <span>Semaglutide</span>
+                </label>
+              </div>
+
+              <div class="sema-weight-field">
+                <label for="sema-weight">Your current weight</label>
+                <input id="sema-weight" type="number" inputmode="numeric" min="100" max="400" step="1"
+                       value="204" required autocomplete="off" aria-describedby="sema-weight-unit" />
+                <span id="sema-weight-unit">lbs</span>
+              </div>
+              <div class="sema-weight-scale">
+                <input id="sema-weight-slider" type="range" min="100" max="400" step="1" value="204"
+                       aria-label="Current weight in pounds" />
+                <div aria-hidden="true"><span>100 lbs</span><span>400 lbs</span></div>
+              </div>
+
+              <div class="sema-weight-card">
+                <output class="sema-weight-result" for="sema-weight sema-weight-slider" aria-atomic="true">
+                  <span><span>Average weight loss seen<br /> in real-world studies</span> <strong id="sema-loss">40 lbs</strong></span>
+                  <span><span>Potential weight<br /> after injections</span> <strong id="sema-final">164 lbs</strong></span>
+                  <span class="sema-weight-error" hidden>Enter a whole number from 100 to 400 lbs.</span>
+                </output>
+                <p><em>(Based on an average loss of <span id="sema-rate">19.5%</span> of body weight)</em></p>
+                <p>This amount of weight loss may not be appropriate for your body size. A doctor will decide what is right for you.</p>
+                <a class="sema-consultation" href="https://start.joinprimepoint.com/semaglutide-sublingual">Start your treatment Today <span aria-hidden="true">&rarr;</span></a>
+              </div>
+              <small>These averages come from separate studies of people with obesity who completed 12 months in the IVIM program. Most used compounded injections. Your results may vary with your health, lifestyle and how closely you follow your treatment plan.</small>
             </div>
 
-            <figure class="semaglutide-lifestyle-card">
-              <img src="assets/glp-page-pieces/semaglutide-wellness-confidence-v2.png" alt="Happy woman carrying an exercise mat outside a wellness studio" />
+            <figure class="sema-comparison">
+              <div>
+                <img src="assets/glp-page-pieces/progress-comparison.webp" alt="Mirror photo in black activewear" loading="lazy" />
+                <span>Before</span>
+              </div>
+              <div>
+                <img src="assets/glp-page-pieces/progress-comparison.webp" alt="Follow-up mirror photo in the same outfit" loading="lazy" />
+                <span>After</span>
+              </div>
+              <figcaption>
+                <svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Down">
+                  <path d="M10 3v14m-6-6 6 6 6-6" />
+                </svg>
+                29 lbs
+              </figcaption>
             </figure>
           </div>
 
         </div>
       </section>
 
-      <section class="semaglutide-science-section" aria-labelledby="semaglutide-science-title">
-        <div class="semaglutide-science-shell">
-          <div class="semaglutide-science-copy">
-            <h2 id="semaglutide-science-title">
-              <span>The science behind</span>
-              <strong>Semaglutide Sublingual Drops</strong>
-            </h2>
-            <p>
-              When you eat, the food stimulates your gut to release the GLP-1 hormone. GLP-1 helps lower blood glucose (blood sugar) by triggering insulin release. Insulin helps blood glucose enter your body's cells for later energy use.
-            </p>
-            <p>
-              Sublingual drops are placed under the tongue, offering a needle-free routine for people who feel anxious about shots. They avoid needle punctures and injection-site discomfort and may feel easier to use.
-            </p>
-            <p>
-              Semaglutide is a synthetic GLP-1 RA (receptor agonist). A drug that works as an agonist activates the same cell receptors as the body's natural hormones. Semaglutide works in the gut like the body's natural GLP-1, slowing digestion, curbing hunger, and signaling fullness to the brain.
-            </p>
-          </div>
+      <section class="sema-dosing" aria-labelledby="sema-dosing-title" data-pp-reveal="off">
+        <span class="sema-dosing-kicker">Results</span>
+        <h2 class="pp-section-heading" id="sema-dosing-title">Reach your goals at your own pace</h2>
+        <p class="sema-dosing-intro">Semaglutide Sublingual Drops are administered under the tongue according to the directions supplied by your clinician and dispensing pharmacy. Follow the exact dose, schedule, and administration instructions for your prescribed preparation.</p>
 
-          <div class="semaglutide-experience">
-            <h3>How does it feel to take Semaglutide Sublingual Drops?</h3>
-            <ul class="semaglutide-experience-list">
-              <li>
-                <span class="semaglutide-experience-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" role="img"><path d="M8 4v9M12 4v9M16 4v9M6 13h12M12 13v15M23 4c-2 5-2 10 1 13l2-2v13" /></svg>
-                </span>
-                <span>No more random snack cravings throughout the day</span>
-              </li>
-              <li>
-                <span class="semaglutide-experience-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" role="img"><path d="M5 24h22M8 21h16c0-6-3-10-8-10S8 15 8 21ZM16 7v4M13 7h6" /></svg>
-                </span>
-                <span>Smaller portions feel just as satisfying as large ones used to</span>
-              </li>
-              <li>
-                <span class="semaglutide-experience-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" role="img"><path d="M16 27S5 20 5 12c0-4 5-7 8-3l3 4 3-4c3-4 8-1 8 3 0 8-11 15-11 15Z" /><path d="M9 17h4l2-4 3 7 2-3h4" /></svg>
-                </span>
-                <span>The feeling of being full lasts longer after meals</span>
-              </li>
-            </ul>
-            <p class="semaglutide-experience-note">Experiences differ, and these effects are not guaranteed.</p>
+        <div class="sema-dose-guide">
+          <figure class="sema-dose-chart">
+            <figcaption>Semaglutide Injection doses</figcaption>
+            <svg viewBox="0 -5 500 200" role="img" aria-labelledby="sema-dose-graph-title">
+              <title id="sema-dose-graph-title">Example weekly semaglutide injection doses by week. Weeks 1–4, 0.25 mg. Weeks 5–8, 0.5 mg. Weeks 9–12, 1 mg. Weeks 13–16, 1.7 mg. Week 17 onward, 2.4 mg.</title>
+              <defs>
+                <linearGradient id="sema-dose-fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop stop-color="#dbb56c" stop-opacity=".62" />
+                  <stop offset="1" stop-color="#f1d9a6" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M0 36H500 M0 78H500 M0 120H500 M0 162H500" stroke="#8f692726" />
+              <path d="M-4 165H50 C90 165 115 157 150 150 S218 132 250 120 S320 92 350 78 S415 36 450 36 H504 V200 H-4Z"
+                    fill="url(#sema-dose-fill)" stroke="currentColor" stroke-width="2.5" />
+              <path d="M50 165V195 M150 150V195 M250 120V195 M350 78V195 M450 36V195" stroke="#8f69278c" stroke-dasharray="3 5" />
+              <g class="sema-dose-start">
+                <circle cx="50" cy="165" r="7" />
+                <text x="50" y="145">0.25 mg</text>
+              </g>
+              <g class="sema-dose-increase">
+                <circle cx="150" cy="150" r="7" />
+                <text x="150" y="130">0.5 mg</text>
+              </g>
+              <g class="sema-dose-step">
+                <circle cx="250" cy="120" r="7" />
+                <text x="250" y="100">1 mg</text>
+                <circle cx="350" cy="78" r="7" />
+                <text x="350" y="58">1.7 mg</text>
+              </g>
+              <g class="sema-dose-maintain">
+                <circle cx="450" cy="36" r="7" />
+                <text x="450" y="16">2.4 mg</text>
+              </g>
+            </svg>
+            <div class="sema-dose-weeks" aria-hidden="true">
+              <span>Wk 1–4</span><span>Wk 5–8</span><span>Wk 9–12</span><span>Wk 13–16</span><span>Wk 17+</span>
+            </div>
+            <small>This example for adults is based on the <a href="https://www.novo-pi.com/wegovy.pdf#page=3" target="_blank" rel="noopener noreferrer">Wegovy® prescribing information</a>. Your schedule may differ. Follow your own prescription.</small>
+          </figure>
+
+          <div class="sema-dose-stages">
+            <details name="sema-dosing" class="sema-dose-start">
+              <summary><span>Ease in <small>Injection &middot; Weeks 1&ndash;4</small></span> <strong>0.25 mg</strong></summary>
+              <p>A low starting dose gives your body time to adjust. Tell your provider about any side effects, even if they seem minor.</p>
+            </details>
+            <details name="sema-dosing" class="sema-dose-increase">
+              <summary><span>First increase <small>Injection &middot; Weeks 5&ndash;8</small></span> <strong>0.5 mg</strong></summary>
+              <p>Your provider may suggest an increase if you're tolerating treatment well. If side effects are bothering you, they may wait another four weeks.</p>
+            </details>
+            <details name="sema-dosing" class="sema-dose-step">
+              <summary><span>Step up <small>Injection &middot; Weeks 9&ndash;16</small></span> <strong>1 mg &rarr; 1.7 mg</strong></summary>
+              <p>In this example, the weekly dose is 1&nbsp;mg for weeks 9-12 and 1.7&nbsp;mg for weeks 13-16. Check with your provider before changing your dose.</p>
+            </details>
+            <details name="sema-dosing" class="sema-dose-maintain">
+              <summary><span>Maintenance <small>Injection &middot; Week 17 and beyond</small></span> <strong>2.4 mg</strong></summary>
+              <p>This example shows a weekly maintenance dose of 2.4&nbsp;mg. Your provider may recommend staying at 1.7&nbsp;mg based on your progress and how you feel.</p>
+            </details>
           </div>
         </div>
+
+        <a class="sema-consultation" href="https://start.joinprimepoint.com/semaglutide-sublingual">Start your consultation <span aria-hidden="true">&rarr;</span></a>
       </section>
 
-      <section class="glp-body-section" aria-labelledby="glp-body-title">
-        <div class="glp-body-shell">
-          <div class="glp-body-heading">
-            <h2 id="glp-body-title">How Semaglutide works <span>in the body</span></h2>
-            <a class="glp-body-start" href="https://start.joinprimepoint.com/semaglutide-sublingual"><span>Get started</span><span aria-hidden="true">&rarr;</span></a>
-          </div>
-          <div class="glp-body-grid" role="region" aria-labelledby="glp-body-title" tabindex="0">
-            <article class="glp-body-card">
-              <h3>Slows<br />digestion</h3>
-              <div class="glp-body-art"><img src="assets/glp-science/digestion-activewear-v1.webp" alt="Woman wearing black activewear in soft natural light" width="1254" height="1254" loading="lazy" decoding="async" /></div>
-              <p>GLP-1 slows gastric emptying, helping you feel fuller longer after meals</p>
-            </article>
-            <article class="glp-body-card">
-              <h3>Regulates<br />appetite hormones</h3>
-              <div class="glp-body-art"><img src="assets/glp-science/appetite-produce-v1.webp" alt="Fresh leafy vegetables, apples, pears, and squash at a farmers market" width="1254" height="1254" loading="lazy" decoding="async" /></div>
-              <p>It balances hunger signals in the brain, reducing cravings and overeating</p>
-            </article>
-            <article class="glp-body-card">
-              <h3>Supports<br />blood sugar</h3>
-              <div class="glp-body-art"><img src="assets/glp-science/blood-sugar-wellbeing-v1.webp" alt="Woman enjoying a relaxed moment in warm morning light" width="1254" height="1254" loading="lazy" decoding="async" /></div>
-              <p>Semaglutide stabilizes blood glucose levels, improving metabolic control and reducing spikes</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="peptide-standard" id="semaglutide-tablets-quality-of-care" aria-labelledby="semaglutide-tablets-quality-title">
-        <div class="peptide-standard-inner">
-          <header data-pp-reveal="fade">
-            <h2 class="pp-section-heading" id="semaglutide-tablets-quality-title">Our Quality of Care</h2>
-          </header>
-          <div class="peptide-standard-usa" data-pp-reveal="fade">
-            <ul role="list">
-              <li><span>Produced in the USA<img class="peptide-standard-flag-icon" src="assets/Peptides/us-flag-icon.svg" width="30" height="16" alt="" /></span></li>
-              <li>Clinically guided protocols</li>
-              <li>Strict standards for testing</li>
-              <li>Prescribed by board-certified US doctors &amp; clinicians</li>
-              <li>Comprehensive blood testing</li>
-              <li>Quality-first practice</li>
+      <section class="sema-feature" aria-labelledby="semaglutide-science-title" data-pp-reveal="off">
+        <div class="sema-feature-copy">
+          <span>What’s included</span>
+          <div class="sema-feature-text">
+            <h2 class="pp-section-heading" id="semaglutide-science-title">Pay less for your weight loss treatment</h2>
+            <p>We believe pricing should be straightforward and transparent, so we don't charge membership fees.</p>
+            <p id="sema-rate-includes">One flat rate covers</p>
+            <ul class="sema-inclusions" aria-labelledby="sema-rate-includes">
+              <li>Provider Visits</li>
+              <li>Prescribed Medication</li>
+              <li>Delivery to your door</li>
             </ul>
           </div>
-          <ul class="peptide-standard-list" role="list" aria-label="Care standards" data-pp-reveal="fade">
+          <a href="https://start.joinprimepoint.com/semaglutide-sublingual">Start your Treatment <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <figure class="sema-checkin">
+          <figcaption>
+            <img src="assets/about/arora-health/nauman-rashid.jpeg" alt="" loading="lazy" />
+            <span>Dr. Nauman Rashid<small>Arora Health · Sample message</small></span>
+          </figcaption>
+          <p>Hi, just checking in. How’s your appetite been this week?</p>
+        </figure>
+      </section>
+
+      <section class="sema-follow" aria-labelledby="sema-follow-title" data-pp-reveal="off">
+        <span class="sema-follow-kicker">Shipping</span>
+        <h2 class="pp-section-heading" id="sema-follow-title">Get your weight loss medication in <span style="white-space: nowrap">2-3 Days</span></h2>
+        <p class="sema-follow-intro">Direct healthcare, without the long wait times or doctor denials.</p>
+        <div class="sema-follow-copy">
+          <ol class="sema-care-steps">
             <li>
-              <img src="assets/Peptides/standard-gold-liquid.webp" width="360" height="360" loading="lazy" decoding="async" alt="" />
-              <div>
-                <h3>Compounded in the U.S.</h3>
-                <p>Our U.S.-based 503A pharmacy partners compound active ingredients into medications for individual patients. These pharmacies are state-licensed and subject to FDA oversight.</p>
-              </div>
+              <span>Today</span>
+              Share your health history and goals online
             </li>
             <li>
-              <img src="assets/Peptides/standard-pearl-shield.webp" width="360" height="360" loading="lazy" decoding="async" alt="" />
-              <div>
-                <h3>Vetted pharmacy partners</h3>
-                <p>We have personally vetted all pharmacy partners' compounding practices including how they test for potency, sterility, and endotoxins. We have thoughtfully chosen the highest quality pharmacies to provide medication to our patients.</p>
-              </div>
+              <span>Clinical review</span>
+              Your provider checks if semaglutide sublingual drops are right for you
             </li>
             <li>
-              <div class="peptide-standard-vial">
-                <img src="assets/glp-sublingual/semaglutide-sublingual-lifestyle-gold-v2.png" style="transform: none; object-fit: cover;" width="1122" height="1402" loading="lazy" decoding="async" alt="Prime Point Health Semaglutide Sublingual Drops" />
-              </div>
-              <div>
-                <h3>Patient-specific prescriptions</h3>
-                <p>When your clinician prescribes a compounded medication for you, our pharmacy partner prepares it to order in the formulation and strength specified on your prescription.</p>
-              </div>
+              <span>If prescribed</span>
+              A licensed U.S. pharmacy prepares your medication
             </li>
-          </ul>
+            <li>
+              <span>Overnight or 2-day shipping</span>
+              Track your delivery from the pharmacy to your door
+            </li>
+            <li>
+              <span>Ongoing care</span>
+              Message your care team through the patient portal
+            </li>
+          </ol>
+          <a href="https://start.joinprimepoint.com/semaglutide-sublingual">Get Started <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="sema-follow-art" aria-hidden="true">
+          <div class="sema-wordmark">
+            <img src="assets/brand/Logo%20V2.png" alt="" loading="lazy" />
+          </div>
+          <div class="sema-phone">
+            <div class="sema-screen">
+              <img class="sema-intake-logo" src="assets/brand/Bask-Round-Logo-120x120.png" alt="" loading="lazy" />
+              <div class="sema-intake-progress"></div>
+              <img class="sema-intake-photo" src="assets/glp-page-pieces/hero-wall/happy-athlete-gym.jpg" alt="" loading="lazy" />
+              <strong>Your weight loss consultation</strong>
+              <p>Tell us a little about yourself so your provider can get to know you.</p>
+              <div class="sema-intake-question">What is your main goal?</div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="glp-blank-cream-section" aria-labelledby="semaglutide-tablets-options-title">
+      <section class="glp-blank-cream-section" aria-labelledby="semaglutide-tablets-options-title" data-pp-reveal="off">
         <div class="glp-products-shell glp-blank-products-shell">
           <div class="glp-options-layout">
             <div class="glp-options-copy">
-              <h2 id="semaglutide-tablets-options-title"><span>Weight Loss Options</span><span>For <em>Every Body</em></span></h2>
+              <span class="sema-options-kicker">Personalized</span>
+              <h2 class="pp-section-heading" id="semaglutide-tablets-options-title">
+                <span>Weight Loss Options</span>
+                <span>For Every Body</span>
+              </h2>
               <p>Personalized sublingual drops and injectable plans guided by licensed doctors, designed to put choice and confidence back in your hands.</p>
-              <a class="glp-options-start" href="https://start.joinprimepoint.com/semaglutide-sublingual"><span>START NOW</span><span class="glp-options-start-icon" aria-hidden="true">&rarr;</span></a>
+              <a class="glp-options-start" href="https://start.joinprimepoint.com/semaglutide-sublingual">
+                <span>START NOW</span>
+                <span class="glp-options-start-icon" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
-            <div class="glp-options-visual" aria-label="Available GLP-1 medication formats">
-              <img class="glp-options-image glp-options-image-semaglutide" src="assets/glp-page-pieces/semaglutide-bottle-gold-v4.png" alt="Semaglutide injection bottle" />
-              <img class="glp-options-image glp-options-image-pills" src="assets/glp-sublingual/semaglutide-sublingual-bottle-gold-v2.png" alt="Semaglutide Sublingual Drops bottle" />
-              <img class="glp-options-image glp-options-image-tirzepatide" src="assets/glp-page-pieces/tirzepatide-bottle-gold-v3.png" alt="Tirzepatide injection bottle" />
-            </div>
+            <img class="sema-options-photo" src="assets/glp-page-pieces/semaglutide-friends.webp"
+              alt="Two smiling women standing back to back in coral and blue T-shirts" width="1254" height="1254" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
 
-      <section class="peptide-states peptide-states--product" id="states-served" aria-labelledby="semaglutide-tablets-states-title" data-peptide-states data-service="semaglutide-tablets">
+      <section class="peptide-states peptide-states--product" id="states-served" aria-labelledby="semaglutide-tablets-states-title" data-peptide-states data-service="semaglutide-tablets" data-pp-reveal="off">
         <div class="peptide-states-inner">
-          <header class="peptide-states-heading" data-pp-reveal="fade">
+          <header class="peptide-states-heading">
+            <span class="sema-states-kicker">Coverage</span>
             <h2 class="pp-section-heading" id="semaglutide-tablets-states-title">Areas served</h2>
             <p class="peptide-states-support">We serve 36 states, Washington, D.C., and Puerto Rico. Check back for updates as coverage expands.</p>
           </header>
           <!-- GLP-1 coverage based on the December 17, 2026 service area list. -->
-          <figure class="peptide-states-figure" data-pp-reveal="fade">
+          <figure class="peptide-states-figure">
             <p class="peptide-states-scroll-hint" id="semaglutide-tablets-states-scroll-hint">Swipe or scroll to explore the map &rarr;</p>
             <div class="peptide-states-map-scroll" role="region" aria-label="Semaglutide sublingual drops service area map" aria-describedby="semaglutide-tablets-states-scroll-hint">
               <svg class="peptide-states-map" viewBox="-10 -10 1050 640" width="1050" height="640" role="img" aria-labelledby="semaglutide-tablets-states-map-title semaglutide-tablets-states-map-description">
@@ -384,7 +514,7 @@
               </div>
             </figcaption>
           </figure>
-          <details class="peptide-states-list" data-pp-reveal="fade">
+          <details class="peptide-states-list">
             <summary>View availability by location</summary>
             <div class="peptide-states-status-group" data-status="served" role="group" aria-labelledby="semaglutide-tablets-states-served-title">
               <h3 id="semaglutide-tablets-states-served-title"><i class="peptide-states-status-dot" aria-hidden="true"></i> Areas served &middot; 38</h3>
@@ -452,9 +582,12 @@
         </div>
       </section>
 
-      <section class="semaglutide-faq-section" aria-labelledby="semaglutide-faq-title">
+      <section class="semaglutide-faq-section" aria-labelledby="semaglutide-faq-title" data-pp-reveal="off">
         <div class="semaglutide-faq-shell">
-          <h2 class="semaglutide-faq-title-centered" id="semaglutide-faq-title"><strong>Questions</strong> we hear every day</h2>
+          <div class="sema-faq-heading">
+            <span class="sema-faq-kicker">FAQ</span>
+            <h2 class="pp-section-heading" id="semaglutide-faq-title">Common questions</h2>
+          </div>
 
           <div class="semaglutide-faq-list">
             <details class="semaglutide-faq-item">
@@ -484,7 +617,9 @@
                   <li>Decreased appetite</li>
                   <li>Indigestion</li>
                 </ul>
-                <p>Side effects and their severity vary, and other risks may be serious. Contact your healthcare professional if symptoms persist, worsen, or concern you, and seek urgent care for severe symptoms. Review the prescribing information and discuss your health history and questions with a licensed provider.</p>
+                <p>Everyone responds to semaglutide differently. For help managing mild side effects, you can message your prescribing provider through your patient portal. Let them know what you&rsquo;re experiencing and when it started.</p>
+                <p>Your provider can also review the prescribing information with you, discuss how your health history may affect your risk, and help you recognize signs of a serious side effect.</p>
+                <p>If symptoms persist, worsen, or concern you, contact your provider promptly. If symptoms are severe or worsening quickly, seek urgent medical care.</p>
               </div>
             </details>
 
@@ -509,11 +644,46 @@
                 <p>Follow your prescription instructions carefully. Do not share the medication or change the dose or frequency unless your licensed provider directs you to do so.</p>
               </div>
             </details>
+
+            <details class="semaglutide-faq-item">
+              <summary>
+                <span>What&rsquo;s the difference between semaglutide and tirzepatide?</span>
+                <span class="semaglutide-question-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="semaglutide-faq-answer">
+                <p>Both medications activate GLP-1 receptors, which help regulate appetite. Tirzepatide also activates GIP receptors.</p>
+                <p>Your provider can review your health history, current medications, and goals with you to decide whether either option is right for you.</p>
+              </div>
+            </details>
+
+            <details class="semaglutide-faq-item">
+              <summary>
+                <span>What if I&rsquo;m not prescribed semaglutide sublingual drops?</span>
+                <span class="semaglutide-question-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="semaglutide-faq-answer">
+                <p>If your provider doesn&rsquo;t prescribe the medication you requested, we&rsquo;ll let you know and issue a full refund to your original payment method.</p>
+              </div>
+            </details>
+
+            <details class="semaglutide-faq-item">
+              <summary>
+                <span>How do I cancel my subscription?</span>
+                <span class="semaglutide-question-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="semaglutide-faq-answer">
+                <p>You can cancel through your account or by emailing <a href="mailto:Care@joinprimepoint.com">Care@joinprimepoint.com</a>. Complete your cancellation before your next billing date to avoid another charge. Canceling won&rsquo;t reverse payments already processed.</p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
 
-      <section class="glp-start-section" aria-label="Start your online visit">
+      <section class="glp-start-section" aria-labelledby="sema-start-title" data-pp-reveal="off">
+        <h2 id="sema-start-title">Start whenever you're ready</h2>
+        <p data-product-starting-price="semaglutide-tablets" data-product-card-plan="3">
+          Compounded semaglutide sublingual drops from <span data-product-starting-price-value>$116</span>&nbsp;a&nbsp;month on the 3&#8209;month plan, if prescribed.
+        </p>
         <a class="semaglutide-cta" href="https://start.joinprimepoint.com/semaglutide-sublingual">
           <span>START NOW</span>
           <span class="semaglutide-cta-icon" aria-hidden="true">&rarr;</span>
@@ -521,7 +691,7 @@
       </section>
 
       <footer class="pp-footer" id="site-footer">
-      <div class="pp-footer-wordmark">
+      <div class="pp-footer-wordmark" data-pp-reveal="fade">
         <span class="pp-footer-wordmark-intro">FIND YOUR</span>
         <span class="pp-footer-wordmark-name">PRIME POINT</span>
       </div>
@@ -567,43 +737,7 @@
     <script src="js/peptide-states.js?v=20261130-light-reveal"></script>
     <script src="script.js?v=20261130-site-reveal"></script>
     <script src="js/product-plans.js?v=52"></script>
-    <script>
-      document.querySelectorAll(".semaglutide-accordion").forEach((accordion) => {
-        const questions = [...accordion.querySelectorAll(".semaglutide-question")];
-
-        questions.forEach((question) => {
-          question.addEventListener("toggle", () => {
-            if (!question.open) {
-              return;
-            }
-
-            questions.forEach((otherQuestion) => {
-              if (otherQuestion !== question) {
-                otherQuestion.open = false;
-              }
-            });
-          });
-        });
-      });
-
-      document.querySelectorAll(".semaglutide-faq-list").forEach((faqList) => {
-        const questions = [...faqList.querySelectorAll(".semaglutide-faq-item")];
-
-        questions.forEach((question) => {
-          question.addEventListener("toggle", () => {
-            if (!question.open) {
-              return;
-            }
-
-            questions.forEach((otherQuestion) => {
-              if (otherQuestion !== question) {
-                otherQuestion.open = false;
-              }
-            });
-          });
-        });
-      });
-    </script>
+    <script src="js/glp-care.js?v=1"></script>
   </body>
 </html>
 
