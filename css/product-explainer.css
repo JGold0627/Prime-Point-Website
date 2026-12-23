@@ -132,7 +132,7 @@
 }
 
 @media (max-width: 760px) {
-  .product-explainer-semax .product-gallery-frame { min-height: 28rem; }
+  .product-explainer-semax .product-gallery-frame { width: 100%; min-height: 28rem; }
 }
 
 @media (max-width: 500px) {

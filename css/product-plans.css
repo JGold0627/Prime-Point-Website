@@ -33,6 +33,16 @@
   .wellness-product-page .product-plan-options--purchase .product-plan-field select { font-size: .8125rem; padding-inline: 10px 28px; }
   .product-plan-options--purchase .product-plan-select-wrap::after { right: 11px; }
 }
+/* GHK-Cu also shows the formulation, so size its label to the field in either column layout. */
+[data-product-option-prices="ghk-cu"] .product-plan-select-wrap { container-type: inline-size; }
+@container (max-width: 390px) {
+  .wellness-product-page [data-product-option-prices="ghk-cu"] .product-plan-field select {
+    font-size: clamp(.75rem, 4.3cqi, 1rem);
+    padding-inline: 10px 28px;
+    letter-spacing: -.02em;
+  }
+  [data-product-option-prices="ghk-cu"] .product-plan-select-wrap::after { right: 11px; }
+}
 .product-payment-logos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 9px; width: min(100%, 220px); min-width: 0; margin: 0 0 24px; }
 .product-payment-logos img { display: block; width: 100%; height: auto; object-fit: contain; }
 @media (prefers-reduced-motion: reduce) {

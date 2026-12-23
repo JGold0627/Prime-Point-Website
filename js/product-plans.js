@@ -109,16 +109,24 @@
     }
   };
   const money = cents => new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
+    style: 'currency', currency: 'USD', minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2
   }).format(cents / 100);
-  // Supply selectors and the selected price show the full cost for the duration.
-  const planTotal = (product, months) => product.rates[months] * (product.priceBasis === 'plan' ? 1 : Number(months));
+  // Only full-plan prices need conversion. Named formulations already have monthly rates.
+  const monthlyRate = (product, plan) => {
+    const rate = product.rates[plan];
+    return product.priceBasis === 'plan' && Number(plan) > 0 ? rate / Number(plan) : rate;
+  };
+  const cardRate = (product, plan) => {
+    if (plan) return monthlyRate(product, plan);
+    const plans = product.startingPlans || Object.keys(product.rates);
+    return Math.min(...plans.map(key => monthlyRate(product, key)).filter(Number.isFinite));
+  };
   const syncOptionPrices = (select, product) => {
     for (const option of select.options) {
-      const rate = product.rates[option.value === 'single' ? '1' : option.value];
+      const rate = monthlyRate(product, option.value === 'single' ? '1' : option.value);
       if (!Number.isFinite(rate)) continue;
       if (/^\d+$/.test(option.value)) {
-        option.textContent = `${option.value} Month Supply - ${money(planTotal(product, option.value))}`;
+        option.textContent = `${option.value} Month Supply - ${money(rate)} / Month`;
       } else {
         // Other products keep their existing plan names, units, and wording.
         option.textContent = option.textContent.replace(/\$[\d,]+(?:\.\d+)?/, money(rate));
@@ -130,19 +138,14 @@
   document.querySelectorAll('[data-product-starting-price]').forEach(badge => {
     const product = products[badge.dataset.productStartingPrice];
     if (!product) return;
-    const plan = badge.dataset.productCardPlan;
-    const plans = plan ? [plan] : product.startingPlans || Object.keys(product.rates);
-    const rates = plans.map(plan => product.rates[plan]).filter(Number.isFinite);
-    // Program previews keep their price period and qualifying plan alongside
-    // the amount. Existing single-line catalog badges retain their wording.
+    const rate = cardRate(product, badge.dataset.productCardPlan);
+    // The closing plan cards already include the period beside the amount.
     const amount = badge.querySelector('[data-product-starting-price-value]');
-    if (amount && rates.length) {
-      // Plan cards quote a monthly price even when the rate is stored as a full plan total.
-      const monthlyRate = Number(plan) > 0 ? planTotal(product, plan) / Number(plan) : Math.min(...rates);
-      amount.textContent = money(monthlyRate);
+    if (amount) {
+      if (Number.isFinite(rate)) amount.textContent = money(rate);
       return;
     }
-    badge.textContent = rates.length ? `Starting from ${money(Math.min(...rates))}` : 'View pricing';
+    badge.textContent = Number.isFinite(rate) ? `From ${money(rate)} / Month` : 'View pricing';
   });
   // Product cards can show one formulation's monthly rate (including the
   // combined BPC-157 / TB-4 vial), or the lowest offered formulation.
@@ -150,10 +153,9 @@
     const product = products[badge.dataset.productCardPrice];
     if (!product) return;
     const plan = badge.dataset.productCardPlan;
-    const plans = plan ? [plan] : product.startingPlans || Object.keys(product.rates);
-    const rates = plans.map(key => product.rates[key]).filter(Number.isFinite);
-    badge.textContent = rates.length
-      ? `${plan ? '' : 'From '}${money(Math.min(...rates))} / month`
+    const rate = cardRate(product, plan);
+    badge.textContent = Number.isFinite(rate)
+      ? `${plan ? '' : 'From '}${money(rate)} / month`
       : 'View pricing';
   });
   // Peptide pages keep their own formulation, photo, and availability controls.
@@ -170,7 +172,7 @@
     const ratePlan = oneTime ? '1' : plan;
     if (!Object.hasOwn(product.rates, ratePlan)) return null;
     const months = Number(ratePlan);
-    const price = planTotal(product, ratePlan);
+    const price = monthlyRate(product, ratePlan);
     return { productId, name: product.name, spec: product.spec, plan, months, price, oneTime };
   };
   const params = new URLSearchParams(window.location.search);
@@ -190,14 +192,12 @@
       const details = panel.closest('.wellness-product-details, .semaglutide-details-panel');
       details.querySelector('[data-plan-price]').textContent = money(selected.price);
       const period = details.querySelector('[data-plan-period]');
-      if (period) period.textContent = selected.oneTime ? 'one-time'
-        : selected.months > 1 ? `/ ${selected.months} Months` : '/ Month';
+      if (period) period.textContent = selected.oneTime ? 'one-time' : '/ Month';
       const button = panel.querySelector('[data-plan-cta]');
       if (!button) return; // Coming-soon pages still display selectable plan pricing.
       const actionLabel = button.querySelector('span').textContent.trim();
       const planLabel = selected.oneTime ? 'Single Month Purchase' : `${selected.months} Month Supply`;
-      const pricePeriod = selected.oneTime ? 'one-time'
-        : `total for ${selected.months} ${selected.months === 1 ? 'Month' : 'Months'}`;
+      const pricePeriod = selected.oneTime ? 'one-time' : 'per month';
       const priceLabel = `${money(selected.price)} ${pricePeriod}`;
       button.setAttribute('aria-label', `${actionLabel} with ${selected.name}, ${planLabel}, ${priceLabel}`);
     };

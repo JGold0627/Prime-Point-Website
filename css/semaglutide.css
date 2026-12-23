@@ -119,11 +119,18 @@ main {
   color: #0f1f2d;
 }
 
-/* The other GLP-1 pages share this stylesheet. Only .sema-page uses this face. */
+/* Typography shared by the four GLP-1 product pages. */
 @font-face {
   font-family: "Sema Inter";
   src: url("../assets/fonts/inter/inter-latin.woff2") format("woff2");
   font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("../assets/fonts/libre-baskerville/libre-baskerville-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 .sema-page > section {
@@ -147,12 +154,15 @@ main {
   }
 }
 
-/* Keep the tighter corners local to the Semaglutide injection page. */
+/* Shared by the four GLP-1 product pages. */
 .site-header:has(+ .sema-page),
 .sema-page {
   --sema-card-radius: 8px;
   --sema-label-radius: 4px;
   --pp-cta-radius: 6px;
+}
+.sema-page {
+  --sema-section-gap: clamp(100px, 10vw, 168px);
 }
 .site-header:has(+ .sema-page) :is(.glp-nav-menu, .mobile-nav-submenu),
 .sema-page :is(.semaglutide-product-panel, .glp-blank-products-shell, .peptide-states-map-scroll) {
@@ -176,21 +186,21 @@ main {
   min-width: 0;
 }
 
-.sema-page .semaglutide-details-panel h1,
-.sema-page .product-plan-price strong,
-.sema-page h2.pp-section-heading {
+.sema-page > section :is(h1, h2) {
+  color: var(--pp-prime-navy);
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -.016em;
+  text-wrap: balance;
+}
+.sema-page .product-plan-price strong {
   color: var(--pp-prime-navy);
   font-family: var(--pp-font-body);
   font-weight: 465;
   line-height: 1.08;
   letter-spacing: -.052em;
   text-wrap: balance;
-}
-.sema-page :is(.sema-quality-intro, .sema-calculator, .sema-dosing, .sema-feature-copy, .sema-follow, .glp-options-copy) h2 {
-  font-family: var(--pp-font-body);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -.048em;
 }
 .sema-page .product-plan-price {
   display: flex;
@@ -214,7 +224,7 @@ main {
   letter-spacing: .08em;
 }
 .sema-spec { margin: 10px 0 26px; font-size: .95rem; }
-.sema-page :is(.semaglutide-intro, .semaglutide-answer p, .sema-quality p, .sema-feature-copy p,
+.sema-page :is(.semaglutide-intro, .semaglutide-answer p, .sema-feature-copy p,
   .sema-dosing p, .sema-follow-intro, .glp-options-copy p, .peptide-states-support,
   .semaglutide-faq-answer p, .semaglutide-faq-answer ul) {
   font-family: var(--pp-font-body);
@@ -251,7 +261,8 @@ main {
   display: grid;
   gap: 2px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
+  width: 90%;
+  aspect-ratio: 678 / 595;
   margin: 0 auto;
   overflow: hidden;
   border-radius: var(--sema-card-radius);
@@ -284,8 +295,14 @@ main {
   align-items: center;
   gap: .38em;
 }
+/* Keep the full, pre-labeled comparison at its original aspect ratio. */
+.sema-comparison > img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+}
 /* Center each 314 x 494 crop within the 673 x 564 source as the cards change height. */
-.sema-comparison img {
+.sema-comparison div img {
   --crop-center-x: 168;
   position: absolute;
   top: calc(-100% * 18 / 494);
@@ -506,14 +523,10 @@ main {
   padding-block: 10px;
 }
 
-/* Keep the full subscription wording legible on every GLP-1 phone layout. */
-@media (max-width: 560px) {
-  .semaglutide-plan-field select { font-size: clamp(.75rem, 3.6vw, .875rem); padding-inline: 12px 32px; }
-  .semaglutide-plan-field .product-plan-select-wrap::after { right: 13px; }
-}
-@media (max-width: 350px) {
-  .semaglutide-plan-field select { font-size: .75rem; padding-inline: 8px 24px; }
-  .semaglutide-plan-field .product-plan-select-wrap::after { right: 10px; }
+/* Keep the full supply duration and monthly price visible on small phones. */
+@media (max-width: 390px) {
+  .sema-page .product-plan-field select { font-size: clamp(.8125rem, 4vw, .9375rem); padding-inline: 12px 32px; }
+  .sema-page .product-plan-select-wrap::after { right: 13px; }
 }
 
 .semaglutide-plan-field + .semaglutide-feature-list {
@@ -696,6 +709,7 @@ main {
 }
 
 .sema-page .semaglutide-marquee {
+  margin-block: clamp(20px, 2vw, 36px);
   background:
     linear-gradient(100deg, #fffefbeb, #fffefbd1),
     var(--pp-warm-ivory) var(--feature-photo) left 42% / 230% auto no-repeat;
@@ -736,235 +750,175 @@ main {
   color: var(--pp-prime-navy);
 }
 
-/* Quality testing and care */
+/* GLP-1 care and pricing comparison */
 .sema-quality {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
+  --sema-comparison-gold: #886329;
+  background: linear-gradient(
+    to bottom right,
+    #b8d6ef,
+    #cce2f4 32%,
+    var(--pp-pale-blue) 48%,
+    var(--pp-warm-ivory) 84%
+  );
   color: var(--pp-prime-navy);
+  padding-block: clamp(54px, 5.45vw, 100px) clamp(58px, 5.7vw, 104px);
 }
 .sema-quality-inner {
-  width: min(91%, max(1660px, 152svh));
+  width: min(78.5%, 1336px);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 1fr 32% 1fr;
-  grid-template-areas: "intro intro intro" "left . right";
-  align-items: center;
-  gap: clamp(32px, 5svh, 5vw) 1.5%;
+  grid-template-columns: minmax(0, 1fr);
+  /* Let additional comparison rows use the extra space before the section grows. */
+  min-height: clamp(630px, 53vw, 920px);
+  align-content: space-around;
 }
-.sema-quality-intro {
-  grid-area: intro;
+.sema-quality h2 {
+  font-size: clamp(2.4rem, 3.98vw, 4.8rem);
+  text-align: center;
+  color: inherit;
+  margin: 0;
+}
+.sema-quality h2 span { white-space: nowrap; }
+.sema-quality-grid {
+  display: grid;
+  grid-template-columns: 36% 56%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(40px, 4.2vw, 78px);
+}
+.sema-quality-photos {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.21;
+  width: 100%;
+}
+.sema-quality-photos img {
+  position: absolute;
+  width: 56%;
+  height: 72%;
+  object-fit: cover;
+  box-shadow: 0 17px 32px -13px #23364452, 0 4px 12px #102d4010;
+  border-radius: var(--sema-card-radius);
+}
+.sema-quality-photos img:first-child {
+  top: 0;
+  left: 0;
+  height: 71%;
+  object-position: 84% 50%;
+  z-index: 1;
+}
+.sema-quality-photos img:last-child {
+  right: 0;
+  bottom: 0;
+  object-position: 50% 1%;
+}
+.sema-quality-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sema-provider-column { width: clamp(61px, 5.8vw, 102px); }
+.sema-quality-table :is(th, td) {
+  padding: 0;
+  vertical-align: middle;
   text-align: center;
 }
-.sema-page .sema-quality-intro h2 {
-  margin: 0;
-  font-size: clamp(2.75rem, 4.25vw, 4.75rem);
-  font-weight: 440;
-  line-height: 1.1;
+.sema-quality-table thead th {
+  height: clamp(33px, 2.45vw, 45px);
+  font-size: clamp(.82rem, 1vw, 1.05rem);
+  font-weight: 505;
+  letter-spacing: -.02em;
+  color: #3b5062;
 }
-.sema-quality-intro h2 span {
-  display: inline-block;
-  font-weight: 575;
-}
-.sema-quality-photo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 55%, #e4dacb, #eee8df 62%, var(--pp-warm-ivory));
-  mask-image: linear-gradient(transparent, #0001 3%, #0005 8%, #000d 16%, #000 22%,
-                              #000 80%, #000d 85%, #0003 95%, transparent);
-}
-.sema-quality-portrait {
+.sema-quality-table thead img {
   display: block;
-  filter: url("#sema-sky-mask");
-  max-width: none;
-  height: var(--photo-height);
-  object-fit: cover;
-  object-position: center 65%;
-  translate: 5% 0;
+  width: clamp(26px, 2.15vw, 38px);
+  height: auto;
+  margin-inline: auto;
 }
-.sema-quality-tests { grid-area: left; }
-.sema-quality-benefits { grid-area: right; }
-
-/* Stagger the cards and let each track grow with its contents. */
-.sema-quality-stack {
-  container-type: inline-size;
-  align-self: stretch;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: space-evenly;
-  row-gap: clamp(14px, 1.25vw, 22px);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.sema-quality-stack > * {
-  justify-self: end;
-  width: min(100%, var(--card-width));
-  background: linear-gradient(145deg, #fffefbf5, #fffcf5b8);
-  border-radius: clamp(12px, 4cqi, 16px);
-  box-shadow: inset 0 0 0 1px #ffffffdf, 0 2px 8px #242e3908, 0 8px 24px -10px #242e3924;
-  font: 500 clamp(.92rem, 4.6cqi, 1.32rem)/1.25 var(--pp-font-body);
-  letter-spacing: -.025em;
-}
-.sema-quality-stack > :nth-child(even) { justify-self: start; }
-.sema-quality-tests details { --card-width: 11.8em; }
-.sema-quality-tests details:nth-child(2) { --card-width: 9em; }
-.sema-quality-tests details:nth-child(3) { margin-right: 10%; }
-.sema-quality-tests details:nth-child(4) { --card-width: 11.25em; margin-left: 5%; }
-.sema-quality-pharmacies details:nth-child(2) { --card-width: 11em; }
-.sema-quality-pharmacies details:nth-child(n+3) { --card-width: 13.5em; }
-.sema-quality-benefits li { --card-width: 13em; }
-.sema-quality-benefits li:nth-child(1) { margin-right: 5%; }
-.sema-quality-benefits li:nth-child(2) { --card-width: 16em; }
-.sema-quality-benefits li:nth-child(4) { --card-width: 11.5em; margin-left: 8%; }
-
-.sema-quality-stack :is(summary, li) {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  align-content: center;
-  gap: .3em .8em;
-  min-height: 4.65em;
-  padding: .95em 1.2em;
-  text-wrap: balance;
-}
-.sema-quality-benefits svg {
-  width: 1.55em;
-  height: 1.55em;
-  color: var(--pp-prime-gold);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.45;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.sema-quality-tests summary {
-  width: 100%;
-  border-radius: inherit;
-  list-style: none;
-  cursor: pointer;
-}
-.sema-quality-tests summary::-webkit-details-marker { display: none; }
-.sema-quality-tests summary:focus-visible {
-  outline: 2px solid var(--pp-dark-gold);
-  outline-offset: 3px;
-}
-.sema-quality-tests small {
-  grid-column: 2;
-  display: flex;
-  align-items: center;
-  gap: .4em;
-  color: #655231;
-  font: 460 clamp(.73rem, 3.55cqi, .94rem)/1 var(--pp-font-body);
-  letter-spacing: -.012em;
-}
-.sema-quality-tests small::after {
-  content: "";
-  width: 1.1em;
-  height: 1.1em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237b633d' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'%3E%3Ccircle cx='10' cy='10' r='8.4'/%3E%3Cpath d='m6.5 10 2.4 2.5 4.7-5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.sema-quality-tests summary::before {
-  content: "";
-  grid-row: 1 / span 2;
-  width: 1.62em;
-  height: 1.62em;
-  border: 1px solid #aa8a514d;
-  border-radius: 50%;
-  color: var(--pp-prime-gold);
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 44% 1.5px, 1.5px 44%;
-  transition: background-color .2s, background-size .2s;
-}
-.sema-quality-tests summary:hover::before,
-.sema-quality-tests details[open] summary::before {
-  color: white;
-  background-color: var(--pp-prime-gold);
-}
-.sema-quality-tests details[open] summary::before { background-size: 44% 1.5px, 1.5px 0; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .sema-quality-tests details:not([open]) { transition: transform .2s ease; }
-  .sema-quality-tests details:not([open]):hover { transform: translateY(-3px); }
-}
-
-/* Only the selected test needs the full column for its explanation. */
-.sema-quality-tests details[open] {
-  justify-self: center;
-  width: 100%;
-  margin: 0;
-  background: #fffdf9;
-}
-.sema-quality-tests p {
-  margin: 0;
-  padding: 0 1.25em 1.25em;
+.sema-quality-table tbody tr { border-bottom: 1px solid #15334822; }
+.sema-quality-table tbody th {
+  height: clamp(54px, 4.68vw, 81px);
+  padding: .6em 1em .6em 0;
   text-align: left;
-  font-size: clamp(.9rem, 4cqi, 1.08rem);
+  font: 455 clamp(1rem, 1.34vw, 1.45rem)/1.42 var(--pp-font-body);
+  letter-spacing: -.023em;
+  text-wrap: pretty;
 }
-@container (max-width: 310px) {
-  .sema-quality-stack :is(summary, li) { padding-inline: 1em; }
+.sema-included,
+.sema-varies {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: clamp(27px, 2.15vw, 39px);
+  aspect-ratio: 1;
+  border-radius: 50%;
 }
+.sema-included {
+  background: var(--pp-prime-navy);
+  color: white;
+}
+.sema-included::before {
+  content: "";
+  width: 18%;
+  height: 34%;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-10%) rotate(45deg);
+}
+.sema-varies {
+  color: var(--sema-comparison-gold);
+  background: #f5eddcdb;
+  border: 1px solid #b5975d57;
+}
+.sema-varies::before {
+  content: "";
+  width: 34%;
+  height: 1.5px;
+  background: var(--sema-comparison-gold);
+}
+.sema-quality .sema-consultation {
+  width: auto;
+  min-height: 54px;
+  margin-top: clamp(30px, 2.8vw, 56px);
+  padding: 16px 30px;
+  gap: 3em;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: background-color .2s;
+}
+.sema-quality .sema-consultation span { font-size: 1.15em; line-height: 1; }
 
-@media (width > 800px) and (orientation: landscape), (width > 1100px) {
-  /* Keep the portrait stationary when the test descriptions expand. */
-  .sema-quality { --photo-height: clamp(37rem, max(53vw, min(94svh, 70vw)), 77rem); }
-  .sema-quality-photo {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-  }
-  .sema-quality-portrait {
-    width: min(71vw, 1.18 * var(--photo-height));
-  }
-  .sema-quality-inner {
-    min-height: var(--photo-height);
-    padding-block: clamp(36px, 6.5svh, 5.5vw);
-    grid-template-rows: auto 1fr;
-  }
-  .sema-quality-benefits { margin-top: clamp(8px, 2vw, 38px); }
-  .sema-page .sema-quality-tests p { line-height: 1.42; }
+@media (max-width: 1080px) {
+  .sema-quality-inner { width: 86%; }
+  .sema-quality-grid { grid-template-columns: 36% 58%; }
 }
-@media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
-  .sema-quality { padding-block: 34px 28px; }
-  .sema-quality-inner {
-    width: min(91%, 860px);
-    container-type: inline-size;
-    grid-template-areas: "intro intro" "portrait portrait" "left right";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    row-gap: 0;
+@media (max-width: 800px) {
+  .sema-quality { padding-block: 60px 64px; }
+  .sema-quality-inner { width: min(88%, 560px); row-gap: 24px; }
+  .sema-quality h2 { font-size: clamp(1.56rem, 7.52vw, 3.3rem); }
+  .sema-quality h2 span { display: block; }
+  .sema-quality-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 29px;
+    margin-top: 34px;
   }
-  .sema-page .sema-quality-intro h2 { font-size: min(8.65cqi, 3rem); }
-  .sema-quality-photo {
-    --photo-height: max(240px, 72vw);
-    grid-area: portrait;
-    justify-self: center;
-    width: 100vw;
-    margin-bottom: -4vw;
+  .sema-quality-photos { width: min(84%, 350px); justify-self: center; }
+  .sema-provider-column { width: clamp(48px, 13.5vw, 68px); }
+  .sema-quality-table thead th { font-size: .75rem; }
+  .sema-quality-table thead img { width: 24px; }
+  .sema-quality-table tbody th {
+    height: 58px;
+    font-size: clamp(.925rem, 3.7vw, 1.08rem);
+    padding-right: 8px;
+    line-height: 1.3;
   }
-  .sema-quality-portrait {
-    width: 115%;
-    object-position: center 55%;
-  }
-  .sema-quality-stack {
-    margin-top: 6cqi;
-  }
-  .sema-quality-tests { margin-top: 2cqi; }
-}
-@media (max-width: 580px) {
-  .sema-quality { padding-block: 24px 40px; }
-  .sema-quality-inner {
-    width: min(90%, 400px);
-    grid-template-areas: "intro" "portrait" "left" "right";
-    grid-template-columns: 100%;
-  }
+  .sema-included, .sema-varies { width: 25px; }
 }
 
 .semaglutide-next-section {
-  padding: clamp(56px, 7vw, 108px) var(--pp-page-gutter) clamp(80px, 7vw, 112px);
+  padding: var(--sema-section-gap) var(--pp-page-gutter);
   background: transparent;
 }
 
@@ -987,8 +941,7 @@ main {
 }
 .sema-calculator h2 {
   margin: 0;
-  color: inherit;
-  font-size: clamp(1rem, 5.85cqi, 3rem);
+  font-size: clamp(1.625rem, 7.1cqi, 2.75rem);
 }
 .sema-calculator > p {
   margin: .8em 0 0;
@@ -1189,6 +1142,8 @@ main {
 }
 
 .sema-page > .glp-blank-cream-section {
+  /* The coverage section supplies the rest of this gap. */
+  padding-bottom: clamp(60px, 6vw, 108px);
   background-color: transparent;
 }
 .sema-feature {
@@ -1227,7 +1182,7 @@ main {
   font-weight: 425;
 }
 .sema-feature-copy h2.pp-section-heading {
-  font-size: clamp(1.625rem, 10.5cqi, 3.5rem);
+  font-size: clamp(1.5rem, 8.6cqi, 3rem);
   margin: .54em 0 .48em;
 }
 .sema-feature-copy p { margin: 0 0 1em; }
@@ -1347,7 +1302,7 @@ main {
   display: grid;
   justify-content: space-between;
   width: min(84%, 1320px);
-  margin: clamp(42px, 6vw, 104px) auto;
+  margin: var(--sema-section-gap) auto;
   color: var(--pp-prime-navy);
 }
 .sema-dosing {
@@ -1372,10 +1327,8 @@ main {
   letter-spacing: .2em;
   text-transform: uppercase;
 }
-.sema-page :is(.sema-dosing, .sema-follow, .glp-options-copy) > h2.pp-section-heading {
-  font-size: clamp(1.75rem, 3.05vw, 2.75rem);
-}
 .sema-page :is(.sema-dosing, .sema-follow) > h2.pp-section-heading {
+  font-size: clamp(1.75rem, 3.05vw, 2.75rem);
   grid-column: 1 / -1;
   margin: 0 auto;
   text-align: center;
@@ -1393,6 +1346,7 @@ main {
   text-wrap: balance;
 }
 .sema-dose-guide {
+  --dose-deep-blue: #185477;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   gap: clamp(36px, 5vw, 84px);
@@ -1402,10 +1356,10 @@ main {
   align-self: start;
   margin: 0;
   padding: clamp(20px, 2vw, 34px);
-  background: linear-gradient(130deg, #fffefa, #fcf5e7);
-  border: 1px solid #8f692719;
+  background: linear-gradient(130deg, #fff, var(--pp-pale-blue));
+  border: 1px solid #567a9b24;
   border-radius: clamp(16px, 1.5vw, 24px);
-  box-shadow: 0 2px 4px #53350d08, 0 16px 36px -18px #53350d30;
+  box-shadow: 0 2px 4px #22384e08, 0 16px 36px -18px #22384e30;
 }
 .sema-dose-chart figcaption {
   font: 550 clamp(1.25rem, 1.8vw, 1.75rem)/1.2 var(--pp-font-body);
@@ -1415,7 +1369,7 @@ main {
 .sema-dose-route {
   display: block;
   margin-top: .45em;
-  color: #185477;
+  color: var(--dose-deep-blue);
   font-size: .875rem;
   font-weight: 600;
 }
@@ -1424,7 +1378,7 @@ main {
   width: 100%;
   margin-top: 1.1em;
   overflow: hidden;
-  color: var(--pp-prime-gold);
+  color: var(--pp-slate-blue);
 }
 .sema-dose-chart text {
   text-anchor: middle;
@@ -1434,11 +1388,11 @@ main {
 }
 .sema-dose-chart circle {
   /* Keep the curve and guides out of the hollow centers. */
-  fill: #fffdf8;
+  fill: #fff;
   r: var(--dose-radius, 7px);
   stroke: var(--dose-color);
   stroke-width: 3;
-  filter: drop-shadow(0 1px 1px #50381926);
+  filter: drop-shadow(0 1px 1px #22384e26);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sema-dose-chart circle {
@@ -1458,15 +1412,15 @@ main {
 @keyframes sema-dose-pulse {
   12% {
     r: calc(var(--dose-radius, 7px) + 2.5px);
-    stroke: var(--dose-highlight, #ca902d);
+    stroke: var(--dose-highlight, var(--dose-deep-blue));
     stroke-width: 4;
-    filter: drop-shadow(0 0 5px #dba039b3);
+    filter: drop-shadow(0 0 5px #679ac6b3);
   }
   26%, 100% {
     r: var(--dose-radius, 7px);
     stroke: var(--dose-color);
     stroke-width: 3;
-    filter: drop-shadow(0 1px 1px #50381926);
+    filter: drop-shadow(0 1px 1px #22384e26);
   }
 }
 .sema-dose-weeks {
@@ -1482,16 +1436,16 @@ main {
   display: block;
   margin-top: 1.4em;
   padding-top: 1em;
-  border-top: 1px solid var(--pp-gold-faint);
+  border-top: 1px solid #567a9b30;
   font-size: .8rem;
   line-height: 1.45;
   color: #46505a;
 }
 .sema-dose-chart a { color: inherit; text-underline-offset: .15em; }
-.sema-dose-start { --dose-color: #eadbb9; }
-.sema-dose-increase { --dose-color: #d9b97d; }
-.sema-dose-step { --dose-color: #bc9048; }
-.sema-dose-maintain { --dose-color: var(--pp-prime-gold); }
+.sema-dose-start { --dose-color: #88abc8; }
+.sema-dose-increase { --dose-color: #6a93b5; }
+.sema-dose-step { --dose-color: var(--pp-slate-blue); }
+.sema-dose-maintain { --dose-color: var(--dose-deep-blue); }
 .sema-dose-guide:has(details.sema-dose-start[open]) g.sema-dose-start,
 .sema-dose-guide:has(details.sema-dose-increase[open]) g.sema-dose-increase,
 .sema-dose-guide:has(details.sema-dose-step[open]) g.sema-dose-step,
@@ -1522,7 +1476,7 @@ main {
   cursor: pointer;
 }
 .sema-dose-guide summary::-webkit-details-marker { display: none; }
-.sema-dose-guide summary:focus-visible { outline: 2px solid var(--pp-prime-gold); outline-offset: 3px; }
+.sema-dose-guide summary:focus-visible { outline: 2px solid var(--dose-deep-blue); outline-offset: 3px; }
 .sema-dose-guide summary::before {
   content: "";
   width: var(--marker);
@@ -1556,7 +1510,7 @@ main {
 .sema-dose-guide details[open] summary { height: auto; }
 .sema-dose-guide details[open] summary::after { transform: translateY(20%) rotate(225deg); }
 .sema-dose-guide details[open] summary::before { border-color: var(--pp-prime-navy); }
-.sema-dose-guide summary:hover strong { color: var(--pp-dark-gold); }
+.sema-dose-guide summary:hover strong { color: var(--dose-deep-blue); }
 .sema-dose-guide details p {
   margin: 0 1em 1.25em calc(6px + var(--marker) + var(--step-gap));
   font-size: clamp(.94rem, 1.12vw, 1.0625rem);
@@ -1774,6 +1728,10 @@ main {
 }
 
 .sema-options-kicker { transform: translateY(-6px); }
+.sema-page .glp-options-copy { container-type: inline-size; }
+.sema-page .glp-options-copy h2.pp-section-heading {
+  font-size: clamp(1.45rem, 8.9cqi, 2.75rem);
+}
 .sema-page .glp-options-copy h2 span + span { margin-top: 0; }
 .sema-page .glp-options-copy p { max-width: 48ch; text-wrap: balance; }
 
@@ -2277,8 +2235,6 @@ main {
 .sema-page .sema-faq-heading h2 {
   margin: 0;
   font-size: clamp(1.875rem, 3.25vw, 3.25rem);
-  font-weight: 660;
-  letter-spacing: -.045em;
 }
 
 .sema-page .semaglutide-faq-list { gap: 0; }
@@ -2356,16 +2312,15 @@ main {
 .sema-page .glp-start-section {
   flex-direction: column;
   align-items: center;
-  padding: clamp(72px, 7.5vw, 120px) var(--pp-page-gutter) 0;
+  padding: var(--sema-section-gap) var(--pp-page-gutter) 0;
   text-align: center;
   text-wrap: balance;
 }
 .sema-page .glp-start-section h2 {
   margin: 0 0 clamp(24px, 2.4vw, 38px);
-  color: var(--pp-prime-navy);
-  font: 620 clamp(2.25rem, 6.45vw, 6.5rem)/1.06 var(--pp-font-body);
-  letter-spacing: -.058em;
+  font-size: clamp(2rem, 5.6vw, 5.625rem);
 }
+
 .sema-plan-prices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2623,8 +2578,26 @@ main {
 @media (min-width: 981px) {
   .semaglutide-education-grid:has(> .sema-comparison) {
     --semaglutide-education-height: auto;
+    position: relative;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
+  }
+  .sema-comparison {
+    align-self: center;
+    max-width: 678px;
+    top: clamp(12px, 3.5vw - 21px, 32px);
+  }
+  /* Center the photo from the medication switch through the results card. */
+  @supports (top: anchor(--treatments top)) {
+    .sema-treatments { anchor-name: --treatments; }
+    .sema-weight-card { anchor-name: --weight-card; }
+    .sema-comparison {
+      position: absolute;
+      grid-column: 2 / 3;
+      inset-inline: 0;
+      top: calc((anchor(--treatments top) + anchor(--weight-card bottom)) / 2);
+      translate: 0 -50%;
+    }
   }
 }
 
@@ -2758,7 +2731,6 @@ main {
   .semaglutide-product-panel,
   .semaglutide-details-panel { min-height: 600px; }
   .semaglutide-education-grid { grid-template-columns: 1fr; }
-  .sema-comparison div { aspect-ratio: 314 / 494; }
   .semaglutide-accordion { height: auto; }
   .semaglutide-question[open] { flex: 0 0 auto; }
   .semaglutide-lifestyle-card { height: clamp(480px, 84vw, 720px); }
@@ -2782,7 +2754,7 @@ main {
   .semaglutide-cta { min-height: 60px; }
   .semaglutide-marquee-group { gap: 44px; padding: 18px 24px; }
   .semaglutide-marquee-group i { width: 25px; height: 25px; }
-  .semaglutide-next-section { padding: 44px 16px 80px; }
+  .semaglutide-next-section { padding-inline: 16px; }
   .semaglutide-question summary { grid-template-columns: minmax(0, 1fr) 30px; padding: 24px 20px; }
   .semaglutide-question-icon { width: 30px; height: 30px; }
   .semaglutide-answer { margin: 0 20px; padding: 20px 0 30px; }
