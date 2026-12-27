@@ -132,6 +132,124 @@ img {
   max-width: 100%;
 }
 
+/* Keep the offer above the header so the navigation and logo retain their size. */
+body {
+  --pp-header-stack-height: calc(var(--pp-header-height) + var(--pp-offer-height, 0px));
+}
+body:has(> .pp-holiday) { --pp-offer-height: 44px; }
+
+.pp-holiday {
+  --holiday-gold: #f1d79c;
+  position: relative;
+  display: flex;
+  height: var(--pp-offer-height);
+  color: var(--pp-warm-ivory);
+  background: linear-gradient(105deg, var(--pp-prime-navy), #183852 48%, var(--pp-prime-navy));
+  box-shadow: inset 0 -1px #e8c47c80;
+  font: 500 14px/1.2 Inter, "Segoe UI", Arial, sans-serif;
+}
+.pp-holiday button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pp-holiday button:focus-visible {
+  outline: 2px solid var(--holiday-gold);
+  outline-offset: -3px;
+}
+.pp-holiday-copy {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+.pp-holiday-track,
+.pp-holiday-group,
+.pp-holiday-item,
+.pp-holiday-code {
+  display: flex;
+  align-items: center;
+}
+.pp-holiday-track {
+  width: max-content;
+  animation: pp-holiday-scroll 50s linear infinite;
+}
+.pp-holiday-group {
+  flex: none;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+.pp-holiday-item {
+  gap: 9px;
+  padding-inline: clamp(18px, 2.1vw, 42px);
+  white-space: nowrap;
+}
+.pp-holiday-flake {
+  width: 76px;
+  margin-right: 16px;
+  color: var(--holiday-gold);
+}
+.pp-holiday-greeting {
+  margin-right: 12px;
+  padding-right: 22px;
+  border-right: 1px solid #f1d79c80;
+  color: var(--holiday-gold);
+  font: italic 19px/1 Georgia, "Times New Roman", serif;
+}
+.pp-holiday-item strong {
+  font-size: 1.05em;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.pp-holiday-code {
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid #f1d79c99;
+  border-radius: 5px;
+  color: var(--holiday-gold);
+  background: #f1d79c0d;
+  font-size: .92em;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.pp-holiday-copy:focus-visible .pp-holiday-track { animation-play-state: paused; }
+.pp-holiday-status:not(:empty) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: inherit;
+  color: var(--holiday-gold);
+  font-weight: 600;
+  letter-spacing: .045em;
+  user-select: all;
+}
+@keyframes pp-holiday-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (hover: hover) {
+  .pp-holiday-copy:hover .pp-holiday-track { animation-play-state: paused; }
+  .pp-holiday-copy:hover .pp-holiday-code { background: #f1d79c22; }
+}
+@media (max-width: 600px) {
+  body:has(> .pp-holiday) { --pp-offer-height: 40px; }
+  .pp-holiday { font-size: 12px; }
+  .pp-holiday-track { animation-duration: 37s; }
+  .pp-holiday-item { gap: 6px; padding-inline: 10px; }
+  .pp-holiday-greeting { display: none; }
+  .pp-holiday-flake { width: 60px; margin-right: 8px; }
+  .pp-holiday-code { gap: 5px; padding: 5px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-holiday-track { width: 100%; animation: none; }
+  .pp-holiday-group { min-width: 100%; }
+  .pp-holiday-group + .pp-holiday-group,
+  .pp-holiday-item + .pp-holiday-item { display: none; }
+}
+
 /* Component: Header V2 - site-wide source of truth. */
 
 .site-header {
@@ -390,7 +508,7 @@ img {
 
 .metabolic-nav-menu {
   position: fixed;
-  top: calc(var(--pp-header-height) + 12px);
+  top: calc(var(--pp-header-stack-height) + 12px);
   right: auto;
   left: 50%;
   width: calc(100% - clamp(40px, 5vw, 96px));
@@ -521,7 +639,7 @@ img {
 /* Five product portraits share the existing category-menu treatment. */
 .peptides-nav-menu {
   max-width: 1540px;
-  max-height: calc(100dvh - var(--pp-header-height) - 24px);
+  max-height: calc(100dvh - var(--pp-header-stack-height) - 24px);
   overflow-y: auto;
 }
 
@@ -983,8 +1101,8 @@ img {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: min(420px, calc(100% - 2 * var(--pp-page-gutter)));
-    max-height: calc(100vh - var(--pp-header-height) - 24px);
-    max-height: calc(100dvh - var(--pp-header-height) - 24px);
+    max-height: calc(100vh - var(--pp-header-stack-height) - 24px);
+    max-height: calc(100dvh - var(--pp-header-stack-height) - 24px);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 14px;

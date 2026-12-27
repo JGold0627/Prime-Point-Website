@@ -1,12 +1,12 @@
 main {
-  min-height: calc(100vh - var(--pp-header-height));
-  min-height: calc(100svh - var(--pp-header-height));
+  min-height: calc(100vh - var(--pp-header-stack-height));
+  min-height: calc(100svh - var(--pp-header-stack-height));
   background: var(--pp-warm-ivory);
 }
 
 .semaglutide-hero {
-  min-height: calc(100vh - var(--pp-header-height));
-  min-height: calc(100svh - var(--pp-header-height));
+  min-height: calc(100vh - var(--pp-header-stack-height));
+  min-height: calc(100svh - var(--pp-header-stack-height));
   display: grid;
   place-items: center;
   padding: clamp(34px, 5vw, 76px) var(--pp-page-gutter);

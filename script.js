@@ -32,7 +32,34 @@ const headerCurrentState = (section) => activeHeaderSection === section ? ' aria
 const isMemberHome = currentPage === "member-home.html";
 const isMemberSession = isMemberHome;
 
+const holidayCode = "HOLIDAYS15";
+const holidayOffer = `
+  <span class="pp-holiday-item">
+    <svg class="pp-holiday-flake" viewBox="0 0 76 24" fill="none" focusable="false">
+      <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
+        <path d="M38 1v22m-3-19 3 3 3-3m-6 16 3-3 3 3" />
+        <path d="M38 1v22m-3-19 3 3 3-3m-6 16 3-3 3 3" transform="rotate(60 38 12)" />
+        <path d="M38 1v22m-3-19 3 3 3-3m-6 16 3-3 3 3" transform="rotate(120 38 12)" />
+      </g>
+      <path fill="currentColor" d="M14 7q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Zm48 0q.5 4.5 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-.5 5-5Z" />
+    </svg>
+    <span class="pp-holiday-greeting">Happy Holidays</span>
+    <strong>15% off</strong> with code
+    <span class="pp-holiday-code">${holidayCode}
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" focusable="false">
+        <rect x="5" y="5" width="9" height="9" rx="1.5" /><path d="M10.5 3.5v-.7A1.3 1.3 0 0 0 9.2 1.5H2.8a1.3 1.3 0 0 0-1.3 1.3v6.4a1.3 1.3 0 0 0 1.3 1.3h.7" />
+      </svg>
+    </span>
+  </span>`;
+const holidayGroup = `<span class="pp-holiday-group">${holidayOffer.repeat(3)}</span>`;
+
 const globalHeaderMarkup = `
+  <div class="pp-holiday" role="region" aria-label="Holiday offer" data-pp-reveal="off">
+    <button class="pp-holiday-copy" type="button" aria-label="Happy Holidays! 15% off with code ${holidayCode}. Copy code">
+      <span class="pp-holiday-track" aria-hidden="true">${holidayGroup}${holidayGroup}</span>
+    </button>
+    <span class="pp-holiday-status" role="status"></span>
+  </div>
   <header class="site-header" data-site-header="global" aria-label="Primary navigation">
     <div class="nav-shell">
       <a class="brand" href="index.html" aria-label="Prime Point Health home">
@@ -332,6 +359,22 @@ if (pageHeader) {
 } else {
   document.body.insertAdjacentHTML("afterbegin", globalHeaderMarkup);
 }
+
+const holidayBar = document.querySelector(".pp-holiday");
+const holidayStatus = holidayBar.querySelector(".pp-holiday-status");
+let holidayFeedbackTimer;
+holidayBar.querySelector(".pp-holiday-copy").addEventListener("click", async () => {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(holidayCode);
+    copied = true;
+  } catch {
+    // Leave a stationary, selectable code when clipboard access is blocked.
+  }
+  holidayStatus.textContent = copied ? `Code ${holidayCode} copied!` : holidayCode;
+  window.clearTimeout(holidayFeedbackTimer);
+  holidayFeedbackTimer = window.setTimeout(() => { holidayStatus.textContent = ""; }, copied ? 2000 : 6500);
+});
 
 // Keep these destinations available on every page, including account pages.
 if (!document.querySelector("footer[data-site-footer-preserve]")) {

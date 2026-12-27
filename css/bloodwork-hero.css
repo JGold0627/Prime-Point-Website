@@ -11,8 +11,8 @@
   column-gap: clamp(24px, 3vw, 48px);
   align-content: center;
   width: min(calc(100% - var(--pp-page-gutter) * 2), var(--pp-shell-max));
-  min-height: calc(100vh - var(--pp-header-height) - 24px);
-  min-height: calc(100svh - var(--pp-header-height) - 24px);
+  min-height: calc(100vh - var(--pp-header-stack-height) - 24px);
+  min-height: calc(100svh - var(--pp-header-stack-height) - 24px);
   margin-inline: auto;
   padding-block: clamp(60px, 9svh, 112px);
   color: var(--pp-prime-navy);

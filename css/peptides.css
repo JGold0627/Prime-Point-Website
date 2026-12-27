@@ -7,7 +7,7 @@
 }
 
 .peptides-hero {
-  --peptides-scene-height: max(640px, calc(100svh - var(--pp-header-height)));
+  --peptides-scene-height: max(640px, calc(100svh - var(--pp-header-stack-height)));
   --peptides-card-space: 160px;
   position: relative;
   isolation: isolate;
@@ -2970,7 +2970,7 @@ body.pp-dark-spotlight-canvas > main {
 
 @media (max-width: 600px) {
   .peptides-hero {
-    --peptides-scene-height: max(740px, calc(100svh - var(--pp-header-height)));
+    --peptides-scene-height: max(740px, calc(100svh - var(--pp-header-stack-height)));
     --peptides-card-space: 272px;
   }
   .peptides-hero-title { font-size: clamp(1.85rem, 6.5vw, 2.55rem); }
@@ -2994,7 +2994,7 @@ body.pp-dark-spotlight-canvas > main {
 }
 
 @media (min-width: 1001px) and (max-height: 760px) {
-  .peptides-hero { --peptides-scene-height: max(580px, calc(100svh - var(--pp-header-height))); }
+  .peptides-hero { --peptides-scene-height: max(580px, calc(100svh - var(--pp-header-stack-height))); }
   .peptides-hero-cta { margin-top: 24px; }
 }
 
