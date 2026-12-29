@@ -32,6 +32,7 @@ const headerCurrentState = (section) => activeHeaderSection === section ? ' aria
 const isMemberHome = currentPage === "member-home.html";
 const isMemberSession = isMemberHome;
 
+const showHolidayBanner = false;
 const holidayCode = "HOLIDAYS15";
 const holidayOffer = `
   <span class="pp-holiday-item">
@@ -53,13 +54,15 @@ const holidayOffer = `
   </span>`;
 const holidayGroup = `<span class="pp-holiday-group">${holidayOffer.repeat(3)}</span>`;
 
-const globalHeaderMarkup = `
+const holidayBannerMarkup = showHolidayBanner ? `
   <div class="pp-holiday" role="region" aria-label="Holiday offer" data-pp-reveal="off">
     <button class="pp-holiday-copy" type="button" aria-label="Happy Holidays! 15% off with code ${holidayCode}. Copy code">
       <span class="pp-holiday-track" aria-hidden="true">${holidayGroup}${holidayGroup}</span>
     </button>
     <span class="pp-holiday-status" role="status"></span>
-  </div>
+  </div>` : "";
+
+const globalHeaderMarkup = `${holidayBannerMarkup}
   <header class="site-header" data-site-header="global" aria-label="Primary navigation">
     <div class="nav-shell">
       <a class="brand" href="index.html" aria-label="Prime Point Health home">
@@ -361,20 +364,22 @@ if (pageHeader) {
 }
 
 const holidayBar = document.querySelector(".pp-holiday");
-const holidayStatus = holidayBar.querySelector(".pp-holiday-status");
-let holidayFeedbackTimer;
-holidayBar.querySelector(".pp-holiday-copy").addEventListener("click", async () => {
-  let copied = false;
-  try {
-    await navigator.clipboard.writeText(holidayCode);
-    copied = true;
-  } catch {
-    // Leave a stationary, selectable code when clipboard access is blocked.
-  }
-  holidayStatus.textContent = copied ? `Code ${holidayCode} copied!` : holidayCode;
-  window.clearTimeout(holidayFeedbackTimer);
-  holidayFeedbackTimer = window.setTimeout(() => { holidayStatus.textContent = ""; }, copied ? 2000 : 6500);
-});
+if (holidayBar) {
+  const holidayStatus = holidayBar.querySelector(".pp-holiday-status");
+  let holidayFeedbackTimer;
+  holidayBar.querySelector(".pp-holiday-copy").addEventListener("click", async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(holidayCode);
+      copied = true;
+    } catch {
+      // Leave a stationary, selectable code when clipboard access is blocked.
+    }
+    holidayStatus.textContent = copied ? `Code ${holidayCode} copied!` : holidayCode;
+    window.clearTimeout(holidayFeedbackTimer);
+    holidayFeedbackTimer = window.setTimeout(() => { holidayStatus.textContent = ""; }, copied ? 2000 : 6500);
+  });
+}
 
 // Keep these destinations available on every page, including account pages.
 if (!document.querySelector("footer[data-site-footer-preserve]")) {
