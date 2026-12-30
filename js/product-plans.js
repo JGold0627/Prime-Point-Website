@@ -72,12 +72,12 @@
       nasal: true
     },
     'bpc-157': {
-      name: 'BPC-157', priceBasis: 'plan', rates: { '1': 24900, '2': 48900 },
+      name: 'BPC-157', priceBasis: 'plan', rates: { '1': 22900, '2': 44900 },
       category: "peptide-therapy",
       description: "Studied for its role in tissue repair"
     },
     'bpc-157-tb4': {
-      name: 'BPC-157 / TB-4', priceBasis: 'plan', rates: { '1': 34900, '2': 68900 },
+      name: 'BPC-157 / TB-4', priceBasis: 'plan', rates: { '1': 29900, '2': 58900 },
       category: "peptide-therapy",
       description: "Studied for its role in tissue recovery and inflammation"
     },
@@ -88,7 +88,7 @@
     },
     'kpv': { name: 'KPV', rates: {} },
     'semax': {
-      name: 'Semax Nasal', priceBasis: 'plan', rates: { '1': 24900, '2': 48900 },
+      name: 'Semax Nasal', priceBasis: 'plan', rates: { '1': 22900, '2': 44900 },
       category: "peptide-therapy",
       description: "Studied for its effects on focus and memory",
       nasal: true
