@@ -398,6 +398,7 @@ if (!document.querySelector("footer[data-site-footer-preserve]")) {
 
   [
     { href: "https://www.arora-health.com/about", label: "About our Care Team" },
+    { href: "contact.html", label: "Lets Connect" },
   ].forEach(({ href, label }) => {
     let link = footerIntro.querySelector(`a[href="${href}"]`);
     if (!link) {
@@ -775,61 +776,70 @@ document.querySelectorAll("[data-password-recovery]").forEach((form) => {
   });
 });
 
-document.querySelectorAll("[data-contact]").forEach((form) => {
-  const lead = form.dataset.contact === "lead";
-  const note = lead ? form.nextElementSibling : form.querySelector(".form-note");
-  const button = form.querySelector('button[type="submit"]');
-  form.addEventListener("submit", async (event) => {
+const connectForm = document.querySelector('[data-contact="connect"]');
+if (connectForm) {
+  const status = connectForm.querySelector(".connect-status");
+  const showStatus = (text, error = false) => {
+    status.classList.toggle("is-error", error);
+    status.textContent = text;
+    if (text) status.scrollIntoView({ block: "nearest" });
+  };
+
+  connectForm.addEventListener("input", (event) => {
+    showStatus("");
+    if (event.target.name === "usedSimilarProduct" && event.target.value === "No") {
+      connectForm.elements.companyAndProduct.value = "";
+    }
+  });
+  connectForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (button.disabled || !form.reportValidity()) return;
-    const fields = new FormData(form);
-    const payload = { ...Object.fromEntries(fields), kind: form.dataset.contact };
-    button.disabled = true;
-    note.textContent = "Sending…";
+    if (connectForm.hasAttribute("aria-busy") || !connectForm.reportValidity()) return;
+    if (location.protocol === "file:") {
+      showStatus("Preview only. Open the live website to send your request.");
+      return;
+    }
+
+    const fields = new FormData(connectForm);
+    const payload = {
+      kind: "connect",
+      "first-name": fields.get("first-name").trim(),
+      email: fields.get("email").trim(),
+      topics: fields.getAll("topics"),
+      goals: fields.getAll("goals"),
+      usedSimilarProduct: fields.get("usedSimilarProduct"),
+      marketing: fields.has("marketing")
+    };
+    if (payload.usedSimilarProduct === "Yes") {
+      payload.companyAndProduct = fields.get("companyAndProduct").trim();
+    }
+
+    // Freeze this submission so a second visitor's edits cannot be cleared.
+    const controls = connectForm.querySelectorAll("input, button");
+    connectForm.setAttribute("aria-busy", "true");
+    controls.forEach(control => { control.disabled = true; });
+    showStatus("Sending your request…");
     try {
-      if (location.protocol === "file:") {
-        note.textContent = "Open the live website to send a request, or email Care@joinprimepoint.com.";
-        return;
-      }
-      const response = await fetch(form.action, {
+      const response = await fetch(connectForm.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(25000)
       });
+      if (response.status === 429) {
+        showStatus("Please wait a minute and try again.", true);
+        return;
+      }
       if (!response.ok || (await response.json()).ok !== true) throw new Error("Unconfirmed");
-      note.textContent = lead ? "Thank you. Our team will follow up by email." : "Thank you. Your message was sent.";
-      if ([...fields].every(([name, value]) => form.elements.namedItem(name).value === value)) form.reset();
+      connectForm.reset();
+      showStatus("Thank you! We've received your request.");
     } catch {
-      note.textContent = "We couldn’t confirm delivery. Please try again or email Care@joinprimepoint.com.";
+      showStatus("We couldn't confirm delivery. Please try again or email Care@joinprimepoint.com.", true);
     } finally {
-      button.disabled = false;
+      controls.forEach(control => { control.disabled = false; });
+      connectForm.removeAttribute("aria-busy");
     }
   });
-});
-
-document.querySelectorAll(".contact-question-capture").forEach((form) => {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const sourceQuestion = form.querySelector('input[name="question"]');
-    const contactSection = document.getElementById("contact-form");
-    const destinationMessage = contactSection?.querySelector('textarea[name="message"]');
-
-    if (!sourceQuestion || !destinationMessage) {
-      return;
-    }
-
-    destinationMessage.value = sourceQuestion.value;
-    contactSection.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "start",
-    });
-    window.setTimeout(() => destinationMessage.focus(), 450);
-  });
-});
+}
 
 document.querySelectorAll("[data-home-faq]").forEach((section) => {
   const list = section.querySelector(".home-faq-list");

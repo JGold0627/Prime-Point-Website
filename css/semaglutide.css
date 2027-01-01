@@ -832,7 +832,7 @@ main {
 }
 .sema-quality-table thead img {
   display: block;
-  width: clamp(26px, 2.15vw, 38px);
+  width: clamp(32px, 2.55vw, 46px);
   height: auto;
   margin-inline: auto;
 }
@@ -907,7 +907,7 @@ main {
   .sema-quality-photos { width: min(84%, 350px); justify-self: center; }
   .sema-provider-column { width: clamp(48px, 13.5vw, 68px); }
   .sema-quality-table thead th { font-size: .75rem; }
-  .sema-quality-table thead img { width: 24px; }
+  .sema-quality-table thead img { width: 30px; }
   .sema-quality-table tbody th {
     height: 58px;
     font-size: clamp(.925rem, 3.7vw, 1.08rem);
